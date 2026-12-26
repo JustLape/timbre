@@ -15,6 +15,8 @@ class ErrorCode(StrEnum):
 
 
 class TimbreError(Exception):
+    """Printed as "[DAINA_NERASTA] why"."""
+
     def __init__(self, code: ErrorCode, message: str) -> None:
         self.code = code
         self.message = message
