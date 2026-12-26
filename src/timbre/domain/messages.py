@@ -14,6 +14,10 @@ def track_not_found(song_id: str, tenant_id: str) -> str:
     return f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra"
 
 
+def shared_track_stays(song_id: str) -> str:
+    return f"daina {song_id!r} yra bendrame kataloge, o jis tik skaitomas"
+
+
 def title_not_found(title: str, artist: str | None, tenant_id: str) -> str:
     song = repr(title) if artist is None else f"{title!r} ({artist})"
     return f"dainos {song} kliento {tenant_id!r} kataloge nėra"

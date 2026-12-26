@@ -118,6 +118,23 @@ def test_shared_song_cannot_be_removed(catalog_with_two_accounts):
     assert catalog.get_track("t-77", "s-900") is not None
 
 
+def test_refusal_to_remove_tells_a_shared_song_from_one_that_does_not_exist():
+    # Arrange
+    tracks = [build_track("s-1"), build_track("m-2", tenant_id="t-88", axis=1)]
+    service = SearchService(InMemoryCatalog(tracks))
+
+    # Act
+    messages = {}
+    for song_id in ("s-1", "m-2", "none"):
+        with pytest.raises(TimbreError) as info:
+            service.remove(tenant_id="t-77", song_id=song_id)
+        messages[song_id] = info.value.message
+
+    # Assert: a song of another tenant looks exactly like one that does not exist
+    assert "tik skaitomas" in messages["s-1"]
+    assert messages["m-2"].replace("m-2", "none") == messages["none"]
+
+
 @pytest.mark.stage2
 def test_visitor_cannot_remove_a_shared_song(catalog_with_two_accounts):
     # Arrange: using the id of the shared catalog does not make a visitor its owner

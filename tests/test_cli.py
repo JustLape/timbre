@@ -125,6 +125,28 @@ def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
     ]
 
 
+def test_songs_with_the_same_title_are_listed_to_choose_from(tmp_path, capsys):
+    # Arrange
+    path = write_catalog(
+        tmp_path,
+        [
+            {**make_entry("s-1"), "title": "Home", "artist": "Michael"},
+            {**make_entry("s-2"), "title": "Home", "artist": "Edward"},
+        ],
+    )
+
+    # Act
+    exit_code = main(["--title", "home", "--tenant", "t-77", "--catalog", str(path)])
+
+    # Assert
+    assert exit_code == 1
+    assert capsys.readouterr().err.splitlines() == [
+        "[KELIOS_DAINOS] Pagal „home“ rasta 2 dainos. Nurodyk vieną su --song-id:",
+        "  s-1  Home — Michael",
+        "  s-2  Home — Edward",
+    ]
+
+
 def test_damaged_catalog_is_one_line_with_a_code(tmp_path, capsys):
     # Arrange
     path = tmp_path / "catalog.json"

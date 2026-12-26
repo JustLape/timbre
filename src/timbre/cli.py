@@ -16,7 +16,7 @@ from .adapters.json_catalog import JsonCatalogRepository
 from .app.search_service import SearchService
 from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, DEFAULT_WEIGHTS, POOL_SIZE
 from .domain.errors import ErrorCode, TimbreError
-from .domain.models import FilterSpec, SearchResult
+from .domain.models import FilterSpec, SearchResult, Track
 
 # Names of the filters as the user sees them.
 FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės"}
@@ -183,6 +183,12 @@ def _print_skipped(repo: JsonCatalogRepository, tenant_id: str) -> None:
         )
 
 
+def _songs_to_choose(title: str, found: Sequence[Track]) -> str:
+    lines = [f"Pagal „{title}“ rasta {len(found)} dainos. Nurodyk vieną su --song-id:"]
+    lines += [f"  {track.song_id}  {track.title} — {track.artist}" for track in found]
+    return "\n".join(lines)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     _use_utf8_output()
     parser = build_parser()
@@ -205,16 +211,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if song_id is None:
             found = service.find_song(tenant_id=args.tenant, title=args.title, artist=args.artist)
             if len(found) > 1:
-                print(
-                    f"Pagal „{args.title}“ rasta {len(found)} dainos. Nurodyk vieną su --song-id:",
-                    file=sys.stderr,
-                )
-                for track in found:
-                    print(
-                        f"  {track.song_id}  {track.title} — {track.artist}",
-                        file=sys.stderr,
-                    )
-                return 1
+                raise TimbreError(ErrorCode.SEVERAL_TRACKS, _songs_to_choose(args.title, found))
             song_id = found[0].song_id
 
         if args.remove:

@@ -7,6 +7,7 @@ class ErrorCode(StrEnum):
     """The names are for code. The values are what the user sees, so they are Lithuanian."""
 
     TRACK_NOT_FOUND = "DAINA_NERASTA"
+    SEVERAL_TRACKS = "KELIOS_DAINOS"
     ZERO_WEIGHTS = "NULINIAI_SVORIAI"
     INVALID_WEIGHT = "NETINKAMAS_SVORIS"
     INVALID_FILTER = "NETINKAMAS_FILTRAS"

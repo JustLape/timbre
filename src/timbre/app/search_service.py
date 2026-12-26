@@ -122,11 +122,16 @@ class SearchService:
 
     def remove(self, *, tenant_id: str, song_id: str) -> None:
         """Remove a song of the tenant. Another tenant's song is "not found", like a missing one."""
-        if not self._repo.remove_track(tenant_id, song_id):
-            raise TimbreError(
-                ErrorCode.TRACK_NOT_FOUND,
-                messages.track_not_found(song_id, tenant_id),
-            )
+        if self._repo.remove_track(tenant_id, song_id):
+            return
+        # A song that can be read but not removed is a shared one.
+        is_shared = self._repo.get_track(tenant_id, song_id) is not None
+        raise TimbreError(
+            ErrorCode.TRACK_NOT_FOUND,
+            messages.shared_track_stays(song_id)
+            if is_shared
+            else messages.track_not_found(song_id, tenant_id),
+        )
 
     def find_song(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
         """Find a song by its title, for someone who does not know its id.
