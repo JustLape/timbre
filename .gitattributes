@@ -1,0 +1,2 @@
+# Same line endings on every system: `scripts/seed_catalog.py` then writes exactly the file git holds.
+* text=auto eol=lf

@@ -12,7 +12,8 @@ dependencies = []
 timbre = "timbre.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# ruff is pinned: another version may format the same code differently.
+dev = ["pytest>=9", "hypothesis>=6", "coverage>=7.10", "mypy>=2", "ruff==0.17.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -20,3 +21,27 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+files = ["src"]
+strict = true
+
+[tool.ruff]
+line-length = 100
+# Copied from the ICM skill and kept as it is, so that a newer copy can replace it.
+extend-exclude = ["_tools/links.py"]
+
+[tool.ruff.lint]
+# Mistakes, import order, common bugs, outdated syntax, needless code, names.
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "N", "RUF"]
+# Lithuanian text uses the en dash and the quotes that these rules take for typing errors.
+ignore = ["RUF001", "RUF002", "RUF003"]
