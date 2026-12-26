@@ -574,6 +574,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Taisyklės tikrinamos ir su dainomis, kurias sugalvoja biblioteka Hypothesis | I etapas tai žadėjo. Ranka parašytas pavyzdys patikrina tik tai, apie ką autorius pagalvojo | `tests/test_properties.py` |
 | Abi saugyklos turi praeiti tuos pačius testus | kai atsiras duomenų bazė, tie patys testai parodys, ar ji elgiasi taip pat | `tests/test_repository_contract.py` |
 | Daina gali turėti papildomų skaičių `extra`, jų vardų programa netikrina | naujam kriterijui reikėjo keisti septynis failus, nors žadėta viena klasė ir vienas įrašas | `test_new_criterion_needs_no_change_to_the_rest_of_the_program` faile `tests/test_scoring.py` |
 | Yra tonacijos filtras `--key` | I etapas jį žadėjo funkcijų lentelėje ir antrame scenarijuje, bet jo nebuvo | `python -m timbre --song-id t-0000 --tenant bendras --key 8A` |
@@ -603,7 +604,7 @@ pasikeitė kode, rašoma tik čia.
 - paaiškinimų būna iki penkių, o I etapas žada 2–4;
 - netikrinama, ar vektorius normalizuotas ir ar nuotaikos yra tarp 0 ir 1 (vėliau pataisyta);
 - praleistos dainos priežastis įsimenama, bet nerodoma (vėliau pataisyta);
-- nėra automatinių taisyklių testų (Hypothesis).
+- nėra automatinių taisyklių testų su Hypothesis (vėliau pataisyta).
 
 **Klaidų kodų yra šeši, ne keturi** (docs/2, 1 skyrius). `KATALOGO_KLAIDA` programa rodė jau tada, `KELIOS_DAINOS` atsirado vėliau.
 
