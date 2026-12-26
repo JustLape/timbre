@@ -32,9 +32,7 @@ def test_kliento_a_uzklausa_negrazina_kliento_b_dainu(catalog_with_two_accounts)
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10)
 
     # Assert
     assert result.items
@@ -47,9 +45,7 @@ def test_savo_ikelta_daina_negrizta_atsakyme(catalog_with_two_accounts):
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10)
 
     # Assert — net savininkui jos negrįžta: atsakymų šaltinis tik vienas
     assert not any(item.track.tenant_id == "t-77" for item in result.items)
@@ -87,9 +83,7 @@ def test_kito_kliento_daina_nerandama_pagal_song_id(catalog_with_two_accounts):
 
     # Act & Assert — t-77 žino svetimą id, bet jam tos dainos nėra
     with pytest.raises(TimbreError) as info:
-        service.search(
-            tenant_id="t-77", song_id="s-999", filters=FilterSpec(), limit=10
-        )
+        service.search(tenant_id="t-77", song_id="s-999", filters=FilterSpec(), limit=10)
     assert info.value.code is ErrorCode.DAINA_NERASTA
 
 

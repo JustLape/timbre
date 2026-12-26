@@ -37,8 +37,9 @@ class CatalogRepository(Protocol):
         Matoma yra bendro katalogo daina ir paties kliento įkelta daina.
         """
 
-    def find_by_title_artist(self, tenant_id: str, title: str,
-                             artist: str | None = None) -> list[Track]:
+    def find_by_title_artist(
+        self, tenant_id: str, title: str, artist: str | None = None
+    ) -> list[Track]:
         """Randa dainas pagal pavadinimą ir, jei nurodytas, atlikėją.
 
         Grąžinamas sąrašas, nes pavadinimas NĖRA unikalus raktas: patikrinta,
@@ -46,8 +47,9 @@ class CatalogRepository(Protocol):
         152 įrašus. Pasirinkimą tarp jų daro kviečiantysis, o ne adapteris.
         """
 
-    def fetch_candidates(self, tenant_id: str, query: Track,
-                         filters: FilterSpec, pool_size: int) -> CandidatePool:
+    def fetch_candidates(
+        self, tenant_id: str, query: Track, filters: FilterSpec, pool_size: int
+    ) -> CandidatePool:
         """Grąžina iki pool_size kandidatų, artimiausių query vektoriui.
 
         Filtrai taikomi PAIEŠKOS METU, ne po jos. Užklausos daina į kandidatus

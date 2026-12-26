@@ -265,9 +265,7 @@ def score_track(
         name: strategy.score(query.features, candidate.features)
         for name, strategy in strategies.items()
     }
-    weighted_sum = sum(
-        weights.get(name, 0.0) * score for name, score in criterion_scores.items()
-    )
+    weighted_sum = sum(weights.get(name, 0.0) * score for name, score in criterion_scores.items())
     return ScoredTrack(
         track=candidate,
         total_score=weighted_sum / sum(weights.values()),
@@ -286,6 +284,4 @@ def score_all(
     Čia NERIKIUOJAMA: pagal total_score rikiuoja app/search_service.py
     (9 skyriaus 6 žingsnis), nes ten yra ir antrinis raktas song_id.
     """
-    return [
-        score_track(query, candidate, weights, strategies) for candidate in candidates
-    ]
+    return [score_track(query, candidate, weights, strategies) for candidate in candidates]

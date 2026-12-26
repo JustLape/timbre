@@ -171,9 +171,7 @@ class SearchService:
                 f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra",
             )
 
-    def find_song(
-        self, *, tenant_id: str, title: str, artist: str | None = None
-    ) -> list[Track]:
+    def find_song(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
         """Randa užklausos dainą pagal pavadinimą, kai song_id nežinomas.
 
         Tai „nuorodos" eiga be jokio tinklo: iš nuorodos gaunamas atlikėjas ir

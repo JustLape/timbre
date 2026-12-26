@@ -110,9 +110,7 @@ def test_nederanti_tonacija_neduoda_tonaciju_dera():
     candidate = build_track(
         "C",
         artist="B",
-        features=build_features(
-            cosine_to_query=0.9, axis=4, key="3B", key_confidence=1.0
-        ),
+        features=build_features(cosine_to_query=0.9, axis=4, key="3B", key_confidence=1.0),
     )
 
     # Act

@@ -43,9 +43,7 @@ def test_pavadinimo_paieska_nejautri_raidziu_dydziui(catalog_with_two_accounts):
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act — kitas raidžių dydis ir tarpai kraštuose
-    found = service.find_song(
-        tenant_id=SHARED_CATALOG, title="  BENDRA DAINA 0  "
-    )
+    found = service.find_song(tenant_id=SHARED_CATALOG, title="  BENDRA DAINA 0  ")
 
     # Assert
     assert [track.song_id for track in found] == ["s-900"]

@@ -57,9 +57,7 @@ def test_dublikatu_salinimas_nenurodo_ribojusio_filtro(document_query, document_
     service = make_service([document_query] + document_candidates)
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
     assert result.dalinis_rezultatas is True
@@ -72,9 +70,7 @@ def test_nerastos_dainos_uzklausa_kelia_daina_nerasta(document_query, document_c
 
     # Act & Assert
     with pytest.raises(TimbreError) as info:
-        service.search(
-            tenant_id="t-77", song_id="nera-tokios", filters=FilterSpec(), limit=10
-        )
+        service.search(tenant_id="t-77", song_id="nera-tokios", filters=FilterSpec(), limit=10)
     assert info.value.code is ErrorCode.DAINA_NERASTA
 
 
@@ -83,9 +79,7 @@ def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus(document_query, documen
     service = make_service([document_query] + document_candidates)
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
     assert result.items
@@ -111,9 +105,7 @@ def test_pirmas_rezultatas_turi_auksciausia_bala(filter_catalog_tracks):
     service = make_service(filter_catalog_tracks)
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
     scores = [item.final_score for item in result.items]
@@ -144,9 +136,7 @@ def test_uzklausos_daina_negrazinama_tarp_rezultatu(filter_catalog_tracks):
     service = make_service(filter_catalog_tracks)
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
     assert "Q" not in [item.track.song_id for item in result.items]
@@ -216,9 +206,7 @@ def test_pasalinimo_skaitikliai_tikrai_skaiciuoja(document_query, document_candi
     service = make_service([document_query] + document_candidates)
 
     # Act
-    result = service.search(
-        tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10
-    )
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
     assert result.removal_counts["duplicates"] >= 1

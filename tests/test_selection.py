@@ -90,19 +90,13 @@ def test_atlikejo_limitas_palieka_auksciausia_bala(document_scored):
     kept, removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)
 
     # Assert
-    kepler = [
-        item.track.song_id
-        for item in kept
-        if item.track.artist == "Kepler Grove"
-    ]
+    kepler = [item.track.song_id for item in kept if item.track.artist == "Kepler Grove"]
     assert kepler == ["K1"]
 
 
 def test_ivairove_duoda_k1_k5_k4_eile(document_scored, document_pairwise):
     # Arrange — po dublikatų ir atlikėjo limito lieka K1, K4, K5
-    survivors = [
-        item for item in document_scored if item.track.song_id in ("K1", "K4", "K5")
-    ]
+    survivors = [item for item in document_scored if item.track.song_id in ("K1", "K4", "K5")]
 
     # Act
     selected = select_diverse(survivors, document_pairwise, limit=3)

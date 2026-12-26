@@ -15,12 +15,12 @@ from .constants import VECTOR_DIM
 
 @dataclass(frozen=True)
 class Features:
-    vector: tuple[float, ...]        # VECTOR_DIM skaičių, normalizuotas (ilgis 1)
+    vector: tuple[float, ...]  # VECTOR_DIM skaičių, normalizuotas (ilgis 1)
     bpm: float
-    key: str                         # Camelot, pvz. "8A"; "" jei nežinoma
-    key_confidence: float            # [0; 1]
+    key: str  # Camelot, pvz. "8A"; "" jei nežinoma
+    key_confidence: float  # [0; 1]
     loudness_lufs: float
-    moods: dict[str, float]          # {"instrumentinė": 0.93, "tamsi": 0.71}
+    moods: dict[str, float]  # {"instrumentinė": 0.93, "tamsi": 0.71}
     feature_set: str = "synthetic-v1"
 
     def __post_init__(self) -> None:
@@ -31,16 +31,12 @@ class Features:
         to — vektorius su tuščiomis reikšmėmis paieškai grąžintų šiukšles.
         """
         if len(self.vector) != VECTOR_DIM:
-            raise ValueError(
-                f"vektoriaus ilgis {len(self.vector)}, turi būti {VECTOR_DIM}"
-            )
+            raise ValueError(f"vektoriaus ilgis {len(self.vector)}, turi būti {VECTOR_DIM}")
         for i, x in enumerate(self.vector):
             if not math.isfinite(x):
                 raise ValueError(f"vektoriaus reikšmė {i} nėra skaičius: {x!r}")
         if not 0.0 <= self.key_confidence <= 1.0:
-            raise ValueError(
-                f"key_confidence {self.key_confidence} už intervalo [0; 1]"
-            )
+            raise ValueError(f"key_confidence {self.key_confidence} už intervalo [0; 1]")
 
 
 @dataclass(frozen=True)

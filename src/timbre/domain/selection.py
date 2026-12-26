@@ -227,8 +227,7 @@ def _adjusted_score(
     similarities = [
         pairwise[key]
         for already in selected
-        if (key := pairwise_key(candidate.track.song_id, already.track.song_id))
-        in pairwise
+        if (key := pairwise_key(candidate.track.song_id, already.track.song_id)) in pairwise
     ]
     penalty = max(similarities, default=0.0)
     return MMR_RELEVANCE * candidate.total_score - MMR_PENALTY * penalty

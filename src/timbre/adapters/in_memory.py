@@ -56,11 +56,7 @@ class InMemoryCatalog:
 
     def _readable(self, tenant_id: str) -> list[Track]:
         """UŽKLAUSAI: bendras katalogas ir paties kliento įkeltos dainos."""
-        return [
-            track
-            for track in self._tracks
-            if track.tenant_id in (SHARED_CATALOG, tenant_id)
-        ]
+        return [track for track in self._tracks if track.tenant_id in (SHARED_CATALOG, tenant_id)]
 
     def _searchable(self) -> list[Track]:
         """ATSAKYMUI: tik bendras katalogas.
@@ -108,10 +104,7 @@ class InMemoryCatalog:
             track
             for track in self._readable(tenant_id)
             if track.title.casefold().strip() == wanted_title
-            and (
-                wanted_artist is None
-                or track.artist.casefold().strip() == wanted_artist
-            )
+            and (wanted_artist is None or track.artist.casefold().strip() == wanted_artist)
         ]
         found.sort(key=lambda track: track.song_id)
         return found
@@ -123,20 +116,14 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
-        visible = [
-            track
-            for track in self._searchable()
-            if track.song_id != query.song_id
-        ]
+        visible = [track for track in self._searchable() if track.song_id != query.song_id]
 
         # Kiekvienam filtrui ATSKIRAI, o ne pakopomis: jei skaičiuotume
         # pakopomis, paskutinis filtras visada atrodytų ribojantis labiausiai
         # vien dėl eilės tvarkos.
         survivors_per_filter = {
             "bpm": sum(1 for track in visible if passes_bpm(track, filters)),
-            "instrumental": sum(
-                1 for track in visible if passes_instrumental(track, filters)
-            ),
+            "instrumental": sum(1 for track in visible if passes_instrumental(track, filters)),
         }
 
         # Filtrai taikomi PAIEŠKOS METU, prieš balų skaičiavimą, o ne po jo.

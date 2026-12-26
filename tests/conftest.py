@@ -162,13 +162,9 @@ def document_candidates() -> list[Track]:
 
 
 @pytest.fixture
-def document_scored(
-    document_query: Track, document_candidates: list[Track]
-) -> list[ScoredTrack]:
+def document_scored(document_query: Track, document_candidates: list[Track]) -> list[ScoredTrack]:
     """Dokumento kandidatai, suskaičiuoti ir surikiuoti mažėjančiai."""
-    scored = score_all(
-        document_query, document_candidates, DOCUMENT_WEIGHTS, DEFAULT_STRATEGIES
-    )
+    scored = score_all(document_query, document_candidates, DOCUMENT_WEIGHTS, DEFAULT_STRATEGIES)
     return sort_scored(scored)
 
 
@@ -237,9 +233,7 @@ def catalog_with_two_accounts() -> list[Track]:
             f"s-{900 + index}",
             title=f"Bendra daina {index}",
             artist=f"Bendras atlikejas {index}",
-            features=build_features(
-                cosine_to_query=0.90 - index * 0.05, axis=40 + index
-            ),
+            features=build_features(cosine_to_query=0.90 - index * 0.05, axis=40 + index),
         )
         for index in range(4)
     ]
@@ -292,9 +286,7 @@ def scored_factory():
         tenant_id: str = SHARED_CATALOG,
     ) -> ScoredTrack:
         return ScoredTrack(
-            track=build_track(
-                song_id, title=title, artist=artist, tenant_id=tenant_id
-            ),
+            track=build_track(song_id, title=title, artist=artist, tenant_id=tenant_id),
             total_score=total_score,
             criterion_scores={},
         )

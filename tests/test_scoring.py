@@ -298,14 +298,14 @@ def test_svorine_suma_dalijama_is_svoriu_sumos():
     Čia suma sąmoningai 2,0."""
     # Arrange — abu kriterijai duoda 1,0, tad balas turi būti 1,0, ne 2,0
     query = make_features(bpm=124.0, key="8A", key_confidence=1.0)
-    candidate = make_features(cosine_to_query=1.0, bpm=124.0, key="8A",
-                              key_confidence=1.0)
+    candidate = make_features(cosine_to_query=1.0, bpm=124.0, key="8A", key_confidence=1.0)
     query_track = make_track("Q", "Uzklausa", "A", query)
     candidate_track = make_track("C", "Kandidatas", "B", candidate)
 
     # Act
-    scored = score_track(query_track, candidate_track,
-                         {"tempo": 1.0, "key": 1.0}, DEFAULT_STRATEGIES)
+    scored = score_track(
+        query_track, candidate_track, {"tempo": 1.0, "key": 1.0}, DEFAULT_STRATEGIES
+    )
 
     # Assert
     assert scored.total_score == pytest.approx(1.0, abs=0.001)

@@ -100,6 +100,7 @@ SONGS_PER_ARTIST = 4
 # žingsnis realiai ką nors daro.
 FILLER_MAX_COSINE = 0.55
 
+# fmt: off
 ARTISTS_A = (
     "Halide Bloom", "Vesper Lane", "Quiet Ferrite", "Nordal Set", "Amber Kiln",
     "Soft Meridian", "Cobalt Hour", "Pale Orbit", "Tin Garden", "Low Signal",
@@ -133,6 +134,7 @@ TITLE_PARTS_SECOND = (
     "Terrace", "Beacon", "Thread", "Vessel", "Meadow", "Glacier", "Summit",
     "Corridor", "Spiral",
 )
+# fmt: on
 
 
 def unit_vector(cosine_to_query: float, axis: int) -> list[float]:
@@ -168,9 +170,7 @@ def random_vector(rng: random.Random, cosine_to_query: float) -> list[float]:
 
 def shared_artists(count: int) -> list[str]:
     """Determinuotas bendro katalogo atlikėjų sąrašas."""
-    names = [
-        f"{first} {second}" for second in ARTIST_SECOND for first in ARTIST_FIRST
-    ]
+    names = [f"{first} {second}" for second in ARTIST_SECOND for first in ARTIST_FIRST]
     if count > len(names):
         raise RuntimeError(f"reikia {count} atlikėjų, o sudaromi tik {len(names)}")
     return names[:count]
@@ -284,9 +284,18 @@ def build_catalog() -> dict:
     # Užklausos vektorius yra pati ašis e0, todėl kosinusas su kandidatu
     # lygus to kandidato cos reikšmei.
     query = make_entry(
-        "t-0000", SHARED_CATALOG, "Pateikta daina", "A-1021",
-        cosine_to_query=1.0, axis=1, bpm=124.0, key="8A", key_confidence=0.81,
-        loudness_lufs=-8.2, instrumental=0.93, dark=0.71,
+        "t-0000",
+        SHARED_CATALOG,
+        "Pateikta daina",
+        "A-1021",
+        cosine_to_query=1.0,
+        axis=1,
+        bpm=124.0,
+        key="8A",
+        key_confidence=0.81,
+        loudness_lufs=-8.2,
+        instrumental=0.93,
+        dark=0.71,
     )
     query["features"]["vector"] = [1.0] + [0.0] * (VECTOR_DIM - 1)
     tracks.append(query)
@@ -295,12 +304,33 @@ def build_catalog() -> dict:
     # Šie lieka ant atskirų ašių, kad dokumento skaičiai atsikurtų tiksliai.
     axis = 1
     for row in DOCUMENT_TRACKS:
-        (song_id, title, artist, cosine_to_query, bpm, key,
-         key_confidence, loudness_lufs, instrumental, dark) = row
+        (
+            song_id,
+            title,
+            artist,
+            cosine_to_query,
+            bpm,
+            key,
+            key_confidence,
+            loudness_lufs,
+            instrumental,
+            dark,
+        ) = row
         tracks.append(
-            make_entry(song_id, SHARED_CATALOG, title, artist, cosine_to_query,
-                       axis, bpm, key, key_confidence, loudness_lufs,
-                       instrumental, dark)
+            make_entry(
+                song_id,
+                SHARED_CATALOG,
+                title,
+                artist,
+                cosine_to_query,
+                axis,
+                bpm,
+                key,
+                key_confidence,
+                loudness_lufs,
+                instrumental,
+                dark,
+            )
         )
         axis += 1
 
@@ -309,8 +339,14 @@ def build_catalog() -> dict:
     for artist in shared_artists(SHARED_FILLER // SONGS_PER_ARTIST):
         for position in range(SONGS_PER_ARTIST):
             tracks.append(
-                make_filler(rng, f"t-{song_number:04d}", SHARED_CATALOG,
-                            artist, used_titles, in_demo_window=position == 0)
+                make_filler(
+                    rng,
+                    f"t-{song_number:04d}",
+                    SHARED_CATALOG,
+                    artist,
+                    used_titles,
+                    in_demo_window=position == 0,
+                )
             )
             song_number += 1
 
@@ -321,8 +357,14 @@ def build_catalog() -> dict:
     for artist in ARTISTS_A:
         for position in range(SONGS_PER_ARTIST):
             tracks.append(
-                make_filler(rng, f"t-{song_number:04d}", TENANT_A,
-                            artist, used_titles, in_demo_window=position == 0)
+                make_filler(
+                    rng,
+                    f"t-{song_number:04d}",
+                    TENANT_A,
+                    artist,
+                    used_titles,
+                    in_demo_window=position == 0,
+                )
             )
             song_number += 1
 
@@ -331,8 +373,14 @@ def build_catalog() -> dict:
     for artist in ARTISTS_B:
         for position in range(SONGS_PER_ARTIST):
             tracks.append(
-                make_filler(rng, f"t-{song_number:04d}", TENANT_B,
-                            artist, used_titles, in_demo_window=position == 0)
+                make_filler(
+                    rng,
+                    f"t-{song_number:04d}",
+                    TENANT_B,
+                    artist,
+                    used_titles,
+                    in_demo_window=position == 0,
+                )
             )
             song_number += 1
 

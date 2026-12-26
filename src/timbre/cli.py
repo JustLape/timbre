@@ -66,9 +66,7 @@ def parse_weights(text: str) -> dict[str, float]:
                 f"svoris {name.strip()!r} nėra skaičius: {value.strip()!r}",
             ) from None
     if not weights:
-        raise TimbreError(
-            ErrorCode.NETINKAMAS_SVORIS, "svorių sąrašas tuščias"
-        )
+        raise TimbreError(ErrorCode.NETINKAMAS_SVORIS, "svorių sąrašas tuščias")
     return weights
 
 
@@ -84,26 +82,39 @@ def build_parser() -> argparse.ArgumentParser:
     kas = parser.add_mutually_exclusive_group(required=True)
     kas.add_argument("--song-id", help="užklausos dainos id")
     kas.add_argument("--title", help="užklausos dainos pavadinimas")
-    parser.add_argument("--artist", default=None,
-                        help="atlikėjas, tikslinantis --title")
-    parser.add_argument("--tenant", required=True,
-                        help="kliento id, pvz. t-77; bendras katalogas — bendras")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
-                        help=f"rezultatų kiekis (numatyta {DEFAULT_LIMIT})")
-    parser.add_argument("--artist-limit", type=int, default=DEFAULT_ARTIST_LIMIT,
-                        help=f"dainų iš to paties atlikėjo (numatyta {DEFAULT_ARTIST_LIMIT})")
+    parser.add_argument("--artist", default=None, help="atlikėjas, tikslinantis --title")
+    parser.add_argument(
+        "--tenant", required=True, help="kliento id, pvz. t-77; bendras katalogas — bendras"
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=DEFAULT_LIMIT,
+        help=f"rezultatų kiekis (numatyta {DEFAULT_LIMIT})",
+    )
+    parser.add_argument(
+        "--artist-limit",
+        type=int,
+        default=DEFAULT_ARTIST_LIMIT,
+        help=f"dainų iš to paties atlikėjo (numatyta {DEFAULT_ARTIST_LIMIT})",
+    )
     parser.add_argument("--bpm-min", type=float, default=None, help="tempo filtro apatinė riba")
     parser.add_argument("--bpm-max", type=float, default=None, help="tempo filtro viršutinė riba")
-    parser.add_argument("--instrumental-only", action="store_true",
-                        help="tik instrumentinės dainos")
-    parser.add_argument("--weights", default=None,
-                        help="svoriai vardais, pvz. vector=0.7,tempo=0.1")
-    parser.add_argument("--catalog", default=None,
-                        help="katalogo failas (numatyta data/catalog.json)")
-    parser.add_argument("--json", action="store_true",
-                        help="išvestis I etapo dokumento JSON forma")
-    parser.add_argument("--remove", action="store_true",
-                        help="pašalinti savo įkeltą dainą (bendro katalogo – negalima)")
+    parser.add_argument(
+        "--instrumental-only", action="store_true", help="tik instrumentinės dainos"
+    )
+    parser.add_argument(
+        "--weights", default=None, help="svoriai vardais, pvz. vector=0.7,tempo=0.1"
+    )
+    parser.add_argument(
+        "--catalog", default=None, help="katalogo failas (numatyta data/catalog.json)"
+    )
+    parser.add_argument("--json", action="store_true", help="išvestis I etapo dokumento JSON forma")
+    parser.add_argument(
+        "--remove",
+        action="store_true",
+        help="pašalinti savo įkeltą dainą (bendro katalogo – negalima)",
+    )
     return parser
 
 
@@ -130,9 +141,7 @@ def format_table(result: SearchResult) -> str:
         restricting = result.labiausiai_ribojes_filtras
         if restricting is not None:
             name = FILTER_NAMES.get(restricting, restricting)
-            lines.append(
-                f"\nRezultatų mažiau nei prašyta; labiausiai apribojo filtras: {name}"
-            )
+            lines.append(f"\nRezultatų mažiau nei prašyta; labiausiai apribojo filtras: {name}")
         else:
             lines.append(
                 "\nRezultatų mažiau nei prašyta; filtrai nieko neatmetė "
@@ -189,13 +198,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         # kodas dirba tik su id, tad dvi įvesties eigos susilieja į vieną.
         song_id = args.song_id
         if song_id is None:
-            found = service.find_song(
-                tenant_id=args.tenant, title=args.title, artist=args.artist
-            )
+            found = service.find_song(tenant_id=args.tenant, title=args.title, artist=args.artist)
             if len(found) > 1:
                 print(
-                    f"Pagal „{args.title}“ rasta {len(found)} dainos. "
-                    f"Nurodyk vieną su --song-id:",
+                    f"Pagal „{args.title}“ rasta {len(found)} dainos. Nurodyk vieną su --song-id:",
                     file=sys.stderr,
                 )
                 for track in found:
