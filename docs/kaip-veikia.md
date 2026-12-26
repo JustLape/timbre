@@ -182,11 +182,15 @@ Balai jau suskaičiuoti ir dainos surikiuotos nuo geriausios. Paimti pirmų deš
 
 **Kas daroma.** Iš dviejų vienodų dainų lieka ta, kurios balas didesnis. Dubliu laikoma daina, jei tinka bent vienas požymis:
 
-- sutampa **sutvarkytas pavadinimas**;
-- dainų vektorių kosinusas didesnis už 0,98, t. y. tai tas pats įrašas kitu vardu.
+- sutampa ir **sutvarkytas pavadinimas**, ir atlikėjas;
+- dainų vektorių kosinusas didesnis už 0,98, t. y. tai tas pats įrašas kitu vardu. Taip kandidatai lyginami ir su pačia užklausa, kad ji
+  negrįžtų kaip atsakymas.
 
 **Kodėl.** Ta pati daina kataloge gali būti keliais variantais: „Nightfield“, „Nightfield (Remix)“, „Nightfield - Radio Edit“. Visi
 skamba panašiai, tad visi patektų į dešimtuką.
+
+**Kodėl vien pavadinimo nepakanka.** Dainą „Home“ turi ir Michael Bublé, ir Edward Sharpe. Tai du skirtingi kūriniai, ir abu gali būti
+atsakyme.
 
 **Kaip tvarkomas pavadinimas.** Žingsniai eina būtent šia eile:
 
@@ -194,7 +198,7 @@ skamba panašiai, tad visi patektų į dešimtuką.
 |---|---|
 | 1. Didžiosios raidės virsta mažosiomis | „Nightfield“ → „nightfield“ |
 | 2. Išmetami skliaustai su viskuo, kas juose | „nightfield (remix)“ → „nightfield“ |
-| 3. Nukerpama nuo „feat“, „ft“ ar „featuring“ iki galo | „nightfield feat. mara vale“ → „nightfield“ |
+| 3. Nukerpamas svečias: nuo „feat“, „ft“ ar „featuring“ iki galo | „nightfield feat. mara vale“ → „nightfield“ |
 | 4. Išmetami versijų žodžiai: radio edit, remastered, remaster, remix, live | „nightfield - radio edit“ → „nightfield -“ |
 | 5. Išmetami ženklai, kurie nėra raidės, skaičiai ar tarpai | „nightfield -“ → „nightfield“ |
 | 6. Keli tarpai virsta vienu | |
@@ -202,8 +206,13 @@ skamba panašiai, tad visi patektų į dešimtuką.
 **Ribiniai atvejai.**
 
 - Svečias nukerpamas visas, ne tik žodis „feat“. Kitaip liktų „nightfield mara vale“, ir dublis būtų nepastebėtas.
+- „ft“ ne visada reiškia svečią. Po skaičiaus tai pėdos („6 ft Under“), o pradžioje – vardo dalis („Ft. Worth Blues“), todėl ten
+  nekerpama. Dėl to lieka nenukirptas ir „Summer 91 ft. Noizu“.
+- Skliaustai išmetami visi, tad „Suite (Part 1)“ ir „Suite (Part 2)“ laikomi ta pačia daina. Taip reikalauja I etapo taisyklė.
 - „Night Field“ ir „Nightfield“ yra skirtingi pavadinimai: tarpas svarbus.
-- „Live“, „Remix“ ir „!!!“ po tvarkymo lieka tušti. Tuščias pavadinimas nelaikomas sutapimu, nes apie tų dainų panašumą nieko nežinome.
+- „Live“, „Remix“ ir „!!!“ po tvarkymo lieka tušti. Tuščias pavadinimas arba nežinomas atlikėjas nelaikomas sutapimu, nes apie tokias
+  dainas nieko nežinome.
+- „Ž“ kompiuteryje gali būti vienas ženklas arba „Z“ ir atskiras paukščiukas. Prieš lyginant abu variantai suvienodinami.
 - Riba griežta: lygiai 0,98 dar nėra dublis. Dokumento pavyzdyje dviejų dainų kosinusas yra 0,95, ir abi turi likti.
 - Versijų žodžių sąrašas toks, koks patvirtintame dokumente. Jei į jį įrašytum vien „edit“, sugadintum tikrus pavadinimus, pvz.
   „The Edit“.
@@ -229,9 +238,13 @@ išmetamas visada, nes ieškai ne jo paties.
 | 0,877 | Slow Tide | Mara Vale | **lieka** |
 | 0,720 | Copper Dust | Juno Reef | nepatenka: per daug panaši į „Nightfield“, ją aplenkia įvairesnės |
 
-**Ribinis atvejis.** Didžiosios raidės ir tarpai kraštuose nesvarbūs: „Kepler Grove“ ir „kepler grove“ yra tas pats atlikėjas.
+**Ribiniai atvejai.**
 
-**Kur kode.** `domain/selection.py:apply_artist_limit`, testai `tests/test_selection.py`.
+- Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dubliai lyginami pagal tą pačią taisyklę.
+- „feat“ vardo gale nėra svečias: „Little Feat“ lieka „Little Feat“.
+- Jei atlikėjas nežinomas, limitas netaikomas: dvi tokios dainos gali būti skirtingų žmonių.
+
+**Kur kode.** `domain/selection.py:apply_artist_limit` ir `main_artist`, testai `tests/test_selection.py`.
 
 ### Įvairovė
 
@@ -516,7 +529,10 @@ pasikeitė kode, rašoma tik čia.
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
-| Dainą nusako pora: savininkas ir id | kai paskyros ir bendro katalogo id sutapdavo, viena iš dviejų dainų dingdavo | du paskutiniai testai faile `tests/test_tenant_isolation.py` |
+| Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Pati užklausa kitu vardu nebegrįžta | kandidatai buvo lyginami tik tarpusavyje | `test_copy_of_the_query_under_another_name_is_a_duplicate` faile `tests/test_search_service.py` |
+| Atlikėjas su svečiu yra tas pats atlikėjas, o „6 ft Under“ nebenukerpama | limitas praleisdavo „Adele“ ir „Adele feat. Mara“ kaip du atlikėjus | `tests/test_selection.py` |
+| Dainą nusako pora: savininkas ir id | kai paskyros ir bendro katalogo id sutapdavo, viena iš dviejų dainų dingdavo | `test_own_song_wins_over_a_shared_one_with_the_same_id` faile `tests/test_tenant_isolation.py` |
 | Daina su neįmanomu skaičiumi praleidžiama: tempas 0, nuotaika 7, nenormalizuotas vektorius | tokia daina gadindavo eilę, o tempas `NaN` ją iškeldavo į pirmą vietą | `tests/test_models.py` |
 | Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 

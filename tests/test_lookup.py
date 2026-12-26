@@ -4,6 +4,8 @@ The rules about tenants are the same as for ids. Otherwise a title, which is eas
 be a way around them.
 """
 
+import unicodedata
+
 import pytest
 
 from tests.conftest import build_track
@@ -118,3 +120,15 @@ def test_own_upload_is_found_by_title(catalog_with_two_accounts):
 
     # Assert
     assert [track.song_id for track in found] == ["s-999"]
+
+
+def test_song_is_found_in_either_unicode_form():
+    # Arrange: one character, or a plain letter and a separate mark above it
+    one, two = (unicodedata.normalize(form, "Žiema") for form in ("NFC", "NFD"))
+    service = SearchService(InMemoryCatalog([build_track("s-1", title=two, artist=two)]))
+
+    # Act
+    found = service.find_song(tenant_id=SHARED_CATALOG, title=one, artist=one)
+
+    # Assert
+    assert [track.song_id for track in found] == ["s-1"]

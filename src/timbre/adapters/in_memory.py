@@ -13,6 +13,7 @@ from ..domain.constants import (
 )
 from ..domain.models import CandidatePool, FilterSpec, Track
 from ..domain.scoring import cosine
+from ..domain.selection import fold
 
 
 def is_readable(owner: str | None, tenant_id: str) -> bool:
@@ -73,14 +74,12 @@ class InMemoryCatalog:
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
     ) -> list[Track]:
-        """Letter case and spaces at the ends do not matter. The songs come sorted by id."""
-        wanted_title = title.casefold().strip()
-        wanted_artist = artist.casefold().strip() if artist is not None else None
+        """Letter case and extra spaces do not matter. The songs come sorted by id."""
         found = [
             track
             for track in self._readable(tenant_id)
-            if track.title.casefold().strip() == wanted_title
-            and (wanted_artist is None or track.artist.casefold().strip() == wanted_artist)
+            if fold(track.title) == fold(title)
+            and (artist is None or fold(track.artist) == fold(artist))
         ]
         found.sort(key=lambda track: track.song_id)
         return found

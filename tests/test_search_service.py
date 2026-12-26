@@ -248,3 +248,38 @@ def test_filters_that_reject_the_same_songs_are_still_blamed():
     # Assert
     assert len(result.items) == 2
     assert result.most_restricting_filter is not None
+
+
+def test_copy_of_the_query_under_another_name_is_a_duplicate():
+    # Arrange: the same recording with another title and artist. The cosine of 0.98 is not a copy.
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me"),
+            build_track("copy", title="Other", artist="Else", cosine_to_query=0.981, axis=1),
+            build_track("near", title="Near", artist="Near", cosine_to_query=0.98, axis=2),
+        ]
+    )
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["near"]
+    assert result.removal_counts["duplicates"] == 1
+
+
+def test_song_by_the_query_artist_does_not_push_out_a_namesake():
+    # Arrange: two songs called "Home". The closer one is by the query's artist and leaves later.
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me"),
+            build_track("mine", title="Home", artist="Me", cosine_to_query=0.9, axis=1),
+            build_track("other", title="Home", artist="Else", cosine_to_query=0.8, axis=2),
+        ]
+    )
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["other"]

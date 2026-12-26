@@ -8,6 +8,7 @@ The rules need to know how similar the candidates are to each other. These numbe
 """
 
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 
 from .constants import (
@@ -23,9 +24,28 @@ from .models import ScoredTrack
 _VERSION_MARKERS = ("radio edit", "remastered", "remaster", "remix", "live")
 
 _BRACKETS = re.compile(r"[\(\[][^\)\]]*[\)\]]")
-_FEATURING = re.compile(r"\b(feat|ft|featuring)\b.*$")
+# A guest: "song feat. mara", "adele (ft mara)".
+_GUEST = re.compile(
+    r"""
+    [\s(\[]                                      # something goes before: not "Ft. Worth Blues"
+    (?: feat | featuring | (?<!\d\s) ft ) \b     # after a number it means feet: "6 ft Under"
+    \W* (?! (?: feat | featuring | ft ) \b ) \w  # a name goes after: not "Little Feat"
+    .*
+    """,
+    re.VERBOSE,
+)
 _NON_WORD = re.compile(r"[^\w\s]")
 _SPACES = re.compile(r"\s+")
+
+
+def fold(text: str) -> str:
+    """Make equal what a person would call the same: letter case, spaces and Unicode form."""
+    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+
+
+def main_artist(artist: str) -> str:
+    """Leave out the guests: "Adele feat. Mara" and "Adele" are the same artist."""
+    return _GUEST.sub("", fold(artist)).strip()
 
 
 def pairwise_key(a: str, b: str) -> tuple[str, str]:
@@ -39,9 +59,8 @@ def normalize_title(title: str) -> str:
     The guest is cut together with the name. Otherwise "Nightfield feat. Mara Vale" would become
     "nightfield mara vale" and would not match "Nightfield".
     """
-    text = title.casefold()
-    text = _BRACKETS.sub(" ", text)
-    text = _FEATURING.sub(" ", text)
+    text = _BRACKETS.sub(" ", fold(title))
+    text = _GUEST.sub(" ", text)
     for marker in _VERSION_MARKERS:
         text = re.sub(rf"\b{marker}\b", " ", text)
     text = _NON_WORD.sub(" ", text)
@@ -54,30 +73,30 @@ def remove_duplicates(
 ) -> tuple[list[ScoredTrack], int]:
     """Keep the best of the songs that are the same, and count the removed ones.
 
-    Two songs are the same if their normalized titles match or their cosine is above
+    Two songs are the same if both the title and the artist match, or if their cosine is above
     DUPLICATE_COSINE. A pair that is not in `pairwise` is not a duplicate.
     """
     kept: list[ScoredTrack] = []
-    kept_titles: set[str] = set()
+    kept_works: set[tuple[str, str]] = set()
     removed = 0
 
     for candidate in scored:
-        title = normalize_title(candidate.track.title)
-        # "Live", "Remix" and "!!!" all become "". That does not make them the same song.
-        is_duplicate = bool(title) and title in kept_titles
-        if not is_duplicate:
-            for already in kept:
-                key = pairwise_key(candidate.track.song_id, already.track.song_id)
-                similarity = pairwise.get(key)
-                if similarity is not None and similarity > DUPLICATE_COSINE:
-                    is_duplicate = True
-                    break
-        if is_duplicate:
+        work = (normalize_title(candidate.track.title), main_artist(candidate.track.artist))
+        # "Live" and "!!!" leave an empty title, and the artist may be unknown. Two unknown things
+        # are not the same thing.
+        same_work = all(work) and work in kept_works
+        # The vector score is the cosine with the query.
+        copy_of_query = candidate.criterion_scores.get("vector", 0.0) > DUPLICATE_COSINE
+        same_recording = any(
+            pairwise.get(pairwise_key(candidate.track.song_id, already.track.song_id), 0.0)
+            > DUPLICATE_COSINE
+            for already in kept
+        )
+        if same_work or copy_of_query or same_recording:
             removed += 1
         else:
             kept.append(candidate)
-            if title:
-                kept_titles.add(title)
+            kept_works.add(work)
 
     return kept, removed
 
@@ -91,14 +110,15 @@ def apply_artist_limit(
 
     `scored` must be sorted by score: the first songs of an artist are the ones that stay.
     """
-    query_key = query_artist.casefold().strip()
+    query_key = main_artist(query_artist)
     seen: dict[str, int] = {}
     kept: list[ScoredTrack] = []
     removed = 0
 
     for candidate in scored:
-        artist = candidate.track.artist.casefold().strip()
-        if artist == query_key or seen.get(artist, 0) >= per_artist:
+        artist = main_artist(candidate.track.artist)
+        # Songs without an artist may be by different people, so they are not limited.
+        if artist and (artist == query_key or seen.get(artist, 0) >= per_artist):
             removed += 1
             continue
         seen[artist] = seen.get(artist, 0) + 1

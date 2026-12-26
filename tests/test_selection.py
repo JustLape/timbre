@@ -1,9 +1,12 @@
 """Duplicates, artist limit and diversity: rules 5, 6 and 7 of the stage I document."""
 
+import unicodedata
+
 import pytest
 
 from timbre.domain.selection import (
     apply_artist_limit,
+    main_artist,
     normalize_title,
     remove_duplicates,
     select_diverse,
@@ -155,4 +158,130 @@ def test_empty_normalized_titles_are_not_duplicates(scored_factory):
 
     # Assert
     assert [item.track.song_id for item in kept] == ["A", "B", "C"]
+    assert removed == 0
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        # A guest is cut with or without a dot and a space
+        ("Shortie ft Maryou", "shortie"),
+        ("Song feat.Mara", "song"),
+        ("Song Ft. Mara", "song"),
+        ("Song featuring Mara feat. Juno", "song"),
+        ("Song feat. Feather", "song"),
+        ("Summer 91 feat. Mara", "summer 91"),
+        # After a number "ft" means feet, and a title can begin with it
+        ("6 ft Under", "6 ft under"),
+        ("6  ft  Under", "6 ft under"),
+        ("Ft. Worth Blues", "ft worth blues"),
+        ("Ft. Worth Blues ft. Mara", "ft worth blues"),
+        # Nothing is left of the title itself
+        ("(Intro) feat. Mara", ""),
+        # Not a marker, only a part of a word
+        ("Defeat Me", "defeat me"),
+        ("Feather", "feather"),
+    ],
+)
+def test_guest_is_cut_from_a_title(raw, expected):
+    # Act & Assert
+    assert normalize_title(raw) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Adele feat. Mara", "adele"),
+        ("Adele (ft Mara)", "adele"),
+        ("  ADELE ", "adele"),
+        # A name can end with the marker
+        ("Little Feat", "little feat"),
+        ("Little Feat feat. Mara", "little feat"),
+        ("Little Feat ft. Mara", "little feat"),
+        # A name can have no letters at all
+        ("!!!", "!!!"),
+        ("", ""),
+    ],
+)
+def test_main_artist_has_no_guests(raw, expected):
+    # Act & Assert
+    assert main_artist(raw) == expected
+
+
+def test_unicode_form_of_a_letter_does_not_matter():
+    # Arrange: one character, or a plain letter and a separate mark above it
+    one, two = unicodedata.normalize("NFC", "Žiema"), unicodedata.normalize("NFD", "Žiema")
+    assert one != two
+
+    # Act & Assert
+    assert normalize_title(one) == normalize_title(two) == "žiema"
+    assert main_artist(one) == main_artist(two) == "žiema"
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        (("Home", "Michael"), ("Home", "Edward")),
+        # "live" is cut as a version word, so both titles become "forever"
+        (("Live Forever", "Oasis"), ("Forever", "Chris")),
+        # Nobody knows whether two unknown artists are the same one
+        (("Home", ""), ("Home", "")),
+    ],
+)
+def test_same_title_by_another_artist_is_not_a_duplicate(scored_factory, first, second):
+    # Arrange
+    scored = [
+        scored_factory("A", 0.90, title=first[0], artist=first[1]),
+        scored_factory("B", 0.88, title=second[0], artist=second[1]),
+    ]
+
+    # Act
+    kept, removed = remove_duplicates(scored, {})
+
+    # Assert
+    assert [item.track.song_id for item in kept] == ["A", "B"]
+    assert removed == 0
+
+
+def test_same_title_with_a_guest_artist_is_a_duplicate(scored_factory):
+    # Arrange
+    scored = [
+        scored_factory("A", 0.90, title="Home", artist="Adele"),
+        scored_factory("B", 0.88, title="Home (Remix)", artist="Adele feat. Mara"),
+    ]
+
+    # Act
+    kept, removed = remove_duplicates(scored, {})
+
+    # Assert
+    assert [item.track.song_id for item in kept] == ["A"]
+    assert removed == 1
+
+
+def test_artist_with_a_guest_is_the_same_artist(scored_factory):
+    # Arrange
+    scored = [
+        scored_factory("A", 0.90, artist="Adele feat. Mara"),
+        scored_factory("B", 0.88, artist="Adele"),
+        scored_factory("C", 0.86, artist="Query Artist ft. Juno"),
+    ]
+
+    # Act
+    kept, removed = apply_artist_limit(scored, "query artist", per_artist=1)
+
+    # Assert
+    assert [item.track.song_id for item in kept] == ["A"]
+    assert removed == 2
+
+
+@pytest.mark.parametrize("query_artist", ["", "Somebody"])
+def test_unknown_artists_are_not_one_artist(scored_factory, query_artist):
+    # Arrange
+    scored = [scored_factory("A", 0.90, artist=""), scored_factory("B", 0.88, artist=" ")]
+
+    # Act
+    kept, removed = apply_artist_limit(scored, query_artist, per_artist=1)
+
+    # Assert
+    assert [item.track.song_id for item in kept] == ["A", "B"]
     assert removed == 0
