@@ -351,7 +351,8 @@ tai jam neleidžia: bendras katalogas tik skaitomas.
 
 **Kas daroma.** Jei `t-77` klausia `t-88` dainos, gauna tą pačią klaidą `DAINA_NERASTA`, kaip ir klausdamas visai nesančios.
 
-**Kodėl.** Kitoks atsakymas išduotų, kad toks id kažkur yra.
+**Kodėl.** Kitoks atsakymas išduotų, kad toks id kažkur yra. Dėl tos pačios priežasties programa nerodo svetimų dainų ir pranešime apie
+[praleistas dainas](#bloga-daina-praleidžiama-o-ne-sustabdo-programą).
 
 ### Kam apskritai reikia šalinimo
 
@@ -438,11 +439,14 @@ liktų sveikas.
 ### Bloga daina praleidžiama, o ne sustabdo programą
 
 **Kas daroma.** Kuriant dainą tikrinama, ar jos vektorius reikiamo ilgio, ar visi jo skaičiai tikri ir ar pasitikėjimas tarp 0 ir 1.
-Netinkama daina į paiešką nepatenka, o jos id ir priežastis įsimenami.
+Netinkama daina į paiešką nepatenka, o programa parašo jos id ir priežastį.
 
 **Kodėl.** Vektorius su tuščia reikšme sugadintų visą rikiavimą. Dėl vienos blogos dainos neturi dingti visos kitos.
 
-**Kur kode.** `domain/models.py:Features`, `adapters/json_catalog.py`.
+**Kas apie ją sužino.** Tik tas, kas ją matytų, jei ji būtų sveika: apie bendro katalogo dainą – visi, apie įkeltą – tik jos savininkas.
+Jei faile neparašyta, kieno daina, rodomas tik tokių dainų kiekis. Jų id galėtų išduoti svetimą dainą.
+
+**Kur kode.** `domain/models.py:Features`, `adapters/json_catalog.py:skipped_for`.
 
 ### Skirtingų modelių vektoriai nelyginami
 
@@ -488,6 +492,7 @@ pasikeitė kode, rašoma tik čia.
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
 | `--remove` iš failo išima tik vieną įrašą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
+| Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 
 ## 10. Pateiktų dokumentų patikslinimai
 
@@ -499,7 +504,7 @@ pasikeitė kode, rašoma tik čia.
 - JSON išvestyje neparašyta, kuris filtras apribojo rezultatą;
 - paaiškinimų būna iki penkių, o I etapas žada 2–4;
 - netikrinama, ar vektoriaus ilgis lygus 1 ir ar nuotaikos yra tarp 0 ir 1;
-- praleistos dainos priežastis įsimenama, bet nerodoma;
+- praleistos dainos priežastis įsimenama, bet nerodoma (vėliau pataisyta);
 - nėra automatinių taisyklių testų (Hypothesis).
 
 **Klaidų kodų yra penki, ne keturi** (docs/2, 1 skyrius). Penktas yra `KATALOGO_KLAIDA`.

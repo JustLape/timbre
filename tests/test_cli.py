@@ -1,8 +1,9 @@
-"""The arguments of the command line."""
+"""The command line: its arguments, what it prints and its exit codes."""
 
 import pytest
 
-from timbre.cli import FILTER_NAMES, build_parser, parse_weights
+from tests.conftest import make_entry, write_catalog
+from timbre.cli import FILTER_NAMES, build_parser, main, parse_weights
 from timbre.domain.errors import ErrorCode, TimbreError
 
 
@@ -61,3 +62,27 @@ def test_filters_have_lithuanian_names():
     # Assert
     assert FILTER_NAMES["bpm"] == "tempas"
     assert set(FILTER_NAMES) == {"bpm", "instrumental"}
+
+
+def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
+    # Arrange: a damaged shared song, one of another tenant and one without an owner
+    path = write_catalog(
+        tmp_path,
+        [
+            make_entry("s-1"),
+            make_entry("s-2", vector=[1.0]),
+            make_entry("m-2", "t-88", vector=[1.0]),
+            {**make_entry("m-3", vector=[1.0]), "tenant_id": None},
+        ],
+    )
+
+    # Act
+    exit_code = main(["--song-id", "s-1", "--tenant", "t-77", "--catalog", str(path)])
+
+    # Assert: the search itself works
+    assert exit_code == 0
+    assert capsys.readouterr().err.splitlines() == [
+        "Pastaba: praleista dainų, kurių duomenys netinkami: 1",
+        "  s-2 – vektoriaus ilgis 1, turi būti 256",
+        "Pastaba: praleista dainų, kurių savininkas nenurodytas: 1",
+    ]

@@ -6,20 +6,30 @@ song is removed.
 
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from ..domain import messages
 from ..domain.models import CandidatePool, Features, FilterSpec, Track
-from .in_memory import InMemoryCatalog
+from .in_memory import InMemoryCatalog, is_readable
 
 # Three folders up from src/timbre/adapters/.
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CATALOG_PATH = PROJECT_ROOT / "data" / "catalog.json"
 
 
+@dataclass(frozen=True)
+class SkippedSong:
+    """A song of the file that could not be used, and why."""
+
+    tenant_id: str | None  # None if the file does not say whose song it is
+    song_id: str
+    reason: str
+
+
 class JsonCatalogRepository:
-    """A `CatalogRepository` over a file. `skipped` has the songs that could not be used."""
+    """A `CatalogRepository` over a file."""
 
     def __init__(self, path: str | os.PathLike[str] | None = None) -> None:
         self.path = Path(path) if path is not None else DEFAULT_CATALOG_PATH
@@ -30,16 +40,22 @@ class JsonCatalogRepository:
         self.feature_set: str = raw.get("feature_set", "synthetic-v1")
 
         tracks: list[Track] = []
-        skipped: list[tuple[str, str]] = []
+        skipped: list[SkippedSong] = []
         for entry in raw.get("tracks", []):
-            song_id = str(entry.get("song_id", "?"))
             try:
                 tracks.append(self._build_track(entry))
             except (ValueError, TypeError, KeyError) as error:
                 # One bad song must not take all the others down with it.
-                skipped.append((song_id, str(error)))
+                owner = entry.get("tenant_id")
+                skipped.append(
+                    SkippedSong(
+                        tenant_id=owner if isinstance(owner, str) else None,
+                        song_id=str(entry.get("song_id", "?")),
+                        reason=str(error),
+                    )
+                )
 
-        self.skipped: list[tuple[str, str]] = skipped
+        self._skipped = skipped
         self._catalog = InMemoryCatalog(tracks)
 
     def _build_track(self, entry: dict[str, Any]) -> Track:
@@ -60,6 +76,15 @@ class JsonCatalogRepository:
             artist=str(entry["artist"]),
             features=features,
         )
+
+    def skipped_for(self, tenant_id: str) -> list[SkippedSong]:
+        """Return the skipped songs that this tenant may know about."""
+        return [song for song in self._skipped if is_readable(song.tenant_id, tenant_id)]
+
+    @property
+    def skipped_without_owner(self) -> int:
+        """Only a number, because an id could belong to another tenant."""
+        return sum(song.tenant_id is None for song in self._skipped)
 
     def get_track(self, tenant_id: str, song_id: str) -> Track | None:
         return self._catalog.get_track(tenant_id, song_id)

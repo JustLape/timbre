@@ -159,6 +159,20 @@ def format_json(result: SearchResult) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
+def _print_skipped(repo: JsonCatalogRepository, tenant_id: str) -> None:
+    """Songs that cannot be found are better noticed now than searched for later."""
+    songs = repo.skipped_for(tenant_id)
+    if songs:
+        print(f"Pastaba: praleista dainų, kurių duomenys netinkami: {len(songs)}", file=sys.stderr)
+        for song in songs:
+            print(f"  {song.song_id} – {song.reason}", file=sys.stderr)
+    if repo.skipped_without_owner:
+        print(
+            f"Pastaba: praleista dainų, kurių savininkas nenurodytas: {repo.skipped_without_owner}",
+            file=sys.stderr,
+        )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     _use_utf8_output()
     args = build_parser().parse_args(argv)
@@ -168,12 +182,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         repo = JsonCatalogRepository(args.catalog)
         service = SearchService(repo)
 
-        if repo.skipped:
-            print(
-                f"Pastaba: {len(repo.skipped)} daina(-os) neindeksuota dėl netinkamų "
-                f"požymių: {', '.join(song_id for song_id, _ in repo.skipped)}",
-                file=sys.stderr,
-            )
+        _print_skipped(repo, args.tenant)
 
         # Turn a title into an id first, so that the rest works with ids only.
         song_id = args.song_id

@@ -15,6 +15,11 @@ from ..domain.models import CandidatePool, FilterSpec, Track
 from ..domain.scoring import cosine
 
 
+def is_readable(owner: str | None, tenant_id: str) -> bool:
+    """Tell whether a tenant may know about a song of this owner: a shared one or their own."""
+    return owner in (SHARED_CATALOG, tenant_id)
+
+
 def passes_bpm(track: Track, filters: FilterSpec) -> bool:
     """A limit that is not given lets every song through."""
     bpm = track.features.bpm
@@ -42,7 +47,7 @@ class InMemoryCatalog:
 
     def _readable(self, tenant_id: str) -> list[Track]:
         """Songs to search by: the shared ones and the tenant's own."""
-        return [track for track in self._tracks if track.tenant_id in (SHARED_CATALOG, tenant_id)]
+        return [track for track in self._tracks if is_readable(track.tenant_id, tenant_id)]
 
     def _searchable(self) -> list[Track]:
         """Songs that can be results: only the shared ones.

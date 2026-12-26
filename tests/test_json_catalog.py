@@ -5,44 +5,62 @@ from pathlib import Path
 
 import pytest
 
-from tests.conftest import unit_vector_with_cosine
+from tests.conftest import catalog_text, make_entry, write_catalog
 from timbre.adapters.json_catalog import JsonCatalogRepository
-from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL, SHARED_CATALOG
-
-
-def make_entry(song_id: str, tenant_id: str = SHARED_CATALOG, **changes) -> dict:
-    """One song as it is written in the file. `changes` replace its features."""
-    return {
-        "song_id": song_id,
-        "tenant_id": tenant_id,
-        "title": f"Title {song_id}",
-        "artist": f"Artist {song_id}",
-        "features": {
-            "vector": list(unit_vector_with_cosine(0.8, axis=1)),
-            "bpm": 124.0,
-            "key": "8A",
-            "key_confidence": 0.81,
-            "loudness_lufs": -8.2,
-            "moods": {MOOD_INSTRUMENTAL: 0.93, MOOD_DARK: 0.71},
-            **changes,
-        },
-    }
-
-
-def catalog_text(entries: list[dict], **fields) -> str:
-    """The whole file, laid out the way `scripts/seed_catalog.py` writes it."""
-    catalog = {"feature_set": "synthetic-v1", "generated_with_seed": 1, **fields, "tracks": entries}
-    return json.dumps(catalog, ensure_ascii=False, indent=1) + "\n"
-
-
-def write_catalog(folder: Path, entries: list[dict], **fields) -> Path:
-    path = folder / "catalog.json"
-    path.write_text(catalog_text(entries, **fields), encoding="utf-8", newline="\n")
-    return path
+from timbre.domain.constants import SHARED_CATALOG
 
 
 def ids_in(path: Path) -> list[str]:
     return [entry["song_id"] for entry in json.loads(path.read_text(encoding="utf-8"))["tracks"]]
+
+
+# --- Songs that cannot be used --------------------------------------------------------------------
+
+
+def test_tenant_learns_only_about_shared_and_own_skipped_songs(tmp_path):
+    # Arrange: three damaged songs, one of each owner
+    path = write_catalog(
+        tmp_path,
+        [
+            make_entry("s-1", bpm=None),
+            make_entry("m-1", "t-77", bpm=None),
+            make_entry("m-2", "t-88", bpm=None),
+        ],
+    )
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    assert [song.song_id for song in repo.skipped_for("t-77")] == ["s-1", "m-1"]
+    assert [song.song_id for song in repo.skipped_for("t-88")] == ["s-1", "m-2"]
+    assert [song.song_id for song in repo.skipped_for(SHARED_CATALOG)] == ["s-1"]
+
+
+def test_skipped_song_has_a_reason(tmp_path):
+    # Arrange: the vector has 3 numbers
+    path = write_catalog(tmp_path, [make_entry("s-1", vector=[1.0, 0.0, 0.0])])
+
+    # Act
+    (song,) = JsonCatalogRepository(path).skipped_for(SHARED_CATALOG)
+
+    # Assert
+    assert song.reason == "vektoriaus ilgis 3, turi būti 256"
+
+
+@pytest.mark.parametrize("owner", [None, 77, ["t-77"]])
+def test_skipped_song_without_an_owner_is_only_counted(tmp_path, owner):
+    # Arrange: nobody knows whose song it is, so its id must not be shown to anyone
+    entry = {**make_entry("m-1", bpm=None), "tenant_id": owner}
+    path = write_catalog(tmp_path, [entry, make_entry("s-1")])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    assert repo.skipped_without_owner == 1
+    assert repo.skipped_for("t-77") == []
+    assert repo.skipped_for(SHARED_CATALOG) == []
 
 
 # --- Removing a song ------------------------------------------------------------------------------

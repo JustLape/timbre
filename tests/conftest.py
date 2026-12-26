@@ -3,7 +3,9 @@
 The query Q and the candidates K1 to K6 are the example of the stage I document.
 """
 
+import json
 import math
+from pathlib import Path
 
 import pytest
 
@@ -96,6 +98,37 @@ def build_track(
         artist=artist,
         features=features if features is not None else build_features(**feature_kwargs),  # type: ignore[arg-type]
     )
+
+
+def make_entry(song_id: str, tenant_id: str = SHARED_CATALOG, **changes) -> dict:
+    """One song as it is written in the file. `changes` replace its features."""
+    return {
+        "song_id": song_id,
+        "tenant_id": tenant_id,
+        "title": f"Title {song_id}",
+        "artist": f"Artist {song_id}",
+        "features": {
+            "vector": list(unit_vector_with_cosine(0.8, axis=1)),
+            "bpm": 124.0,
+            "key": "8A",
+            "key_confidence": 0.81,
+            "loudness_lufs": -8.2,
+            "moods": {MOOD_INSTRUMENTAL: 0.93, MOOD_DARK: 0.71},
+            **changes,
+        },
+    }
+
+
+def catalog_text(entries: list[dict], **fields) -> str:
+    """The whole file, laid out the way `scripts/seed_catalog.py` writes it."""
+    catalog = {"feature_set": "synthetic-v1", "generated_with_seed": 1, **fields, "tracks": entries}
+    return json.dumps(catalog, ensure_ascii=False, indent=1) + "\n"
+
+
+def write_catalog(folder: Path, entries: list[dict], **fields) -> Path:
+    path = folder / "catalog.json"
+    path.write_text(catalog_text(entries, **fields), encoding="utf-8", newline="\n")
+    return path
 
 
 def sort_scored(scored: list[ScoredTrack]) -> list[ScoredTrack]:
