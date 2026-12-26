@@ -1,10 +1,20 @@
 """The command line: its arguments, what it prints and its exit codes."""
 
+import json
+
 import pytest
 
 from tests.conftest import make_entry, write_catalog
-from timbre.cli import FILTER_NAMES, build_parser, main, parse_weights
+from timbre.cli import (
+    FILTER_NAMES,
+    build_parser,
+    format_json,
+    format_table,
+    main,
+    parse_weights,
+)
 from timbre.domain.errors import ErrorCode, TimbreError
+from timbre.domain.models import SearchResult
 
 
 @pytest.mark.stage2
@@ -100,3 +110,29 @@ def test_damaged_catalog_is_one_line_with_a_code(tmp_path, capsys):
     assert exit_code == 1
     (line,) = capsys.readouterr().err.splitlines()
     assert line.startswith("[KATALOGO_KLAIDA] ")
+
+
+@pytest.mark.parametrize(
+    ("blamed", "message"),
+    [
+        ("bpm", "Rezultatų mažiau nei prašyta; labiausiai apribojo filtras: tempas"),
+        (None, "Rezultatų mažiau nei prašyta, bet ne dėl filtrų"),
+    ],
+)
+def test_table_says_why_there_are_fewer_songs(blamed, message):
+    # Act
+    table = format_table(SearchResult(items=[], is_partial=True, most_restricting_filter=blamed))
+
+    # Assert
+    assert message in table
+
+
+@pytest.mark.parametrize(("blamed", "name"), [("bpm", "tempas"), (None, None)])
+def test_json_names_the_filter_only_when_songs_are_missing(blamed, name):
+    # Arrange
+    partial = SearchResult(items=[], is_partial=True, most_restricting_filter=blamed)
+    full = SearchResult(items=[], is_partial=False)
+
+    # Act & Assert
+    assert json.loads(format_json(partial))["labiausiai_ribojes_filtras"] == name
+    assert "labiausiai_ribojes_filtras" not in json.loads(format_json(full))

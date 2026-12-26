@@ -36,6 +36,10 @@ def passes_instrumental(track: Track, filters: FilterSpec) -> bool:
     return track.features.moods.get(MOOD_INSTRUMENTAL, 0.0) >= INSTRUMENTAL_THRESHOLD
 
 
+def passes_all(track: Track, filters: FilterSpec) -> bool:
+    return passes_bpm(track, filters) and passes_instrumental(track, filters)
+
+
 class InMemoryCatalog:
     """A `CatalogRepository` over a list of songs.
 
@@ -91,7 +95,9 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
-        visible = [track for track in self._searchable() if track.identity != query.identity]
+        others = [track for track in self._searchable() if track.identity != query.identity]
+        # The query's artist never gets into the results, so their songs must not take places here.
+        visible = [track for track in others if not same_artist(track.artist, query.artist)]
 
         # Every filter is counted alone. If they were counted one after another, the last one would
         # always look like the strictest.
@@ -102,14 +108,8 @@ class InMemoryCatalog:
 
         # Filter first, then take the closest songs. The other way round, a narrow filter would
         # leave almost none of them.
-        matching = [
-            track
-            for track in visible
-            if passes_bpm(track, filters) and passes_instrumental(track, filters)
-        ]
-        # The query's artist never gets into the results, so their songs must not take places here.
-        others = [track for track in matching if not same_artist(track.artist, query.artist)]
-        others.sort(
+        matching = [track for track in visible if passes_all(track, filters)]
+        matching.sort(
             key=lambda track: (
                 -cosine(query.features.vector, track.features.vector),
                 track.song_id,
@@ -117,10 +117,10 @@ class InMemoryCatalog:
         )
 
         return CandidatePool(
-            candidates=others[:pool_size],
+            candidates=matching[:pool_size],
             visible_count=len(visible),
             survivors_per_filter=survivors_per_filter,
-            by_query_artist=len(matching) - len(others),
+            by_query_artist=sum(passes_all(track, filters) for track in others) - len(matching),
         )
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:

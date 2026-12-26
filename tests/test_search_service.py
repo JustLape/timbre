@@ -5,13 +5,19 @@ import pytest
 from tests.conftest import build_features, build_track
 from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
-from timbre.domain.constants import MOOD_INSTRUMENTAL, POOL_SIZE
+from timbre.domain.constants import MOOD_INSTRUMENTAL
 from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.models import FilterSpec
 
 
 def make_service(tracks) -> SearchService:
     return SearchService(InMemoryCatalog(tracks))
+
+
+@pytest.fixture
+def three_candidates(monkeypatch) -> None:
+    """Take only 3 candidates and not 200, so that a test needs only a few songs."""
+    monkeypatch.setattr("timbre.app.search_service.POOL_SIZE", 3)
 
 
 @pytest.mark.stage2
@@ -285,30 +291,21 @@ def test_song_by_the_query_artist_does_not_push_out_a_namesake():
     assert [item.track.song_id for item in result.items] == ["other"]
 
 
-def test_songs_by_the_query_artist_do_not_take_the_places_of_others():
-    # Arrange: the 200 closest songs are by the query's artist, and only 200 become candidates
+def test_songs_by_the_query_artist_do_not_take_the_places_of_others(three_candidates):
+    # Arrange: the three closest songs are by the query's artist
     own = [
         build_track(f"own-{i}", title=f"Own {i}", artist="Me", cosine_to_query=0.95, axis=1 + i)
-        for i in range(POOL_SIZE)
-    ]
-    others = [
-        build_track(
-            f"other-{i}",
-            title=f"Other {i}",
-            artist=f"Artist {i}",
-            cosine_to_query=0.9,
-            axis=1 + POOL_SIZE + i,
-        )
         for i in range(3)
     ]
-    service = make_service([build_track("Q", title="Query", artist="Me"), *own, *others])
+    other = build_track("other", title="Other", artist="Else", cosine_to_query=0.8, axis=10)
+    service = make_service([build_track("Q", title="Query", artist="Me"), *own, other])
 
     # Act
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
 
     # Assert
-    assert [item.track.song_id for item in result.items] == ["other-0", "other-1", "other-2"]
-    assert result.removal_counts["artist_limit"] == POOL_SIZE
+    assert [item.track.song_id for item in result.items] == ["other"]
+    assert result.removal_counts["artist_limit"] == 3
 
 
 def test_songs_by_the_query_artist_are_counted_only_if_they_pass_the_filters():
@@ -332,3 +329,53 @@ def test_songs_by_the_query_artist_are_counted_only_if_they_pass_the_filters():
     # Assert
     assert result.items == []
     assert result.removal_counts["artist_limit"] == 2
+
+
+def test_filter_is_not_blamed_when_enough_songs_passed_it(three_candidates):
+    # Arrange: the filter removes one song, but the rest still fill all places for candidates. The
+    # list is short because they are by one artist.
+    passes = [
+        build_track(f"s-{i}", title=f"Song {i}", artist="One", cosine_to_query=0.8, axis=1 + i)
+        for i in range(3)
+    ]
+    fails = build_track("slow", title="Slow", artist="Two", bpm=60.0, cosine_to_query=0.8, axis=10)
+    service = make_service([build_track("Q", title="Query", artist="Me"), *passes, fails])
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(bpm_min=100.0))
+
+    # Assert
+    assert result.is_partial is True
+    assert result.most_restricting_filter is None
+
+
+def test_filter_is_not_blamed_when_nothing_is_missing(filter_catalog_tracks):
+    # Arrange: 4 songs pass the filter and 4 are requested
+    service = make_service(filter_catalog_tracks)
+
+    # Act
+    result = service.search(
+        tenant_id="t-77", song_id="Q", filters=FilterSpec(bpm_min=121.0, bpm_max=123.0), limit=4
+    )
+
+    # Assert
+    assert result.is_partial is False
+    assert result.most_restricting_filter is None
+
+
+def test_filter_is_not_blamed_for_songs_that_could_not_be_results():
+    # Arrange: the filter removes only a song by the query's artist
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me"),
+            build_track("own", title="Own", artist="Me", bpm=60.0, cosine_to_query=0.8, axis=1),
+            build_track("other", title="Other", artist="Else", cosine_to_query=0.8, axis=2),
+        ]
+    )
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(bpm_min=100.0))
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["other"]
+    assert result.most_restricting_filter is None

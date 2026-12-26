@@ -106,11 +106,12 @@ class SearchService:
             for item in selected
         ]
 
-        # 9. Return the results.
+        # 9. Return the results. If there are too few, say which filter to loosen.
+        is_partial = len(items) < limit
         return SearchResult(
             items=items,
-            is_partial=len(items) < limit,
-            most_restricting_filter=self._most_restricting_filter(pool),
+            is_partial=is_partial,
+            most_restricting_filter=self._most_restricting_filter(pool) if is_partial else None,
             removal_counts={
                 "duplicates": removed_duplicates,
                 "artist_limit": removed_artist + pool.by_query_artist,
@@ -189,14 +190,16 @@ class SearchService:
 
     @staticmethod
     def _most_restricting_filter(pool: CandidatePool) -> str | None:
-        """Name the filter that lets the fewest songs through, or None if none removed anything.
+        """Name the filter that lets the fewest songs through, or None if no filter is to blame.
 
-        A filter removed something only if fewer songs pass it than were visible before filtering.
-        The length of the candidate list would not do: it is never longer than POOL_SIZE.
+        If all places for candidates are taken, enough songs passed the filters. Something else made
+        the list short: duplicates, the artist limit or POOL_SIZE itself.
         """
-        survivors = pool.survivors_per_filter
-        if not survivors:
+        if len(pool.candidates) >= POOL_SIZE:
             return None
-        if all(count >= pool.visible_count for count in survivors.values()):
-            return None
-        return min(survivors, key=lambda name: (survivors[name], name))
+        removing = {
+            name: count
+            for name, count in pool.survivors_per_filter.items()
+            if count < pool.visible_count
+        }
+        return min(removing, key=lambda name: (removing[name], name), default=None)

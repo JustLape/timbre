@@ -75,8 +75,8 @@ class FilterSpec:
 @dataclass(frozen=True)
 class CandidatePool:
     candidates: list[Track]
-    # Songs visible before any filter. Nothing else can tell whether a filter removed anything, so
-    # there is no default value to hide behind.
+    # Songs that could be results if there were no filters. Nothing else can tell whether a filter
+    # removed anything, so there is no default value to hide behind.
     visible_count: int
     survivors_per_filter: dict[str, int] = field(default_factory=dict)
     by_query_artist: int = 0  # songs that pass the filters but are by the query's artist
@@ -101,5 +101,5 @@ class ResultItem:
 class SearchResult:
     items: list[ResultItem]
     is_partial: bool  # fewer songs than asked for
-    most_restricting_filter: str | None = None  # None if no filter removed anything
+    most_restricting_filter: str | None = None  # None if no filter is to blame
     removal_counts: dict[str, int] = field(default_factory=dict)

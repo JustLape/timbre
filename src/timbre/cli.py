@@ -14,7 +14,7 @@ from collections.abc import Sequence
 
 from .adapters.json_catalog import JsonCatalogRepository
 from .app.search_service import SearchService
-from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, DEFAULT_WEIGHTS
+from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, DEFAULT_WEIGHTS, POOL_SIZE
 from .domain.errors import ErrorCode, TimbreError
 from .domain.models import FilterSpec, SearchResult
 
@@ -122,14 +122,13 @@ def format_table(result: SearchResult) -> str:
         lines.append("    (nė vienos dainos neatitiko užklausos)")
 
     if result.is_partial:
-        restricting = result.most_restricting_filter
-        if restricting is not None:
-            name = FILTER_NAMES.get(restricting, restricting)
+        name = _blamed_filter(result)
+        if name is not None:
             lines.append(f"\nRezultatų mažiau nei prašyta; labiausiai apribojo filtras: {name}")
         else:
             lines.append(
-                "\nRezultatų mažiau nei prašyta; filtrai nieko neatmetė "
-                "(apribojo dublikatų šalinimas arba atlikėjo limitas)"
+                f"\nRezultatų mažiau nei prašyta, bet ne dėl filtrų: lyginama iki {POOL_SIZE} "
+                "panašiausių dainų, o dublikatai ir to paties atlikėjo dainos atmetamos"
             )
     # Diversity only sorts, it removes nothing. Its number is the songs beyond the requested limit.
     lines.append(
@@ -140,9 +139,17 @@ def format_table(result: SearchResult) -> str:
     return "\n".join(lines)
 
 
+def _blamed_filter(result: SearchResult) -> str | None:
+    name = result.most_restricting_filter
+    return None if name is None else FILTER_NAMES.get(name, name)
+
+
 def format_json(result: SearchResult) -> str:
-    """The results in the JSON form of the stage I document."""
-    payload = {
+    """The results in the JSON form of the stage I document.
+
+    One key more only if songs are missing: which filter to loosen.
+    """
+    payload: dict[str, object] = {
         "rezultatai": [
             {
                 "daina": item.track.title,
@@ -156,6 +163,8 @@ def format_json(result: SearchResult) -> str:
         ],
         "dalinis_rezultatas": result.is_partial,
     }
+    if result.is_partial:
+        payload["labiausiai_ribojes_filtras"] = _blamed_filter(result)
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
