@@ -162,7 +162,7 @@ class JsonCatalogRepository:
             # "utf-8-sig" also accepts the invisible mark that some Windows editors put first.
             raw = json.loads(self.path.read_text(encoding="utf-8-sig"))
         except ValueError as error:  # broken JSON or another encoding
-            raise self._damaged(messages.not_json(error)) from error
+            raise self._damaged(messages.wrong_file_format(error)) from error
         if not isinstance(raw, dict) or not isinstance(raw.get("tracks"), list):
             raise self._damaged(messages.NO_TRACKS)
         return raw

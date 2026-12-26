@@ -15,9 +15,9 @@ Kiekviena taisyklė turi priežastį ir būdą pasitikrinti. Visas patikras iš 
 
 - **`domain/` tik skaičiuoja.** Nei failų, nei tinklo, nei spausdinimo, nei laikrodžio, nei atsitiktinių skaičių. Tada jį galima
   patikrinti keliais ranka parašytais skaičiais. Pasitikrinti: `grep -rn -e sqlite3 -e argparse -e json -e open src/timbre/domain/`
-  nieko neranda, todėl tų žodžių nerašyk ir paaiškinimuose.
+  nieko neranda, todėl tų žodžių nerašyk nei varduose, nei paaiškinimuose.
 - **Priklausomybės rodo į vidų:** `cli` → `app` → `domain`, o `adapters` įgyvendina tai, ko prašo `ports`. Konkrečią saugyklą
-  pasirenka tik `cli.py`.
+  pasirenka tik `cli.py`. Šią ir ankstesnę taisyklę tikrina `tests/test_architecture.py`.
 - **`tenant_id` privalomas visur** ir neturi numatytosios reikšmės. Pamiršus jį programa sustoja, o ne parodo svetimas dainas.
 - **Kas ką mato, sprendžia trys funkcijos** `_readable`, `_searchable` ir `_owned` faile `src/timbre/adapters/in_memory.py`. Kiti
   metodai pradeda nuo jų.
@@ -36,7 +36,7 @@ Kiekviena taisyklė turi priežastį ir būdą pasitikrinti. Visas patikras iš 
 - `test_scoring.py` tikrina `scoring.py` ir taip toliau. Kiti failai tikrina ne vieną modulį, o vieną pažadą:
   `test_approved_values.py` – patvirtintos reikšmės nepasikeitė, `test_properties.py` – taisyklės galioja bet kokioms dainoms,
   `test_repository_contract.py` – visos saugyklos elgiasi vienodai, `test_tenant_isolation.py` – svetimų dainų niekas nemato,
-  `test_lookup.py` – dainą galima rasti pagal pavadinimą.
+  `test_lookup.py` – dainą galima rasti pagal pavadinimą, `test_architecture.py` – aplankai žino tik tai, ką turi žinoti.
 - Klaidai pirma rašomas testas, kuris krenta, tik tada pataisymas.
 - Laukiamos reikšmės imamos iš dokumento arba suskaičiuojamos ranka, ne nukopijuojamos iš programos išvesties.
 

@@ -53,7 +53,7 @@ from timbre.domain import messages
             messages.catalog_damaged("a.json", messages.NO_TRACKS),
             "katalogo failas a.json netinkamas: nėra dainų sąrašo „tracks“",
         ),
-        (messages.not_json(ValueError("line 1")), "tai ne UTF-8 koduotės JSON (line 1)"),
+        (messages.wrong_file_format(ValueError("line 1")), "tai ne UTF-8 koduotės JSON (line 1)"),
     ],
 )
 def test_error(text, expected):

@@ -62,7 +62,7 @@ def catalog_damaged(path: object, reason: str) -> str:
     return f"katalogo failas {path} netinkamas: {reason}"
 
 
-def not_json(error: ValueError) -> str:
+def wrong_file_format(error: ValueError) -> str:
     return f"tai ne UTF-8 koduotės JSON ({error})"
 
 
