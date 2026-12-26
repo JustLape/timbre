@@ -394,7 +394,7 @@ def build_catalog() -> dict:
 def main() -> int:
     catalog = build_catalog()
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with OUTPUT_PATH.open("w", encoding="utf-8") as handle:
+    with OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(catalog, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
 

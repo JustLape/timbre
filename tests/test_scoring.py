@@ -218,7 +218,7 @@ def test_nezinoma_tonacija_duoda_nuli():
 def test_nuotaikos_balas_be_bendru_raktu_yra_nulis():
     # Arrange
     query = make_features(moods={MOOD_INSTRUMENTAL: 0.93})
-    candidate = make_features(moods={"energinga": 0.93})
+    candidate = make_features(moods={"energetic": 0.93})
 
     # Act
     score = MoodCriterion().score(query, candidate)
@@ -342,7 +342,7 @@ def test_nuotaikos_vidurkis_imamas_tik_per_bendrus_raktus():
     tyliai mažintų balą, o taisyklė sako aiškiai: tik per bendrus."""
     # Arrange — bendras tik vienas raktas, ir jo reikšmės sutampa
     query = make_features(moods={MOOD_INSTRUMENTAL: 0.9, MOOD_DARK: 0.1})
-    candidate = make_features(moods={MOOD_INSTRUMENTAL: 0.9, "energinga": 0.9})
+    candidate = make_features(moods={MOOD_INSTRUMENTAL: 0.9, "energetic": 0.9})
 
     # Act
     score = MoodCriterion().score(query, candidate)

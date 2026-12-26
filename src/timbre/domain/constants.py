@@ -21,8 +21,8 @@ LOUDNESS_SCALE = 6.0  # exp(-|d|/s)
 KEY_MAX_STEPS = 4.0  # max(0, 1 - žingsniai/KEY_MAX_STEPS)
 INSTRUMENTAL_THRESHOLD = 0.5  # nuo kada daina laikoma instrumentine
 MIN_EXPLANATIONS = 2  # paaiškinimų vienam rezultatui
-MOOD_INSTRUMENTAL = "instrumentinė"  # nuotaikos rakto pavadinimas
-MOOD_DARK = "tamsi"
+MOOD_INSTRUMENTAL = "instrumental"  # nuotaikos rakto pavadinimas
+MOOD_DARK = "dark"
 
 # Bendro katalogo žyma. Patvirtinto I etapo dokumento 4 skyrius pažodžiui:
 # „Žyma `bendras` pažymi viešąjį katalogą, kurį mato visi."

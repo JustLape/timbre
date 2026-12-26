@@ -25,7 +25,7 @@ def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus():
         "C",
         artist="B",
         features=build_features(
-            cosine_to_query=0.05, axis=7, bpm=71.0, key="", moods={"kita": 0.1}
+            cosine_to_query=0.05, axis=7, bpm=71.0, key="", moods={"other": 0.1}
         ),
     )
 
@@ -43,7 +43,7 @@ def test_garantija_laikosi_ir_kai_prasoma_daugiau_nei_dvieju():
         "C",
         artist="B",
         features=build_features(
-            cosine_to_query=0.05, axis=7, bpm=71.0, key="", moods={"kita": 0.1}
+            cosine_to_query=0.05, axis=7, bpm=71.0, key="", moods={"other": 0.1}
         ),
     )
 

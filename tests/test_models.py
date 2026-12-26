@@ -23,7 +23,7 @@ def make(**changes):
         "key": "8A",
         "key_confidence": 0.81,
         "loudness_lufs": -8.2,
-        "moods": {"instrumentinė": 0.93},
+        "moods": {"instrumental": 0.93},
     }
     fields.update(changes)
     return Features(**fields)

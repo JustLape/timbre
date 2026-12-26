@@ -20,7 +20,7 @@ class Features:
     key: str  # Camelot, pvz. "8A"; "" jei nežinoma
     key_confidence: float  # [0; 1]
     loudness_lufs: float
-    moods: dict[str, float]  # {"instrumentinė": 0.93, "tamsi": 0.71}
+    moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
     feature_set: str = "synthetic-v1"
 
     def __post_init__(self) -> None:

@@ -271,8 +271,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.71
+     "instrumental": 0.93,
+     "dark": 0.71
     }
    }
   },
@@ -545,8 +545,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.69
+     "instrumental": 0.88,
+     "dark": 0.69
     }
    }
   },
@@ -819,8 +819,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.7
+     "instrumental": 0.87,
+     "dark": 0.7
     }
    }
   },
@@ -1093,8 +1093,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.66
+     "instrumental": 0.9,
+     "dark": 0.66
     }
    }
   },
@@ -1367,8 +1367,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.0,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.6
+     "instrumental": 0.95,
+     "dark": 0.6
     }
    }
   },
@@ -1641,8 +1641,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -6.0,
     "moods": {
-     "instrumentinė": 0.4,
-     "tamsi": 0.8
+     "instrumental": 0.4,
+     "dark": 0.8
     }
    }
   },
@@ -1915,8 +1915,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.72
+     "instrumental": 0.92,
+     "dark": 0.72
     }
    }
   },
@@ -2189,8 +2189,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.9
+     "instrumental": 0.93,
+     "dark": 0.9
     }
    }
   },
@@ -2463,8 +2463,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.2,
-     "tamsi": 0.14
+     "instrumental": 0.2,
+     "dark": 0.14
     }
    }
   },
@@ -2737,8 +2737,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.42
+     "instrumental": 0.47,
+     "dark": 0.42
     }
    }
   },
@@ -3011,8 +3011,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.54,
-     "tamsi": 0.73
+     "instrumental": 0.54,
+     "dark": 0.73
     }
    }
   },
@@ -3285,8 +3285,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.68,
-     "tamsi": 0.17
+     "instrumental": 0.68,
+     "dark": 0.17
     }
    }
   },
@@ -3559,8 +3559,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.85
+     "instrumental": 0.81,
+     "dark": 0.85
     }
    }
   },
@@ -3833,8 +3833,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.04
+     "instrumental": 0.71,
+     "dark": 0.04
     }
    }
   },
@@ -4107,8 +4107,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -5.0,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.37
+     "instrumental": 0.08,
+     "dark": 0.37
     }
    }
   },
@@ -4381,8 +4381,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.13
+     "instrumental": 0.83,
+     "dark": 0.13
     }
    }
   },
@@ -4655,8 +4655,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -8.4,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.37
+     "instrumental": 0.38,
+     "dark": 0.37
     }
    }
   },
@@ -4929,8 +4929,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -5.7,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.14
+     "instrumental": 0.5,
+     "dark": 0.14
     }
    }
   },
@@ -5203,8 +5203,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.58,
-     "tamsi": 0.13
+     "instrumental": 0.58,
+     "dark": 0.13
     }
    }
   },
@@ -5477,8 +5477,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.25
+     "instrumental": 0.69,
+     "dark": 0.25
     }
    }
   },
@@ -5751,8 +5751,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.57
+     "instrumental": 0.05,
+     "dark": 0.57
     }
    }
   },
@@ -6025,8 +6025,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.09,
-     "tamsi": 0.21
+     "instrumental": 0.09,
+     "dark": 0.21
     }
    }
   },
@@ -6299,8 +6299,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.1,
-     "tamsi": 0.47
+     "instrumental": 0.1,
+     "dark": 0.47
     }
    }
   },
@@ -6573,8 +6573,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -6.8,
     "moods": {
-     "instrumentinė": 0.86,
-     "tamsi": 0.02
+     "instrumental": 0.86,
+     "dark": 0.02
     }
    }
   },
@@ -6847,8 +6847,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.43
+     "instrumental": 0.6,
+     "dark": 0.43
     }
    }
   },
@@ -7121,8 +7121,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.72
+     "instrumental": 0.51,
+     "dark": 0.72
     }
    }
   },
@@ -7395,8 +7395,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -8.5,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.04
+     "instrumental": 0.27,
+     "dark": 0.04
     }
    }
   },
@@ -7669,8 +7669,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.81
+     "instrumental": 0.98,
+     "dark": 0.81
     }
    }
   },
@@ -7943,8 +7943,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.57
+     "instrumental": 0.76,
+     "dark": 0.57
     }
    }
   },
@@ -8217,8 +8217,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.28,
-     "tamsi": 0.93
+     "instrumental": 0.28,
+     "dark": 0.93
     }
    }
   },
@@ -8491,8 +8491,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.42,
-     "tamsi": 0.15
+     "instrumental": 0.42,
+     "dark": 0.15
     }
    }
   },
@@ -8765,8 +8765,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.56
+     "instrumental": 0.88,
+     "dark": 0.56
     }
    }
   },
@@ -9039,8 +9039,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 1.0
+     "instrumental": 0.27,
+     "dark": 1.0
     }
    }
   },
@@ -9313,8 +9313,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.31
+     "instrumental": 0.77,
+     "dark": 0.31
     }
    }
   },
@@ -9587,8 +9587,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.84
+     "instrumental": 0.45,
+     "dark": 0.84
     }
    }
   },
@@ -9861,8 +9861,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.06
+     "instrumental": 0.75,
+     "dark": 0.06
     }
    }
   },
@@ -10135,8 +10135,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.02,
-     "tamsi": 0.01
+     "instrumental": 0.02,
+     "dark": 0.01
     }
    }
   },
@@ -10409,8 +10409,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.17
+     "instrumental": 0.92,
+     "dark": 0.17
     }
    }
   },
@@ -10683,8 +10683,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.84
+     "instrumental": 0.5,
+     "dark": 0.84
     }
    }
   },
@@ -10957,8 +10957,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.79,
-     "tamsi": 0.48
+     "instrumental": 0.79,
+     "dark": 0.48
     }
    }
   },
@@ -11231,8 +11231,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.21
+     "instrumental": 0.44,
+     "dark": 0.21
     }
    }
   },
@@ -11505,8 +11505,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.82
+     "instrumental": 0.75,
+     "dark": 0.82
     }
    }
   },
@@ -11779,8 +11779,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.37
+     "instrumental": 0.18,
+     "dark": 0.37
     }
    }
   },
@@ -12053,8 +12053,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.69
+     "instrumental": 0.98,
+     "dark": 0.69
     }
    }
   },
@@ -12327,8 +12327,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.16
+     "instrumental": 0.8,
+     "dark": 0.16
     }
    }
   },
@@ -12601,8 +12601,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.38
+     "instrumental": 0.72,
+     "dark": 0.38
     }
    }
   },
@@ -12875,8 +12875,8 @@
     "key_confidence": 0.48,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.52
+     "instrumental": 0.45,
+     "dark": 0.52
     }
    }
   },
@@ -13149,8 +13149,8 @@
     "key_confidence": 0.95,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.72
+     "instrumental": 0.6,
+     "dark": 0.72
     }
    }
   },
@@ -13423,8 +13423,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.06
+     "instrumental": 0.08,
+     "dark": 0.06
     }
    }
   },
@@ -13697,8 +13697,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.82
+     "instrumental": 0.93,
+     "dark": 0.82
     }
    }
   },
@@ -13971,8 +13971,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.31,
-     "tamsi": 0.49
+     "instrumental": 0.31,
+     "dark": 0.49
     }
    }
   },
@@ -14245,8 +14245,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -10.5,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.02
+     "instrumental": 0.67,
+     "dark": 0.02
     }
    }
   },
@@ -14519,8 +14519,8 @@
     "key_confidence": 0.48,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.48,
-     "tamsi": 0.99
+     "instrumental": 0.48,
+     "dark": 0.99
     }
    }
   },
@@ -14793,8 +14793,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.71
+     "instrumental": 0.83,
+     "dark": 0.71
     }
    }
   },
@@ -15067,8 +15067,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.76
+     "instrumental": 0.67,
+     "dark": 0.76
     }
    }
   },
@@ -15341,8 +15341,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.38
+     "instrumental": 0.72,
+     "dark": 0.38
     }
    }
   },
@@ -15615,8 +15615,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -10.5,
     "moods": {
-     "instrumentinė": 0.42,
-     "tamsi": 0.01
+     "instrumental": 0.42,
+     "dark": 0.01
     }
    }
   },
@@ -15889,8 +15889,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.03,
-     "tamsi": 0.3
+     "instrumental": 0.03,
+     "dark": 0.3
     }
    }
   },
@@ -16163,8 +16163,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.68
+     "instrumental": 0.6,
+     "dark": 0.68
     }
    }
   },
@@ -16437,8 +16437,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.66
+     "instrumental": 0.69,
+     "dark": 0.66
     }
    }
   },
@@ -16711,8 +16711,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.96
+     "instrumental": 0.52,
+     "dark": 0.96
     }
    }
   },
@@ -16985,8 +16985,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.18
+     "instrumental": 0.52,
+     "dark": 0.18
     }
    }
   },
@@ -17259,8 +17259,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.23
+     "instrumental": 0.21,
+     "dark": 0.23
     }
    }
   },
@@ -17533,8 +17533,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.97
+     "instrumental": 0.66,
+     "dark": 0.97
     }
    }
   },
@@ -17807,8 +17807,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.99
+     "instrumental": 0.5,
+     "dark": 0.99
     }
    }
   },
@@ -18081,8 +18081,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.23
+     "instrumental": 0.62,
+     "dark": 0.23
     }
    }
   },
@@ -18355,8 +18355,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.45
+     "instrumental": 0.51,
+     "dark": 0.45
     }
    }
   },
@@ -18629,8 +18629,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.98
+     "instrumental": 0.74,
+     "dark": 0.98
     }
    }
   },
@@ -18903,8 +18903,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.03
+     "instrumental": 0.44,
+     "dark": 0.03
     }
    }
   },
@@ -19177,8 +19177,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.41
+     "instrumental": 0.21,
+     "dark": 0.41
     }
    }
   },
@@ -19451,8 +19451,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -12.8,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.98
+     "instrumental": 0.94,
+     "dark": 0.98
     }
    }
   },
@@ -19725,8 +19725,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.25
+     "instrumental": 0.82,
+     "dark": 0.25
     }
    }
   },
@@ -19999,8 +19999,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.59,
-     "tamsi": 0.98
+     "instrumental": 0.59,
+     "dark": 0.98
     }
    }
   },
@@ -20273,8 +20273,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.29
+     "instrumental": 0.98,
+     "dark": 0.29
     }
    }
   },
@@ -20547,8 +20547,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.28,
-     "tamsi": 0.71
+     "instrumental": 0.28,
+     "dark": 0.71
     }
    }
   },
@@ -20821,8 +20821,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.01
+     "instrumental": 0.87,
+     "dark": 0.01
     }
    }
   },
@@ -21095,8 +21095,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.6
+     "instrumental": 0.18,
+     "dark": 0.6
     }
    }
   },
@@ -21369,8 +21369,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.95
+     "instrumental": 0.67,
+     "dark": 0.95
     }
    }
   },
@@ -21643,8 +21643,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.86,
-     "tamsi": 0.78
+     "instrumental": 0.86,
+     "dark": 0.78
     }
    }
   },
@@ -21917,8 +21917,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.85
+     "instrumental": 0.8,
+     "dark": 0.85
     }
    }
   },
@@ -22191,8 +22191,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.95
+     "instrumental": 0.39,
+     "dark": 0.95
     }
    }
   },
@@ -22465,8 +22465,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 1.0,
-     "tamsi": 0.66
+     "instrumental": 1.0,
+     "dark": 0.66
     }
    }
   },
@@ -22739,8 +22739,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.23
+     "instrumental": 0.63,
+     "dark": 0.23
     }
    }
   },
@@ -23013,8 +23013,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.21
+     "instrumental": 0.84,
+     "dark": 0.21
     }
    }
   },
@@ -23287,8 +23287,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.06
+     "instrumental": 0.05,
+     "dark": 0.06
     }
    }
   },
@@ -23561,8 +23561,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.2,
-     "tamsi": 0.76
+     "instrumental": 0.2,
+     "dark": 0.76
     }
    }
   },
@@ -23835,8 +23835,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.46,
-     "tamsi": 0.97
+     "instrumental": 0.46,
+     "dark": 0.97
     }
    }
   },
@@ -24109,8 +24109,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.75
+     "instrumental": 0.99,
+     "dark": 0.75
     }
    }
   },
@@ -24383,8 +24383,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.28
+     "instrumental": 0.07,
+     "dark": 0.28
     }
    }
   },
@@ -24657,8 +24657,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.71
+     "instrumental": 0.89,
+     "dark": 0.71
     }
    }
   },
@@ -24931,8 +24931,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.54,
-     "tamsi": 0.59
+     "instrumental": 0.54,
+     "dark": 0.59
     }
    }
   },
@@ -25205,8 +25205,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.91
+     "instrumental": 0.98,
+     "dark": 0.91
     }
    }
   },
@@ -25479,8 +25479,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.25,
-     "tamsi": 0.63
+     "instrumental": 0.25,
+     "dark": 0.63
     }
    }
   },
@@ -25753,8 +25753,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.98
+     "instrumental": 0.53,
+     "dark": 0.98
     }
    }
   },
@@ -26027,8 +26027,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.1,
-     "tamsi": 0.26
+     "instrumental": 0.1,
+     "dark": 0.26
     }
    }
   },
@@ -26301,8 +26301,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.41
+     "instrumental": 0.97,
+     "dark": 0.41
     }
    }
   },
@@ -26575,8 +26575,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.86,
-     "tamsi": 0.01
+     "instrumental": 0.86,
+     "dark": 0.01
     }
    }
   },
@@ -26849,8 +26849,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.33
+     "instrumental": 0.8,
+     "dark": 0.33
     }
    }
   },
@@ -27123,8 +27123,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.15,
-     "tamsi": 0.95
+     "instrumental": 0.15,
+     "dark": 0.95
     }
    }
   },
@@ -27397,8 +27397,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.49
+     "instrumental": 0.92,
+     "dark": 0.49
     }
    }
   },
@@ -27671,8 +27671,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.45
+     "instrumental": 0.83,
+     "dark": 0.45
     }
    }
   },
@@ -27945,8 +27945,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.69
+     "instrumental": 0.08,
+     "dark": 0.69
     }
    }
   },
@@ -28219,8 +28219,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.87
+     "instrumental": 0.44,
+     "dark": 0.87
     }
    }
   },
@@ -28493,8 +28493,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.06
+     "instrumental": 0.73,
+     "dark": 0.06
     }
    }
   },
@@ -28767,8 +28767,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.55,
-     "tamsi": 0.76
+     "instrumental": 0.55,
+     "dark": 0.76
     }
    }
   },
@@ -29041,8 +29041,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.5
+     "instrumental": 0.38,
+     "dark": 0.5
     }
    }
   },
@@ -29315,8 +29315,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -6.0,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.23
+     "instrumental": 0.72,
+     "dark": 0.23
     }
    }
   },
@@ -29589,8 +29589,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.78
+     "instrumental": 0.72,
+     "dark": 0.78
     }
    }
   },
@@ -29863,8 +29863,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.46,
-     "tamsi": 0.76
+     "instrumental": 0.46,
+     "dark": 0.76
     }
    }
   },
@@ -30137,8 +30137,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.17
+     "instrumental": 0.98,
+     "dark": 0.17
     }
    }
   },
@@ -30411,8 +30411,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.3,
-     "tamsi": 0.08
+     "instrumental": 0.3,
+     "dark": 0.08
     }
    }
   },
@@ -30685,8 +30685,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.28
+     "instrumental": 0.99,
+     "dark": 0.28
     }
    }
   },
@@ -30959,8 +30959,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.91
+     "instrumental": 0.5,
+     "dark": 0.91
     }
    }
   },
@@ -31233,8 +31233,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.49,
-     "tamsi": 0.35
+     "instrumental": 0.49,
+     "dark": 0.35
     }
    }
   },
@@ -31507,8 +31507,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.36
+     "instrumental": 0.51,
+     "dark": 0.36
     }
    }
   },
@@ -31781,8 +31781,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.07
+     "instrumental": 0.66,
+     "dark": 0.07
     }
    }
   },
@@ -32055,8 +32055,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -5.9,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.74
+     "instrumental": 0.26,
+     "dark": 0.74
     }
    }
   },
@@ -32329,8 +32329,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.55,
-     "tamsi": 0.56
+     "instrumental": 0.55,
+     "dark": 0.56
     }
    }
   },
@@ -32603,8 +32603,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.29,
-     "tamsi": 0.58
+     "instrumental": 0.29,
+     "dark": 0.58
     }
    }
   },
@@ -32877,8 +32877,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.83
+     "instrumental": 0.96,
+     "dark": 0.83
     }
    }
   },
@@ -33151,8 +33151,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -11.3,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.43
+     "instrumental": 0.14,
+     "dark": 0.43
     }
    }
   },
@@ -33425,8 +33425,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -8.5,
     "moods": {
-     "instrumentinė": 0.4,
-     "tamsi": 0.42
+     "instrumental": 0.4,
+     "dark": 0.42
     }
    }
   },
@@ -33699,8 +33699,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.08
+     "instrumental": 0.18,
+     "dark": 0.08
     }
    }
   },
@@ -33973,8 +33973,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.49
+     "instrumental": 0.85,
+     "dark": 0.49
     }
    }
   },
@@ -34247,8 +34247,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.57
+     "instrumental": 0.53,
+     "dark": 0.57
     }
    }
   },
@@ -34521,8 +34521,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.16,
-     "tamsi": 0.93
+     "instrumental": 0.16,
+     "dark": 0.93
     }
    }
   },
@@ -34795,8 +34795,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -9.2,
     "moods": {
-     "instrumentinė": 0.09,
-     "tamsi": 0.12
+     "instrumental": 0.09,
+     "dark": 0.12
     }
    }
   },
@@ -35069,8 +35069,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -11.4,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.95
+     "instrumental": 0.61,
+     "dark": 0.95
     }
    }
   },
@@ -35343,8 +35343,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.59,
-     "tamsi": 0.78
+     "instrumental": 0.59,
+     "dark": 0.78
     }
    }
   },
@@ -35617,8 +35617,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -9.0,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 1.0
+     "instrumental": 0.74,
+     "dark": 1.0
     }
    }
   },
@@ -35891,8 +35891,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.68
+     "instrumental": 0.21,
+     "dark": 0.68
     }
    }
   },
@@ -36165,8 +36165,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.17
+     "instrumental": 0.66,
+     "dark": 0.17
     }
    }
   },
@@ -36439,8 +36439,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.08
+     "instrumental": 0.27,
+     "dark": 0.08
     }
    }
   },
@@ -36713,8 +36713,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.66
+     "instrumental": 0.34,
+     "dark": 0.66
     }
    }
   },
@@ -36987,8 +36987,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.77
+     "instrumental": 0.63,
+     "dark": 0.77
     }
    }
   },
@@ -37261,8 +37261,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.67
+     "instrumental": 0.72,
+     "dark": 0.67
     }
    }
   },
@@ -37535,8 +37535,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.08
+     "instrumental": 0.87,
+     "dark": 0.08
     }
    }
   },
@@ -37809,8 +37809,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.8
+     "instrumental": 0.83,
+     "dark": 0.8
     }
    }
   },
@@ -38083,8 +38083,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.85
+     "instrumental": 0.38,
+     "dark": 0.85
     }
    }
   },
@@ -38357,8 +38357,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.76
+     "instrumental": 0.9,
+     "dark": 0.76
     }
    }
   },
@@ -38631,8 +38631,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -12.6,
     "moods": {
-     "instrumentinė": 0.2,
-     "tamsi": 0.69
+     "instrumental": 0.2,
+     "dark": 0.69
     }
    }
   },
@@ -38905,8 +38905,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.63
+     "instrumental": 0.22,
+     "dark": 0.63
     }
    }
   },
@@ -39179,8 +39179,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.06
+     "instrumental": 0.91,
+     "dark": 0.06
     }
    }
   },
@@ -39453,8 +39453,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.34
+     "instrumental": 0.99,
+     "dark": 0.34
     }
    }
   },
@@ -39727,8 +39727,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -5.9,
     "moods": {
-     "instrumentinė": 0.17,
-     "tamsi": 0.39
+     "instrumental": 0.17,
+     "dark": 0.39
     }
    }
   },
@@ -40001,8 +40001,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.54
+     "instrumental": 0.14,
+     "dark": 0.54
     }
    }
   },
@@ -40275,8 +40275,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.96
+     "instrumental": 0.63,
+     "dark": 0.96
     }
    }
   },
@@ -40549,8 +40549,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.88
+     "instrumental": 0.93,
+     "dark": 0.88
     }
    }
   },
@@ -40823,8 +40823,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.67
+     "instrumental": 0.87,
+     "dark": 0.67
     }
    }
   },
@@ -41097,8 +41097,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.4,
-     "tamsi": 0.85
+     "instrumental": 0.4,
+     "dark": 0.85
     }
    }
   },
@@ -41371,8 +41371,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.56
+     "instrumental": 0.94,
+     "dark": 0.56
     }
    }
   },
@@ -41645,8 +41645,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.22
+     "instrumental": 0.64,
+     "dark": 0.22
     }
    }
   },
@@ -41919,8 +41919,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.01,
-     "tamsi": 0.49
+     "instrumental": 0.01,
+     "dark": 0.49
     }
    }
   },
@@ -42193,8 +42193,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.45
+     "instrumental": 0.14,
+     "dark": 0.45
     }
    }
   },
@@ -42467,8 +42467,8 @@
     "key_confidence": 0.43,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.69
+     "instrumental": 0.5,
+     "dark": 0.69
     }
    }
   },
@@ -42741,8 +42741,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.71
+     "instrumental": 0.63,
+     "dark": 0.71
     }
    }
   },
@@ -43015,8 +43015,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.12
+     "instrumental": 0.56,
+     "dark": 0.12
     }
    }
   },
@@ -43289,8 +43289,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.87
+     "instrumental": 0.91,
+     "dark": 0.87
     }
    }
   },
@@ -43563,8 +43563,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.57,
-     "tamsi": 0.66
+     "instrumental": 0.57,
+     "dark": 0.66
     }
    }
   },
@@ -43837,8 +43837,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.68,
-     "tamsi": 0.27
+     "instrumental": 0.68,
+     "dark": 0.27
     }
    }
   },
@@ -44111,8 +44111,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.64
+     "instrumental": 0.78,
+     "dark": 0.64
     }
    }
   },
@@ -44385,8 +44385,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.7
+     "instrumental": 0.92,
+     "dark": 0.7
     }
    }
   },
@@ -44659,8 +44659,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.57
+     "instrumental": 0.07,
+     "dark": 0.57
     }
    }
   },
@@ -44933,8 +44933,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.79
+     "instrumental": 0.7,
+     "dark": 0.79
     }
    }
   },
@@ -45207,8 +45207,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.31,
-     "tamsi": 0.77
+     "instrumental": 0.31,
+     "dark": 0.77
     }
    }
   },
@@ -45481,8 +45481,8 @@
     "key_confidence": 0.95,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.04,
-     "tamsi": 0.67
+     "instrumental": 0.04,
+     "dark": 0.67
     }
    }
   },
@@ -45755,8 +45755,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.08
+     "instrumental": 0.98,
+     "dark": 0.08
     }
    }
   },
@@ -46029,8 +46029,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.78
+     "instrumental": 0.82,
+     "dark": 0.78
     }
    }
   },
@@ -46303,8 +46303,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.57
+     "instrumental": 0.45,
+     "dark": 0.57
     }
    }
   },
@@ -46577,8 +46577,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.46
+     "instrumental": 0.82,
+     "dark": 0.46
     }
    }
   },
@@ -46851,8 +46851,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.21
+     "instrumental": 0.51,
+     "dark": 0.21
     }
    }
   },
@@ -47125,8 +47125,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.22
+     "instrumental": 0.98,
+     "dark": 0.22
     }
    }
   },
@@ -47399,8 +47399,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.36,
-     "tamsi": 0.56
+     "instrumental": 0.36,
+     "dark": 0.56
     }
    }
   },
@@ -47673,8 +47673,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.2
+     "instrumental": 0.8,
+     "dark": 0.2
     }
    }
   },
@@ -47947,8 +47947,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.55
+     "instrumental": 0.26,
+     "dark": 0.55
     }
    }
   },
@@ -48221,8 +48221,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.26
+     "instrumental": 0.88,
+     "dark": 0.26
     }
    }
   },
@@ -48495,8 +48495,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.16
+     "instrumental": 0.77,
+     "dark": 0.16
     }
    }
   },
@@ -48769,8 +48769,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 1.0,
-     "tamsi": 0.51
+     "instrumental": 1.0,
+     "dark": 0.51
     }
    }
   },
@@ -49043,8 +49043,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -9.8,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.89
+     "instrumental": 0.8,
+     "dark": 0.89
     }
    }
   },
@@ -49317,8 +49317,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.92
+     "instrumental": 0.89,
+     "dark": 0.92
     }
    }
   },
@@ -49591,8 +49591,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -5.1,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.92
+     "instrumental": 0.45,
+     "dark": 0.92
     }
    }
   },
@@ -49865,8 +49865,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.25
+     "instrumental": 0.56,
+     "dark": 0.25
     }
    }
   },
@@ -50139,8 +50139,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -5.7,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.51
+     "instrumental": 0.44,
+     "dark": 0.51
     }
    }
   },
@@ -50413,8 +50413,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.06
+     "instrumental": 0.66,
+     "dark": 0.06
     }
    }
   },
@@ -50687,8 +50687,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.67
+     "instrumental": 0.6,
+     "dark": 0.67
     }
    }
   },
@@ -50961,8 +50961,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.1
+     "instrumental": 0.71,
+     "dark": 0.1
     }
    }
   },
@@ -51235,8 +51235,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.1
+     "instrumental": 0.73,
+     "dark": 0.1
     }
    }
   },
@@ -51509,8 +51509,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.16
+     "instrumental": 0.74,
+     "dark": 0.16
     }
    }
   },
@@ -51783,8 +51783,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.22
+     "instrumental": 0.56,
+     "dark": 0.22
     }
    }
   },
@@ -52057,8 +52057,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.15,
-     "tamsi": 0.23
+     "instrumental": 0.15,
+     "dark": 0.23
     }
    }
   },
@@ -52331,8 +52331,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.33
+     "instrumental": 0.89,
+     "dark": 0.33
     }
    }
   },
@@ -52605,8 +52605,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.38
+     "instrumental": 0.95,
+     "dark": 0.38
     }
    }
   },
@@ -52879,8 +52879,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.02
+     "instrumental": 0.62,
+     "dark": 0.02
     }
    }
   },
@@ -53153,8 +53153,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.04,
-     "tamsi": 0.12
+     "instrumental": 0.04,
+     "dark": 0.12
     }
    }
   },
@@ -53427,8 +53427,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.58,
-     "tamsi": 0.17
+     "instrumental": 0.58,
+     "dark": 0.17
     }
    }
   },
@@ -53701,8 +53701,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.98
+     "instrumental": 0.62,
+     "dark": 0.98
     }
    }
   },
@@ -53975,8 +53975,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.8
+     "instrumental": 0.38,
+     "dark": 0.8
     }
    }
   },
@@ -54249,8 +54249,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.34
+     "instrumental": 0.91,
+     "dark": 0.34
     }
    }
   },
@@ -54523,8 +54523,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.38
+     "instrumental": 0.73,
+     "dark": 0.38
     }
    }
   },
@@ -54797,8 +54797,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.18
+     "instrumental": 0.94,
+     "dark": 0.18
     }
    }
   },
@@ -55071,8 +55071,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.83
+     "instrumental": 0.97,
+     "dark": 0.83
     }
    }
   },
@@ -55345,8 +55345,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.34
+     "instrumental": 0.88,
+     "dark": 0.34
     }
    }
   },
@@ -55619,8 +55619,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.21
+     "instrumental": 0.8,
+     "dark": 0.21
     }
    }
   },
@@ -55893,8 +55893,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.58
+     "instrumental": 0.75,
+     "dark": 0.58
     }
    }
   },
@@ -56167,8 +56167,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -13.0,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.6
+     "instrumental": 0.35,
+     "dark": 0.6
     }
    }
   },
@@ -56441,8 +56441,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.82
+     "instrumental": 0.18,
+     "dark": 0.82
     }
    }
   },
@@ -56715,8 +56715,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -6.6,
     "moods": {
-     "instrumentinė": 0.19,
-     "tamsi": 0.07
+     "instrumental": 0.19,
+     "dark": 0.07
     }
    }
   },
@@ -56989,8 +56989,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 1.0
+     "instrumental": 0.73,
+     "dark": 1.0
     }
    }
   },
@@ -57263,8 +57263,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.41,
-     "tamsi": 0.7
+     "instrumental": 0.41,
+     "dark": 0.7
     }
    }
   },
@@ -57537,8 +57537,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.49
+     "instrumental": 0.82,
+     "dark": 0.49
     }
    }
   },
@@ -57811,8 +57811,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -5.1,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.89
+     "instrumental": 0.72,
+     "dark": 0.89
     }
    }
   },
@@ -58085,8 +58085,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.75
+     "instrumental": 0.89,
+     "dark": 0.75
     }
    }
   },
@@ -58359,8 +58359,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.2,
-     "tamsi": 0.3
+     "instrumental": 0.2,
+     "dark": 0.3
     }
    }
   },
@@ -58633,8 +58633,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -5.1,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.51
+     "instrumental": 0.27,
+     "dark": 0.51
     }
    }
   },
@@ -58907,8 +58907,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.37,
-     "tamsi": 0.03
+     "instrumental": 0.37,
+     "dark": 0.03
     }
    }
   },
@@ -59181,8 +59181,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.63
+     "instrumental": 0.65,
+     "dark": 0.63
     }
    }
   },
@@ -59455,8 +59455,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.03
+     "instrumental": 0.62,
+     "dark": 0.03
     }
    }
   },
@@ -59729,8 +59729,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -5.0,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.72
+     "instrumental": 0.26,
+     "dark": 0.72
     }
    }
   },
@@ -60003,8 +60003,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.56
+     "instrumental": 0.39,
+     "dark": 0.56
     }
    }
   },
@@ -60277,8 +60277,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.4
+     "instrumental": 0.65,
+     "dark": 0.4
     }
    }
   },
@@ -60551,8 +60551,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -12.8,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.66
+     "instrumental": 0.33,
+     "dark": 0.66
     }
    }
   },
@@ -60825,8 +60825,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.43,
-     "tamsi": 0.49
+     "instrumental": 0.43,
+     "dark": 0.49
     }
    }
   },
@@ -61099,8 +61099,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.2
+     "instrumental": 0.91,
+     "dark": 0.2
     }
    }
   },
@@ -61373,8 +61373,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.38
+     "instrumental": 0.84,
+     "dark": 0.38
     }
    }
   },
@@ -61647,8 +61647,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.82
+     "instrumental": 0.39,
+     "dark": 0.82
     }
    }
   },
@@ -61921,8 +61921,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -12.4,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.42
+     "instrumental": 0.75,
+     "dark": 0.42
     }
    }
   },
@@ -62195,8 +62195,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.54,
-     "tamsi": 0.3
+     "instrumental": 0.54,
+     "dark": 0.3
     }
    }
   },
@@ -62469,8 +62469,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -12.8,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.47
+     "instrumental": 0.99,
+     "dark": 0.47
     }
    }
   },
@@ -62743,8 +62743,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.3,
-     "tamsi": 0.54
+     "instrumental": 0.3,
+     "dark": 0.54
     }
    }
   },
@@ -63017,8 +63017,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.97
+     "instrumental": 0.5,
+     "dark": 0.97
     }
    }
   },
@@ -63291,8 +63291,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.77
+     "instrumental": 0.7,
+     "dark": 0.77
     }
    }
   },
@@ -63565,8 +63565,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -11.3,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.82
+     "instrumental": 0.61,
+     "dark": 0.82
     }
    }
   },
@@ -63839,8 +63839,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.43,
-     "tamsi": 0.22
+     "instrumental": 0.43,
+     "dark": 0.22
     }
    }
   },
@@ -64113,8 +64113,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.02,
-     "tamsi": 0.83
+     "instrumental": 0.02,
+     "dark": 0.83
     }
    }
   },
@@ -64387,8 +64387,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.59
+     "instrumental": 0.18,
+     "dark": 0.59
     }
    }
   },
@@ -64661,8 +64661,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.92
+     "instrumental": 0.76,
+     "dark": 0.92
     }
    }
   },
@@ -64935,8 +64935,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.71
+     "instrumental": 0.27,
+     "dark": 0.71
     }
    }
   },
@@ -65209,8 +65209,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.36,
-     "tamsi": 0.72
+     "instrumental": 0.36,
+     "dark": 0.72
     }
    }
   },
@@ -65483,8 +65483,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.13
+     "instrumental": 0.21,
+     "dark": 0.13
     }
    }
   },
@@ -65757,8 +65757,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.56
+     "instrumental": 0.85,
+     "dark": 0.56
     }
    }
   },
@@ -66031,8 +66031,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -11.5,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.48
+     "instrumental": 0.52,
+     "dark": 0.48
     }
    }
   },
@@ -66305,8 +66305,8 @@
     "key_confidence": 0.43,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.17,
-     "tamsi": 0.4
+     "instrumental": 0.17,
+     "dark": 0.4
     }
    }
   },
@@ -66579,8 +66579,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.73
+     "instrumental": 0.18,
+     "dark": 0.73
     }
    }
   },
@@ -66853,8 +66853,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.29
+     "instrumental": 0.76,
+     "dark": 0.29
     }
    }
   },
@@ -67127,8 +67127,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -13.0,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.86
+     "instrumental": 0.44,
+     "dark": 0.86
     }
    }
   },
@@ -67401,8 +67401,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.18
+     "instrumental": 0.39,
+     "dark": 0.18
     }
    }
   },
@@ -67675,8 +67675,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.99
+     "instrumental": 0.14,
+     "dark": 0.99
     }
    }
   },
@@ -67949,8 +67949,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.53
+     "instrumental": 0.95,
+     "dark": 0.53
     }
    }
   },
@@ -68223,8 +68223,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -8.5,
     "moods": {
-     "instrumentinė": 0.09,
-     "tamsi": 0.52
+     "instrumental": 0.09,
+     "dark": 0.52
     }
    }
   },
@@ -68497,8 +68497,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.0
+     "instrumental": 0.14,
+     "dark": 0.0
     }
    }
   },
@@ -68771,8 +68771,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.06,
-     "tamsi": 0.11
+     "instrumental": 0.06,
+     "dark": 0.11
     }
    }
   },
@@ -69045,8 +69045,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.7
+     "instrumental": 0.73,
+     "dark": 0.7
     }
    }
   },
@@ -69319,8 +69319,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.79
+     "instrumental": 0.74,
+     "dark": 0.79
     }
    }
   },
@@ -69593,8 +69593,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -5.7,
     "moods": {
-     "instrumentinė": 0.79,
-     "tamsi": 0.37
+     "instrumental": 0.79,
+     "dark": 0.37
     }
    }
   },
@@ -69867,8 +69867,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -6.8,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.31
+     "instrumental": 0.34,
+     "dark": 0.31
     }
    }
   },
@@ -70141,8 +70141,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.2
+     "instrumental": 0.96,
+     "dark": 0.2
     }
    }
   },
@@ -70415,8 +70415,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.22
+     "instrumental": 0.51,
+     "dark": 0.22
     }
    }
   },
@@ -70689,8 +70689,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.25
+     "instrumental": 0.52,
+     "dark": 0.25
     }
    }
   },
@@ -70963,8 +70963,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.51
+     "instrumental": 0.45,
+     "dark": 0.51
     }
    }
   },
@@ -71237,8 +71237,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.85
+     "instrumental": 0.9,
+     "dark": 0.85
     }
    }
   },
@@ -71511,8 +71511,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.95
+     "instrumental": 0.22,
+     "dark": 0.95
     }
    }
   },
@@ -71785,8 +71785,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.57
+     "instrumental": 0.45,
+     "dark": 0.57
     }
    }
   },
@@ -72059,8 +72059,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -5.0,
     "moods": {
-     "instrumentinė": 0.0,
-     "tamsi": 0.81
+     "instrumental": 0.0,
+     "dark": 0.81
     }
    }
   },
@@ -72333,8 +72333,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.23
+     "instrumental": 0.63,
+     "dark": 0.23
     }
    }
   },
@@ -72607,8 +72607,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.63
+     "instrumental": 0.63,
+     "dark": 0.63
     }
    }
   },
@@ -72881,8 +72881,8 @@
     "key_confidence": 0.43,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.01,
-     "tamsi": 0.75
+     "instrumental": 0.01,
+     "dark": 0.75
     }
    }
   },
@@ -73155,8 +73155,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.36
+     "instrumental": 0.92,
+     "dark": 0.36
     }
    }
   },
@@ -73429,8 +73429,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.29
+     "instrumental": 0.63,
+     "dark": 0.29
     }
    }
   },
@@ -73703,8 +73703,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.3,
-     "tamsi": 0.18
+     "instrumental": 0.3,
+     "dark": 0.18
     }
    }
   },
@@ -73977,8 +73977,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.46
+     "instrumental": 0.56,
+     "dark": 0.46
     }
    }
   },
@@ -74251,8 +74251,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.01
+     "instrumental": 0.71,
+     "dark": 0.01
     }
    }
   },
@@ -74525,8 +74525,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.21
+     "instrumental": 0.74,
+     "dark": 0.21
     }
    }
   },
@@ -74799,8 +74799,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.17,
-     "tamsi": 0.9
+     "instrumental": 0.17,
+     "dark": 0.9
     }
    }
   },
@@ -75073,8 +75073,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -5.9,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.52
+     "instrumental": 0.85,
+     "dark": 0.52
     }
    }
   },
@@ -75347,8 +75347,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.72
+     "instrumental": 0.26,
+     "dark": 0.72
     }
    }
   },
@@ -75621,8 +75621,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.79,
-     "tamsi": 0.2
+     "instrumental": 0.79,
+     "dark": 0.2
     }
    }
   },
@@ -75895,8 +75895,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.6
+     "instrumental": 0.66,
+     "dark": 0.6
     }
    }
   },
@@ -76169,8 +76169,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.69
+     "instrumental": 0.22,
+     "dark": 0.69
     }
    }
   },
@@ -76443,8 +76443,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.49,
-     "tamsi": 0.61
+     "instrumental": 0.49,
+     "dark": 0.61
     }
    }
   },
@@ -76717,8 +76717,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -8.5,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.33
+     "instrumental": 0.92,
+     "dark": 0.33
     }
    }
   },
@@ -76991,8 +76991,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.74
+     "instrumental": 0.83,
+     "dark": 0.74
     }
    }
   },
@@ -77265,8 +77265,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.36
+     "instrumental": 0.98,
+     "dark": 0.36
     }
    }
   },
@@ -77539,8 +77539,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.36,
-     "tamsi": 0.18
+     "instrumental": 0.36,
+     "dark": 0.18
     }
    }
   },
@@ -77813,8 +77813,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.84
+     "instrumental": 0.97,
+     "dark": 0.84
     }
    }
   },
@@ -78087,8 +78087,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.25,
-     "tamsi": 0.18
+     "instrumental": 0.25,
+     "dark": 0.18
     }
    }
   },
@@ -78361,8 +78361,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.86
+     "instrumental": 0.35,
+     "dark": 0.86
     }
    }
   },
@@ -78635,8 +78635,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -5.9,
     "moods": {
-     "instrumentinė": 0.55,
-     "tamsi": 0.75
+     "instrumental": 0.55,
+     "dark": 0.75
     }
    }
   },
@@ -78909,8 +78909,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.01
+     "instrumental": 0.88,
+     "dark": 0.01
     }
    }
   },
@@ -79183,8 +79183,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.05
+     "instrumental": 0.64,
+     "dark": 0.05
     }
    }
   },
@@ -79457,8 +79457,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.43,
-     "tamsi": 0.56
+     "instrumental": 0.43,
+     "dark": 0.56
     }
    }
   },
@@ -79731,8 +79731,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.33
+     "instrumental": 0.9,
+     "dark": 0.33
     }
    }
   },
@@ -80005,8 +80005,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.23
+     "instrumental": 0.7,
+     "dark": 0.23
     }
    }
   },
@@ -80279,8 +80279,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.16,
-     "tamsi": 0.51
+     "instrumental": 0.16,
+     "dark": 0.51
     }
    }
   },
@@ -80553,8 +80553,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.1,
-     "tamsi": 0.07
+     "instrumental": 0.1,
+     "dark": 0.07
     }
    }
   },
@@ -80827,8 +80827,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.12
+     "instrumental": 0.6,
+     "dark": 0.12
     }
    }
   },
@@ -81101,8 +81101,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.25
+     "instrumental": 0.96,
+     "dark": 0.25
     }
    }
   },
@@ -81375,8 +81375,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.32,
-     "tamsi": 0.31
+     "instrumental": 0.32,
+     "dark": 0.31
     }
    }
   },
@@ -81649,8 +81649,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.93
+     "instrumental": 0.47,
+     "dark": 0.93
     }
    }
   },
@@ -81923,8 +81923,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.17,
-     "tamsi": 0.17
+     "instrumental": 0.17,
+     "dark": 0.17
     }
    }
   },
@@ -82197,8 +82197,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.5
+     "instrumental": 0.82,
+     "dark": 0.5
     }
    }
   },
@@ -82471,8 +82471,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -8.4,
     "moods": {
-     "instrumentinė": 0.31,
-     "tamsi": 0.09
+     "instrumental": 0.31,
+     "dark": 0.09
     }
    }
   },
@@ -82745,8 +82745,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.23
+     "instrumental": 0.88,
+     "dark": 0.23
     }
    }
   },
@@ -83019,8 +83019,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.68
+     "instrumental": 0.72,
+     "dark": 0.68
     }
    }
   },
@@ -83293,8 +83293,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.91
+     "instrumental": 0.73,
+     "dark": 0.91
     }
    }
   },
@@ -83567,8 +83567,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.58,
-     "tamsi": 0.97
+     "instrumental": 0.58,
+     "dark": 0.97
     }
    }
   },
@@ -83841,8 +83841,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.3
+     "instrumental": 0.66,
+     "dark": 0.3
     }
    }
   },
@@ -84115,8 +84115,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.98
+     "instrumental": 0.47,
+     "dark": 0.98
     }
    }
   },
@@ -84389,8 +84389,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.65
+     "instrumental": 0.85,
+     "dark": 0.65
     }
    }
   },
@@ -84663,8 +84663,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.19,
-     "tamsi": 0.37
+     "instrumental": 0.19,
+     "dark": 0.37
     }
    }
   },
@@ -84937,8 +84937,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.67
+     "instrumental": 0.66,
+     "dark": 0.67
     }
    }
   },
@@ -85211,8 +85211,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 1.0,
-     "tamsi": 0.89
+     "instrumental": 1.0,
+     "dark": 0.89
     }
    }
   },
@@ -85485,8 +85485,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -6.1,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 1.0
+     "instrumental": 0.76,
+     "dark": 1.0
     }
    }
   },
@@ -85759,8 +85759,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.88
+     "instrumental": 0.14,
+     "dark": 0.88
     }
    }
   },
@@ -86033,8 +86033,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.49
+     "instrumental": 0.91,
+     "dark": 0.49
     }
    }
   },
@@ -86307,8 +86307,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.23
+     "instrumental": 0.21,
+     "dark": 0.23
     }
    }
   },
@@ -86581,8 +86581,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.73
+     "instrumental": 0.92,
+     "dark": 0.73
     }
    }
   },
@@ -86855,8 +86855,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.66
+     "instrumental": 0.94,
+     "dark": 0.66
     }
    }
   },
@@ -87129,8 +87129,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.72
+     "instrumental": 0.94,
+     "dark": 0.72
     }
    }
   },
@@ -87403,8 +87403,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.35
+     "instrumental": 0.52,
+     "dark": 0.35
     }
    }
   },
@@ -87677,8 +87677,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.72
+     "instrumental": 0.91,
+     "dark": 0.72
     }
    }
   },
@@ -87951,8 +87951,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.24,
-     "tamsi": 0.57
+     "instrumental": 0.24,
+     "dark": 0.57
     }
    }
   },
@@ -88225,8 +88225,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.25
+     "instrumental": 0.05,
+     "dark": 0.25
     }
    }
   },
@@ -88499,8 +88499,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.31
+     "instrumental": 0.92,
+     "dark": 0.31
     }
    }
   },
@@ -88773,8 +88773,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.36
+     "instrumental": 0.7,
+     "dark": 0.36
     }
    }
   },
@@ -89047,8 +89047,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.23,
-     "tamsi": 0.17
+     "instrumental": 0.23,
+     "dark": 0.17
     }
    }
   },
@@ -89321,8 +89321,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -6.1,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.82
+     "instrumental": 0.26,
+     "dark": 0.82
     }
    }
   },
@@ -89595,8 +89595,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.27
+     "instrumental": 0.63,
+     "dark": 0.27
     }
    }
   },
@@ -89869,8 +89869,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.6
+     "instrumental": 0.65,
+     "dark": 0.6
     }
    }
   },
@@ -90143,8 +90143,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.94
+     "instrumental": 0.78,
+     "dark": 0.94
     }
    }
   },
@@ -90417,8 +90417,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.16
+     "instrumental": 0.34,
+     "dark": 0.16
     }
    }
   },
@@ -90691,8 +90691,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.2,
-     "tamsi": 0.56
+     "instrumental": 0.2,
+     "dark": 0.56
     }
    }
   },
@@ -90965,8 +90965,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.97
+     "instrumental": 0.76,
+     "dark": 0.97
     }
    }
   },
@@ -91239,8 +91239,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.86
+     "instrumental": 0.89,
+     "dark": 0.86
     }
    }
   },
@@ -91513,8 +91513,8 @@
     "key_confidence": 0.52,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.97
+     "instrumental": 0.07,
+     "dark": 0.97
     }
    }
   },
@@ -91787,8 +91787,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -5.1,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.29
+     "instrumental": 0.18,
+     "dark": 0.29
     }
    }
   },
@@ -92061,8 +92061,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.61
+     "instrumental": 0.77,
+     "dark": 0.61
     }
    }
   },
@@ -92335,8 +92335,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.01
+     "instrumental": 0.88,
+     "dark": 0.01
     }
    }
   },
@@ -92609,8 +92609,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.58
+     "instrumental": 0.8,
+     "dark": 0.58
     }
    }
   },
@@ -92883,8 +92883,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.76
+     "instrumental": 0.6,
+     "dark": 0.76
     }
    }
   },
@@ -93157,8 +93157,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.62
+     "instrumental": 0.6,
+     "dark": 0.62
     }
    }
   },
@@ -93431,8 +93431,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.68
+     "instrumental": 0.07,
+     "dark": 0.68
     }
    }
   },
@@ -93705,8 +93705,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -7.8,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.65
+     "instrumental": 0.75,
+     "dark": 0.65
     }
    }
   },
@@ -93979,8 +93979,8 @@
     "key_confidence": 0.95,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.57,
-     "tamsi": 0.69
+     "instrumental": 0.57,
+     "dark": 0.69
     }
    }
   },
@@ -94253,8 +94253,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.72
+     "instrumental": 0.96,
+     "dark": 0.72
     }
    }
   },
@@ -94527,8 +94527,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.03,
-     "tamsi": 0.21
+     "instrumental": 0.03,
+     "dark": 0.21
     }
    }
   },
@@ -94801,8 +94801,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -12.4,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.53
+     "instrumental": 0.73,
+     "dark": 0.53
     }
    }
   },
@@ -95075,8 +95075,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.6
+     "instrumental": 0.87,
+     "dark": 0.6
     }
    }
   },
@@ -95349,8 +95349,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.13
+     "instrumental": 0.61,
+     "dark": 0.13
     }
    }
   },
@@ -95623,8 +95623,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.0,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.36
+     "instrumental": 0.27,
+     "dark": 0.36
     }
    }
   },
@@ -95897,8 +95897,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.62
+     "instrumental": 0.35,
+     "dark": 0.62
     }
    }
   },
@@ -96171,8 +96171,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.5
+     "instrumental": 0.27,
+     "dark": 0.5
     }
    }
   },
@@ -96445,8 +96445,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.29
+     "instrumental": 0.82,
+     "dark": 0.29
     }
    }
   },
@@ -96719,8 +96719,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.42
+     "instrumental": 0.47,
+     "dark": 0.42
     }
    }
   },
@@ -96993,8 +96993,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.09,
-     "tamsi": 0.78
+     "instrumental": 0.09,
+     "dark": 0.78
     }
    }
   },
@@ -97267,8 +97267,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.14
+     "instrumental": 0.89,
+     "dark": 0.14
     }
    }
   },
@@ -97541,8 +97541,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.67
+     "instrumental": 0.99,
+     "dark": 0.67
     }
    }
   },
@@ -97815,8 +97815,8 @@
     "key_confidence": 0.58,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.09
+     "instrumental": 0.47,
+     "dark": 0.09
     }
    }
   },
@@ -98089,8 +98089,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.16
+     "instrumental": 0.5,
+     "dark": 0.16
     }
    }
   },
@@ -98363,8 +98363,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.59
+     "instrumental": 0.14,
+     "dark": 0.59
     }
    }
   },
@@ -98637,8 +98637,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.72
+     "instrumental": 0.81,
+     "dark": 0.72
     }
    }
   },
@@ -98911,8 +98911,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.36
+     "instrumental": 0.52,
+     "dark": 0.36
     }
    }
   },
@@ -99185,8 +99185,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.88
+     "instrumental": 0.96,
+     "dark": 0.88
     }
    }
   },
@@ -99459,8 +99459,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -11.5,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.8
+     "instrumental": 0.84,
+     "dark": 0.8
     }
    }
   },
@@ -99733,8 +99733,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -7.6,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.89
+     "instrumental": 0.81,
+     "dark": 0.89
     }
    }
   },
@@ -100007,8 +100007,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.29,
-     "tamsi": 0.5
+     "instrumental": 0.29,
+     "dark": 0.5
     }
    }
   },
@@ -100281,8 +100281,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.5
+     "instrumental": 0.7,
+     "dark": 0.5
     }
    }
   },
@@ -100555,8 +100555,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.35
+     "instrumental": 0.33,
+     "dark": 0.35
     }
    }
   },
@@ -100829,8 +100829,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.89
+     "instrumental": 0.82,
+     "dark": 0.89
     }
    }
   },
@@ -101103,8 +101103,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.1
+     "instrumental": 0.53,
+     "dark": 0.1
     }
    }
   },
@@ -101377,8 +101377,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.2
+     "instrumental": 0.69,
+     "dark": 0.2
     }
    }
   },
@@ -101651,8 +101651,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.1
+     "instrumental": 0.78,
+     "dark": 0.1
     }
    }
   },
@@ -101925,8 +101925,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.09
+     "instrumental": 0.83,
+     "dark": 0.09
     }
    }
   },
@@ -102199,8 +102199,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.04,
-     "tamsi": 0.89
+     "instrumental": 0.04,
+     "dark": 0.89
     }
    }
   },
@@ -102473,8 +102473,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.82
+     "instrumental": 0.53,
+     "dark": 0.82
     }
    }
   },
@@ -102747,8 +102747,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.39
+     "instrumental": 0.14,
+     "dark": 0.39
     }
    }
   },
@@ -103021,8 +103021,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.89
+     "instrumental": 0.8,
+     "dark": 0.89
     }
    }
   },
@@ -103295,8 +103295,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.49,
-     "tamsi": 0.18
+     "instrumental": 0.49,
+     "dark": 0.18
     }
    }
   },
@@ -103569,8 +103569,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.6
+     "instrumental": 0.9,
+     "dark": 0.6
     }
    }
   },
@@ -103843,8 +103843,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.55,
-     "tamsi": 0.57
+     "instrumental": 0.55,
+     "dark": 0.57
     }
    }
   },
@@ -104117,8 +104117,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.07
+     "instrumental": 0.6,
+     "dark": 0.07
     }
    }
   },
@@ -104391,8 +104391,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.14
+     "instrumental": 0.53,
+     "dark": 0.14
     }
    }
   },
@@ -104665,8 +104665,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.62
+     "instrumental": 0.75,
+     "dark": 0.62
     }
    }
   },
@@ -104939,8 +104939,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.43
+     "instrumental": 0.65,
+     "dark": 0.43
     }
    }
   },
@@ -105213,8 +105213,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.4
+     "instrumental": 0.6,
+     "dark": 0.4
     }
    }
   },
@@ -105487,8 +105487,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.19
+     "instrumental": 0.76,
+     "dark": 0.19
     }
    }
   },
@@ -105761,8 +105761,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -6.1,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.8
+     "instrumental": 0.6,
+     "dark": 0.8
     }
    }
   },
@@ -106035,8 +106035,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.6
+     "instrumental": 0.95,
+     "dark": 0.6
     }
    }
   },
@@ -106309,8 +106309,8 @@
     "key_confidence": 0.48,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.43
+     "instrumental": 0.95,
+     "dark": 0.43
     }
    }
   },
@@ -106583,8 +106583,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.33
+     "instrumental": 0.56,
+     "dark": 0.33
     }
    }
   },
@@ -106857,8 +106857,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.54,
-     "tamsi": 0.67
+     "instrumental": 0.54,
+     "dark": 0.67
     }
    }
   },
@@ -107131,8 +107131,8 @@
     "key_confidence": 0.78,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.7
+     "instrumental": 0.65,
+     "dark": 0.7
     }
    }
   },
@@ -107405,8 +107405,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.2
+     "instrumental": 0.97,
+     "dark": 0.2
     }
    }
   },
@@ -107679,8 +107679,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.02,
-     "tamsi": 0.2
+     "instrumental": 0.02,
+     "dark": 0.2
     }
    }
   },
@@ -107953,8 +107953,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.81
+     "instrumental": 0.73,
+     "dark": 0.81
     }
    }
   },
@@ -108227,8 +108227,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.03,
-     "tamsi": 0.25
+     "instrumental": 0.03,
+     "dark": 0.25
     }
    }
   },
@@ -108501,8 +108501,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.93
+     "instrumental": 0.64,
+     "dark": 0.93
     }
    }
   },
@@ -108775,8 +108775,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.02,
-     "tamsi": 0.1
+     "instrumental": 0.02,
+     "dark": 0.1
     }
    }
   },
@@ -109049,8 +109049,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.42
+     "instrumental": 0.69,
+     "dark": 0.42
     }
    }
   },
@@ -109323,8 +109323,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.36
+     "instrumental": 0.38,
+     "dark": 0.36
     }
    }
   },
@@ -109597,8 +109597,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.94
+     "instrumental": 0.81,
+     "dark": 0.94
     }
    }
   },
@@ -109871,8 +109871,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.44
+     "instrumental": 0.34,
+     "dark": 0.44
     }
    }
   },
@@ -110145,8 +110145,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -13.2,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.1
+     "instrumental": 0.75,
+     "dark": 0.1
     }
    }
   },
@@ -110419,8 +110419,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.41,
-     "tamsi": 0.9
+     "instrumental": 0.41,
+     "dark": 0.9
     }
    }
   },
@@ -110693,8 +110693,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -9.5,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.82
+     "instrumental": 0.7,
+     "dark": 0.82
     }
    }
   },
@@ -110967,8 +110967,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.6
+     "instrumental": 0.6,
+     "dark": 0.6
     }
    }
   },
@@ -111241,8 +111241,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.45,
-     "tamsi": 0.61
+     "instrumental": 0.45,
+     "dark": 0.61
     }
    }
   },
@@ -111515,8 +111515,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.54
+     "instrumental": 0.62,
+     "dark": 0.54
     }
    }
   },
@@ -111789,8 +111789,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.21
+     "instrumental": 0.96,
+     "dark": 0.21
     }
    }
   },
@@ -112063,8 +112063,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.43,
-     "tamsi": 0.32
+     "instrumental": 0.43,
+     "dark": 0.32
     }
    }
   },
@@ -112337,8 +112337,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -5.0,
     "moods": {
-     "instrumentinė": 0.42,
-     "tamsi": 0.06
+     "instrumental": 0.42,
+     "dark": 0.06
     }
    }
   },
@@ -112611,8 +112611,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -11.5,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.29
+     "instrumental": 0.53,
+     "dark": 0.29
     }
    }
   },
@@ -112885,8 +112885,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.95
+     "instrumental": 0.83,
+     "dark": 0.95
     }
    }
   },
@@ -113159,8 +113159,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.48
+     "instrumental": 0.61,
+     "dark": 0.48
     }
    }
   },
@@ -113433,8 +113433,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -6.1,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.54
+     "instrumental": 0.88,
+     "dark": 0.54
     }
    }
   },
@@ -113707,8 +113707,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.25,
-     "tamsi": 0.57
+     "instrumental": 0.25,
+     "dark": 0.57
     }
    }
   },
@@ -113981,8 +113981,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.13
+     "instrumental": 0.77,
+     "dark": 0.13
     }
    }
   },
@@ -114255,8 +114255,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.16
+     "instrumental": 0.5,
+     "dark": 0.16
     }
    }
   },
@@ -114529,8 +114529,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.8,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.44
+     "instrumental": 0.14,
+     "dark": 0.44
     }
    }
   },
@@ -114803,8 +114803,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.27
+     "instrumental": 0.62,
+     "dark": 0.27
     }
    }
   },
@@ -115077,8 +115077,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.6
+     "instrumental": 0.97,
+     "dark": 0.6
     }
    }
   },
@@ -115351,8 +115351,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.35
+     "instrumental": 0.35,
+     "dark": 0.35
     }
    }
   },
@@ -115625,8 +115625,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.78
+     "instrumental": 0.35,
+     "dark": 0.78
     }
    }
   },
@@ -115899,8 +115899,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.63
+     "instrumental": 0.67,
+     "dark": 0.63
     }
    }
   },
@@ -116173,8 +116173,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.94
+     "instrumental": 0.69,
+     "dark": 0.94
     }
    }
   },
@@ -116447,8 +116447,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.25,
-     "tamsi": 0.56
+     "instrumental": 0.25,
+     "dark": 0.56
     }
    }
   },
@@ -116721,8 +116721,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.77
+     "instrumental": 0.85,
+     "dark": 0.77
     }
    }
   },
@@ -116995,8 +116995,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.59,
-     "tamsi": 0.62
+     "instrumental": 0.59,
+     "dark": 0.62
     }
    }
   },
@@ -117269,8 +117269,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.18
+     "instrumental": 0.93,
+     "dark": 0.18
     }
    }
   },
@@ -117543,8 +117543,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.53
+     "instrumental": 0.66,
+     "dark": 0.53
     }
    }
   },
@@ -117817,8 +117817,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.28
+     "instrumental": 0.05,
+     "dark": 0.28
     }
    }
   },
@@ -118091,8 +118091,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.62
+     "instrumental": 0.85,
+     "dark": 0.62
     }
    }
   },
@@ -118365,8 +118365,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -10.1,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.43
+     "instrumental": 0.82,
+     "dark": 0.43
     }
    }
   },
@@ -118639,8 +118639,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.54
+     "instrumental": 0.26,
+     "dark": 0.54
     }
    }
   },
@@ -118913,8 +118913,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.06
+     "instrumental": 0.52,
+     "dark": 0.06
     }
    }
   },
@@ -119187,8 +119187,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.11,
-     "tamsi": 0.22
+     "instrumental": 0.11,
+     "dark": 0.22
     }
    }
   },
@@ -119461,8 +119461,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.72
+     "instrumental": 0.77,
+     "dark": 0.72
     }
    }
   },
@@ -119735,8 +119735,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 1.0
+     "instrumental": 0.26,
+     "dark": 1.0
     }
    }
   },
@@ -120009,8 +120009,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.49
+     "instrumental": 0.61,
+     "dark": 0.49
     }
    }
   },
@@ -120283,8 +120283,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.14
+     "instrumental": 0.96,
+     "dark": 0.14
     }
    }
   },
@@ -120557,8 +120557,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.25
+     "instrumental": 0.96,
+     "dark": 0.25
     }
    }
   },
@@ -120831,8 +120831,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.06,
-     "tamsi": 0.76
+     "instrumental": 0.06,
+     "dark": 0.76
     }
    }
   },
@@ -121105,8 +121105,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.26
+     "instrumental": 0.89,
+     "dark": 0.26
     }
    }
   },
@@ -121379,8 +121379,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.51,
-     "tamsi": 0.87
+     "instrumental": 0.51,
+     "dark": 0.87
     }
    }
   },
@@ -121653,8 +121653,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.48
+     "instrumental": 0.97,
+     "dark": 0.48
     }
    }
   },
@@ -121927,8 +121927,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -9.2,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.69
+     "instrumental": 0.91,
+     "dark": 0.69
     }
    }
   },
@@ -122201,8 +122201,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.29
+     "instrumental": 0.34,
+     "dark": 0.29
     }
    }
   },
@@ -122475,8 +122475,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.07
+     "instrumental": 0.92,
+     "dark": 0.07
     }
    }
   },
@@ -122749,8 +122749,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.66
+     "instrumental": 0.73,
+     "dark": 0.66
     }
    }
   },
@@ -123023,8 +123023,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.14
+     "instrumental": 0.27,
+     "dark": 0.14
     }
    }
   },
@@ -123297,8 +123297,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.98
+     "instrumental": 0.88,
+     "dark": 0.98
     }
    }
   },
@@ -123571,8 +123571,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.43
+     "instrumental": 0.97,
+     "dark": 0.43
     }
    }
   },
@@ -123845,8 +123845,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -7.8,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.19
+     "instrumental": 0.97,
+     "dark": 0.19
     }
    }
   },
@@ -124119,8 +124119,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.46
+     "instrumental": 0.99,
+     "dark": 0.46
     }
    }
   },
@@ -124393,8 +124393,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.84
+     "instrumental": 0.26,
+     "dark": 0.84
     }
    }
   },
@@ -124667,8 +124667,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.25,
-     "tamsi": 0.96
+     "instrumental": 0.25,
+     "dark": 0.96
     }
    }
   },
@@ -124941,8 +124941,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.14
+     "instrumental": 0.83,
+     "dark": 0.14
     }
    }
   },
@@ -125215,8 +125215,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.35
+     "instrumental": 0.38,
+     "dark": 0.35
     }
    }
   },
@@ -125489,8 +125489,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.89
+     "instrumental": 0.26,
+     "dark": 0.89
     }
    }
   },
@@ -125763,8 +125763,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.57,
-     "tamsi": 0.47
+     "instrumental": 0.57,
+     "dark": 0.47
     }
    }
   },
@@ -126037,8 +126037,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -6.0,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.25
+     "instrumental": 0.75,
+     "dark": 0.25
     }
    }
   },
@@ -126311,8 +126311,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.24,
-     "tamsi": 0.69
+     "instrumental": 0.24,
+     "dark": 0.69
     }
    }
   },
@@ -126585,8 +126585,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.46,
-     "tamsi": 0.05
+     "instrumental": 0.46,
+     "dark": 0.05
     }
    }
   },
@@ -126859,8 +126859,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.14
+     "instrumental": 0.56,
+     "dark": 0.14
     }
    }
   },
@@ -127133,8 +127133,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.9
+     "instrumental": 0.73,
+     "dark": 0.9
     }
    }
   },
@@ -127407,8 +127407,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.93
+     "instrumental": 0.98,
+     "dark": 0.93
     }
    }
   },
@@ -127681,8 +127681,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.83
+     "instrumental": 0.5,
+     "dark": 0.83
     }
    }
   },
@@ -127955,8 +127955,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.59
+     "instrumental": 0.61,
+     "dark": 0.59
     }
    }
   },
@@ -128229,8 +128229,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.59
+     "instrumental": 0.63,
+     "dark": 0.59
     }
    }
   },
@@ -128503,8 +128503,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.28
+     "instrumental": 0.84,
+     "dark": 0.28
     }
    }
   },
@@ -128777,8 +128777,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -6.9,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.78
+     "instrumental": 0.72,
+     "dark": 0.78
     }
    }
   },
@@ -129051,8 +129051,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.74
+     "instrumental": 0.08,
+     "dark": 0.74
     }
    }
   },
@@ -129325,8 +129325,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.72
+     "instrumental": 0.83,
+     "dark": 0.72
     }
    }
   },
@@ -129599,8 +129599,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.04
+     "instrumental": 0.22,
+     "dark": 0.04
     }
    }
   },
@@ -129873,8 +129873,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -12.8,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.95
+     "instrumental": 0.47,
+     "dark": 0.95
     }
    }
   },
@@ -130147,8 +130147,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -12.6,
     "moods": {
-     "instrumentinė": 0.14,
-     "tamsi": 0.07
+     "instrumental": 0.14,
+     "dark": 0.07
     }
    }
   },
@@ -130421,8 +130421,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.46
+     "instrumental": 0.63,
+     "dark": 0.46
     }
    }
   },
@@ -130695,8 +130695,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -10.5,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.71
+     "instrumental": 0.67,
+     "dark": 0.71
     }
    }
   },
@@ -130969,8 +130969,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.09
+     "instrumental": 0.66,
+     "dark": 0.09
     }
    }
   },
@@ -131243,8 +131243,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -12.6,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.44
+     "instrumental": 0.7,
+     "dark": 0.44
     }
    }
   },
@@ -131517,8 +131517,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.45
+     "instrumental": 0.77,
+     "dark": 0.45
     }
    }
   },
@@ -131791,8 +131791,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.01
+     "instrumental": 0.73,
+     "dark": 0.01
     }
    }
   },
@@ -132065,8 +132065,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -11.9,
     "moods": {
-     "instrumentinė": 0.03,
-     "tamsi": 0.22
+     "instrumental": 0.03,
+     "dark": 0.22
     }
    }
   },
@@ -132339,8 +132339,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.84
+     "instrumental": 0.84,
+     "dark": 0.84
     }
    }
   },
@@ -132613,8 +132613,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.41
+     "instrumental": 0.61,
+     "dark": 0.41
     }
    }
   },
@@ -132887,8 +132887,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.42
+     "instrumental": 0.81,
+     "dark": 0.42
     }
    }
   },
@@ -133161,8 +133161,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.34
+     "instrumental": 0.65,
+     "dark": 0.34
     }
    }
   },
@@ -133435,8 +133435,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.67
+     "instrumental": 0.63,
+     "dark": 0.67
     }
    }
   },
@@ -133709,8 +133709,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -8.9,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.19
+     "instrumental": 0.95,
+     "dark": 0.19
     }
    }
   },
@@ -133983,8 +133983,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.16
+     "instrumental": 0.05,
+     "dark": 0.16
     }
    }
   },
@@ -134257,8 +134257,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -6.6,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.02
+     "instrumental": 0.76,
+     "dark": 0.02
     }
    }
   },
@@ -134531,8 +134531,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -11.2,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.87
+     "instrumental": 0.33,
+     "dark": 0.87
     }
    }
   },
@@ -134805,8 +134805,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.17
+     "instrumental": 0.82,
+     "dark": 0.17
     }
    }
   },
@@ -135079,8 +135079,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.46,
-     "tamsi": 0.15
+     "instrumental": 0.46,
+     "dark": 0.15
     }
    }
   },
@@ -135353,8 +135353,8 @@
     "key_confidence": 0.43,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.31,
-     "tamsi": 0.52
+     "instrumental": 0.31,
+     "dark": 0.52
     }
    }
   },
@@ -135627,8 +135627,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.43
+     "instrumental": 0.74,
+     "dark": 0.43
     }
    }
   },
@@ -135901,8 +135901,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.71
+     "instrumental": 0.74,
+     "dark": 0.71
     }
    }
   },
@@ -136175,8 +136175,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.01
+     "instrumental": 0.89,
+     "dark": 0.01
     }
    }
   },
@@ -136449,8 +136449,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.83
+     "instrumental": 0.08,
+     "dark": 0.83
     }
    }
   },
@@ -136723,8 +136723,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.94,
-     "tamsi": 0.96
+     "instrumental": 0.94,
+     "dark": 0.96
     }
    }
   },
@@ -136997,8 +136997,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -11.5,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.14
+     "instrumental": 0.92,
+     "dark": 0.14
     }
    }
   },
@@ -137271,8 +137271,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.37,
-     "tamsi": 0.66
+     "instrumental": 0.37,
+     "dark": 0.66
     }
    }
   },
@@ -137545,8 +137545,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -5.7,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.37
+     "instrumental": 0.7,
+     "dark": 0.37
     }
    }
   },
@@ -137819,8 +137819,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.17,
-     "tamsi": 0.62
+     "instrumental": 0.17,
+     "dark": 0.62
     }
    }
   },
@@ -138093,8 +138093,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.0
+     "instrumental": 0.71,
+     "dark": 0.0
     }
    }
   },
@@ -138367,8 +138367,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -10.8,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.16
+     "instrumental": 0.33,
+     "dark": 0.16
     }
    }
   },
@@ -138641,8 +138641,8 @@
     "key_confidence": 0.95,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.01,
-     "tamsi": 0.03
+     "instrumental": 0.01,
+     "dark": 0.03
     }
    }
   },
@@ -138915,8 +138915,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -13.8,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.63
+     "instrumental": 0.88,
+     "dark": 0.63
     }
    }
   },
@@ -139189,8 +139189,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.91
+     "instrumental": 0.7,
+     "dark": 0.91
     }
    }
   },
@@ -139463,8 +139463,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -12.1,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.94
+     "instrumental": 0.88,
+     "dark": 0.94
     }
    }
   },
@@ -139737,8 +139737,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.58
+     "instrumental": 0.84,
+     "dark": 0.58
     }
    }
   },
@@ -140011,8 +140011,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -11.3,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.2
+     "instrumental": 0.22,
+     "dark": 0.2
     }
    }
   },
@@ -140285,8 +140285,8 @@
     "key_confidence": 0.48,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.92,
-     "tamsi": 0.48
+     "instrumental": 0.92,
+     "dark": 0.48
     }
    }
   },
@@ -140559,8 +140559,8 @@
     "key_confidence": 0.44,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.78
+     "instrumental": 0.35,
+     "dark": 0.78
     }
    }
   },
@@ -140833,8 +140833,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -12.4,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.87
+     "instrumental": 0.39,
+     "dark": 0.87
     }
    }
   },
@@ -141107,8 +141107,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.11
+     "instrumental": 0.44,
+     "dark": 0.11
     }
    }
   },
@@ -141381,8 +141381,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.29
+     "instrumental": 0.66,
+     "dark": 0.29
     }
    }
   },
@@ -141655,8 +141655,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.58,
-     "tamsi": 0.73
+     "instrumental": 0.58,
+     "dark": 0.73
     }
    }
   },
@@ -141929,8 +141929,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.13,
-     "tamsi": 0.06
+     "instrumental": 0.13,
+     "dark": 0.06
     }
    }
   },
@@ -142203,8 +142203,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.29
+     "instrumental": 0.64,
+     "dark": 0.29
     }
    }
   },
@@ -142477,8 +142477,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.38
+     "instrumental": 0.71,
+     "dark": 0.38
     }
    }
   },
@@ -142751,8 +142751,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.16,
-     "tamsi": 0.43
+     "instrumental": 0.16,
+     "dark": 0.43
     }
    }
   },
@@ -143025,8 +143025,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.58,
-     "tamsi": 0.73
+     "instrumental": 0.58,
+     "dark": 0.73
     }
    }
   },
@@ -143299,8 +143299,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.4,
-     "tamsi": 0.98
+     "instrumental": 0.4,
+     "dark": 0.98
     }
    }
   },
@@ -143573,8 +143573,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.52
+     "instrumental": 0.8,
+     "dark": 0.52
     }
    }
   },
@@ -143847,8 +143847,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.55
+     "instrumental": 0.64,
+     "dark": 0.55
     }
    }
   },
@@ -144121,8 +144121,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.57
+     "instrumental": 0.07,
+     "dark": 0.57
     }
    }
   },
@@ -144395,8 +144395,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -9.0,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.95
+     "instrumental": 0.63,
+     "dark": 0.95
     }
    }
   },
@@ -144669,8 +144669,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.74
+     "instrumental": 0.78,
+     "dark": 0.74
     }
    }
   },
@@ -144943,8 +144943,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.11,
-     "tamsi": 0.15
+     "instrumental": 0.11,
+     "dark": 0.15
     }
    }
   },
@@ -145217,8 +145217,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.19
+     "instrumental": 0.69,
+     "dark": 0.19
     }
    }
   },
@@ -145491,8 +145491,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.52,
-     "tamsi": 0.54
+     "instrumental": 0.52,
+     "dark": 0.54
     }
    }
   },
@@ -145765,8 +145765,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.16
+     "instrumental": 0.63,
+     "dark": 0.16
     }
    }
   },
@@ -146039,8 +146039,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -8.2,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.76
+     "instrumental": 0.93,
+     "dark": 0.76
     }
    }
   },
@@ -146313,8 +146313,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.7
+     "instrumental": 0.67,
+     "dark": 0.7
     }
    }
   },
@@ -146587,8 +146587,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.97
+     "instrumental": 0.34,
+     "dark": 0.97
     }
    }
   },
@@ -146861,8 +146861,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -12.3,
     "moods": {
-     "instrumentinė": 0.75,
-     "tamsi": 0.52
+     "instrumental": 0.75,
+     "dark": 0.52
     }
    }
   },
@@ -147135,8 +147135,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -10.4,
     "moods": {
-     "instrumentinė": 0.47,
-     "tamsi": 0.8
+     "instrumental": 0.47,
+     "dark": 0.8
     }
    }
   },
@@ -147409,8 +147409,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.23
+     "instrumental": 0.76,
+     "dark": 0.23
     }
    }
   },
@@ -147683,8 +147683,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.06
+     "instrumental": 0.26,
+     "dark": 0.06
     }
    }
   },
@@ -147957,8 +147957,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.79
+     "instrumental": 0.87,
+     "dark": 0.79
     }
    }
   },
@@ -148231,8 +148231,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -6.8,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.64
+     "instrumental": 0.99,
+     "dark": 0.64
     }
    }
   },
@@ -148505,8 +148505,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.39,
-     "tamsi": 0.05
+     "instrumental": 0.39,
+     "dark": 0.05
     }
    }
   },
@@ -148779,8 +148779,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.12,
-     "tamsi": 0.97
+     "instrumental": 0.12,
+     "dark": 0.97
     }
    }
   },
@@ -149053,8 +149053,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.98
+     "instrumental": 0.74,
+     "dark": 0.98
     }
    }
   },
@@ -149327,8 +149327,8 @@
     "key_confidence": 0.73,
     "loudness_lufs": -8.6,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.89
+     "instrumental": 0.84,
+     "dark": 0.89
     }
    }
   },
@@ -149601,8 +149601,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.44
+     "instrumental": 0.22,
+     "dark": 0.44
     }
    }
   },
@@ -149875,8 +149875,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -10.1,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.89
+     "instrumental": 0.76,
+     "dark": 0.89
     }
    }
   },
@@ -150149,8 +150149,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.75
+     "instrumental": 0.74,
+     "dark": 0.75
     }
    }
   },
@@ -150423,8 +150423,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.55
+     "instrumental": 0.82,
+     "dark": 0.55
     }
    }
   },
@@ -150697,8 +150697,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.12,
-     "tamsi": 0.23
+     "instrumental": 0.12,
+     "dark": 0.23
     }
    }
   },
@@ -150971,8 +150971,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -6.8,
     "moods": {
-     "instrumentinė": 0.49,
-     "tamsi": 0.73
+     "instrumental": 0.49,
+     "dark": 0.73
     }
    }
   },
@@ -151245,8 +151245,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.79,
-     "tamsi": 0.73
+     "instrumental": 0.79,
+     "dark": 0.73
     }
    }
   },
@@ -151519,8 +151519,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.54
+     "instrumental": 0.26,
+     "dark": 0.54
     }
    }
   },
@@ -151793,8 +151793,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.22,
-     "tamsi": 0.53
+     "instrumental": 0.22,
+     "dark": 0.53
     }
    }
   },
@@ -152067,8 +152067,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.65
+     "instrumental": 0.97,
+     "dark": 0.65
     }
    }
   },
@@ -152341,8 +152341,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.97,
-     "tamsi": 0.54
+     "instrumental": 0.97,
+     "dark": 0.54
     }
    }
   },
@@ -152615,8 +152615,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -6.2,
     "moods": {
-     "instrumentinė": 0.1,
-     "tamsi": 0.11
+     "instrumental": 0.1,
+     "dark": 0.11
     }
    }
   },
@@ -152889,8 +152889,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.82,
-     "tamsi": 0.28
+     "instrumental": 0.82,
+     "dark": 0.28
     }
    }
   },
@@ -153163,8 +153163,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.99,
-     "tamsi": 0.23
+     "instrumental": 0.99,
+     "dark": 0.23
     }
    }
   },
@@ -153437,8 +153437,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -9.2,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.24
+     "instrumental": 0.8,
+     "dark": 0.24
     }
    }
   },
@@ -153711,8 +153711,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -12.4,
     "moods": {
-     "instrumentinė": 0.95,
-     "tamsi": 0.63
+     "instrumental": 0.95,
+     "dark": 0.63
     }
    }
   },
@@ -153985,8 +153985,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.18,
-     "tamsi": 0.54
+     "instrumental": 0.18,
+     "dark": 0.54
     }
    }
   },
@@ -154259,8 +154259,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.27
+     "instrumental": 0.7,
+     "dark": 0.27
     }
    }
   },
@@ -154533,8 +154533,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.59
+     "instrumental": 0.85,
+     "dark": 0.59
     }
    }
   },
@@ -154807,8 +154807,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.15
+     "instrumental": 0.07,
+     "dark": 0.15
     }
    }
   },
@@ -155081,8 +155081,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -5.6,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.74
+     "instrumental": 0.84,
+     "dark": 0.74
     }
    }
   },
@@ -155355,8 +155355,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -7.5,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.17
+     "instrumental": 0.6,
+     "dark": 0.17
     }
    }
   },
@@ -155629,8 +155629,8 @@
     "key_confidence": 0.76,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.19
+     "instrumental": 0.72,
+     "dark": 0.19
     }
    }
   },
@@ -155903,8 +155903,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.52
+     "instrumental": 0.93,
+     "dark": 0.52
     }
    }
   },
@@ -156177,8 +156177,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.48
+     "instrumental": 0.9,
+     "dark": 0.48
     }
    }
   },
@@ -156451,8 +156451,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -7.3,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.3
+     "instrumental": 0.87,
+     "dark": 0.3
     }
    }
   },
@@ -156725,8 +156725,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.41
+     "instrumental": 0.96,
+     "dark": 0.41
     }
    }
   },
@@ -156999,8 +156999,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -7.0,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.5
+     "instrumental": 0.61,
+     "dark": 0.5
     }
    }
   },
@@ -157273,8 +157273,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.32
+     "instrumental": 0.08,
+     "dark": 0.32
     }
    }
   },
@@ -157547,8 +157547,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.25
+     "instrumental": 0.53,
+     "dark": 0.25
     }
    }
   },
@@ -157821,8 +157821,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.9,
-     "tamsi": 0.74
+     "instrumental": 0.9,
+     "dark": 0.74
     }
    }
   },
@@ -158095,8 +158095,8 @@
     "key_confidence": 0.46,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.83
+     "instrumental": 0.38,
+     "dark": 0.83
     }
    }
   },
@@ -158369,8 +158369,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -11.3,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.3
+     "instrumental": 0.33,
+     "dark": 0.3
     }
    }
   },
@@ -158643,8 +158643,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.45
+     "instrumental": 0.84,
+     "dark": 0.45
     }
    }
   },
@@ -158917,8 +158917,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -10.1,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.73
+     "instrumental": 0.98,
+     "dark": 0.73
     }
    }
   },
@@ -159191,8 +159191,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.06,
-     "tamsi": 0.4
+     "instrumental": 0.06,
+     "dark": 0.4
     }
    }
   },
@@ -159465,8 +159465,8 @@
     "key_confidence": 0.87,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.93
+     "instrumental": 0.34,
+     "dark": 0.93
     }
    }
   },
@@ -159739,8 +159739,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -5.5,
     "moods": {
-     "instrumentinė": 0.19,
-     "tamsi": 0.04
+     "instrumental": 0.19,
+     "dark": 0.04
     }
    }
   },
@@ -160013,8 +160013,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -11.5,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.13
+     "instrumental": 0.93,
+     "dark": 0.13
     }
    }
   },
@@ -160287,8 +160287,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.27
+     "instrumental": 0.69,
+     "dark": 0.27
     }
    }
   },
@@ -160561,8 +160561,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.54
+     "instrumental": 0.88,
+     "dark": 0.54
     }
    }
   },
@@ -160835,8 +160835,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.83
+     "instrumental": 0.87,
+     "dark": 0.83
     }
    }
   },
@@ -161109,8 +161109,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -13.4,
     "moods": {
-     "instrumentinė": 0.91,
-     "tamsi": 0.51
+     "instrumental": 0.91,
+     "dark": 0.51
     }
    }
   },
@@ -161383,8 +161383,8 @@
     "key_confidence": 0.51,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.91
+     "instrumental": 0.53,
+     "dark": 0.91
     }
    }
   },
@@ -161657,8 +161657,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -8.5,
     "moods": {
-     "instrumentinė": 0.28,
-     "tamsi": 0.72
+     "instrumental": 0.28,
+     "dark": 0.72
     }
    }
   },
@@ -161931,8 +161931,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -9.1,
     "moods": {
-     "instrumentinė": 0.33,
-     "tamsi": 0.75
+     "instrumental": 0.33,
+     "dark": 0.75
     }
    }
   },
@@ -162205,8 +162205,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.83
+     "instrumental": 0.85,
+     "dark": 0.83
     }
    }
   },
@@ -162479,8 +162479,8 @@
     "key_confidence": 0.95,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.89,
-     "tamsi": 0.58
+     "instrumental": 0.89,
+     "dark": 0.58
     }
    }
   },
@@ -162753,8 +162753,8 @@
     "key_confidence": 0.83,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.56,
-     "tamsi": 0.08
+     "instrumental": 0.56,
+     "dark": 0.08
     }
    }
   },
@@ -163027,8 +163027,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.71
+     "instrumental": 0.72,
+     "dark": 0.71
     }
    }
   },
@@ -163301,8 +163301,8 @@
     "key_confidence": 0.66,
     "loudness_lufs": -7.7,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.36
+     "instrumental": 0.93,
+     "dark": 0.36
     }
    }
   },
@@ -163575,8 +163575,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.48
+     "instrumental": 0.77,
+     "dark": 0.48
     }
    }
   },
@@ -163849,8 +163849,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -6.1,
     "moods": {
-     "instrumentinė": 0.76,
-     "tamsi": 0.65
+     "instrumental": 0.76,
+     "dark": 0.65
     }
    }
   },
@@ -164123,8 +164123,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.59,
-     "tamsi": 0.31
+     "instrumental": 0.59,
+     "dark": 0.31
     }
    }
   },
@@ -164397,8 +164397,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.62,
-     "tamsi": 0.96
+     "instrumental": 0.62,
+     "dark": 0.96
     }
    }
   },
@@ -164671,8 +164671,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.07
+     "instrumental": 0.69,
+     "dark": 0.07
     }
    }
   },
@@ -164945,8 +164945,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -10.2,
     "moods": {
-     "instrumentinė": 0.98,
-     "tamsi": 0.97
+     "instrumental": 0.98,
+     "dark": 0.97
     }
    }
   },
@@ -165219,8 +165219,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.63,
-     "tamsi": 0.85
+     "instrumental": 0.63,
+     "dark": 0.85
     }
    }
   },
@@ -165493,8 +165493,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -13.0,
     "moods": {
-     "instrumentinė": 0.8,
-     "tamsi": 0.85
+     "instrumental": 0.8,
+     "dark": 0.85
     }
    }
   },
@@ -165767,8 +165767,8 @@
     "key_confidence": 0.43,
     "loudness_lufs": -5.0,
     "moods": {
-     "instrumentinė": 0.41,
-     "tamsi": 0.06
+     "instrumental": 0.41,
+     "dark": 0.06
     }
    }
   },
@@ -166041,8 +166041,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -9.6,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.39
+     "instrumental": 0.67,
+     "dark": 0.39
     }
    }
   },
@@ -166315,8 +166315,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.38,
-     "tamsi": 0.9
+     "instrumental": 0.38,
+     "dark": 0.9
     }
    }
   },
@@ -166589,8 +166589,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.9
+     "instrumental": 0.71,
+     "dark": 0.9
     }
    }
   },
@@ -166863,8 +166863,8 @@
     "key_confidence": 0.53,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.06,
-     "tamsi": 0.66
+     "instrumental": 0.06,
+     "dark": 0.66
     }
    }
   },
@@ -167137,8 +167137,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -5.3,
     "moods": {
-     "instrumentinė": 0.07,
-     "tamsi": 0.97
+     "instrumental": 0.07,
+     "dark": 0.97
     }
    }
   },
@@ -167411,8 +167411,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -8.0,
     "moods": {
-     "instrumentinė": 0.35,
-     "tamsi": 0.76
+     "instrumental": 0.35,
+     "dark": 0.76
     }
    }
   },
@@ -167685,8 +167685,8 @@
     "key_confidence": 0.48,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.77
+     "instrumental": 0.84,
+     "dark": 0.77
     }
    }
   },
@@ -167959,8 +167959,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -9.4,
     "moods": {
-     "instrumentinė": 0.36,
-     "tamsi": 0.59
+     "instrumental": 0.36,
+     "dark": 0.59
     }
    }
   },
@@ -168233,8 +168233,8 @@
     "key_confidence": 0.6,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.01,
-     "tamsi": 0.87
+     "instrumental": 0.01,
+     "dark": 0.87
     }
    }
   },
@@ -168507,8 +168507,8 @@
     "key_confidence": 0.41,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.11,
-     "tamsi": 0.53
+     "instrumental": 0.11,
+     "dark": 0.53
     }
    }
   },
@@ -168781,8 +168781,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -11.1,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.51
+     "instrumental": 0.72,
+     "dark": 0.51
     }
    }
   },
@@ -169055,8 +169055,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -9.8,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.68
+     "instrumental": 0.64,
+     "dark": 0.68
     }
    }
   },
@@ -169329,8 +169329,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.44
+     "instrumental": 0.53,
+     "dark": 0.44
     }
    }
   },
@@ -169603,8 +169603,8 @@
     "key_confidence": 0.54,
     "loudness_lufs": -12.5,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.27
+     "instrumental": 0.83,
+     "dark": 0.27
     }
    }
   },
@@ -169877,8 +169877,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.64
+     "instrumental": 0.83,
+     "dark": 0.64
     }
    }
   },
@@ -170151,8 +170151,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.54
+     "instrumental": 0.88,
+     "dark": 0.54
     }
    }
   },
@@ -170425,8 +170425,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.11
+     "instrumental": 0.83,
+     "dark": 0.11
     }
    }
   },
@@ -170699,8 +170699,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.59,
-     "tamsi": 0.51
+     "instrumental": 0.59,
+     "dark": 0.51
     }
    }
   },
@@ -170973,8 +170973,8 @@
     "key_confidence": 0.84,
     "loudness_lufs": -7.9,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.11
+     "instrumental": 0.66,
+     "dark": 0.11
     }
    }
   },
@@ -171247,8 +171247,8 @@
     "key_confidence": 0.7,
     "loudness_lufs": -13.3,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 1.0
+     "instrumental": 0.77,
+     "dark": 1.0
     }
    }
   },
@@ -171521,8 +171521,8 @@
     "key_confidence": 0.85,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.41,
-     "tamsi": 0.85
+     "instrumental": 0.41,
+     "dark": 0.85
     }
    }
   },
@@ -171795,8 +171795,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.6,
-     "tamsi": 0.84
+     "instrumental": 0.6,
+     "dark": 0.84
     }
    }
   },
@@ -172069,8 +172069,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.74,
-     "tamsi": 0.47
+     "instrumental": 0.74,
+     "dark": 0.47
     }
    }
   },
@@ -172343,8 +172343,8 @@
     "key_confidence": 0.63,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.71,
-     "tamsi": 0.12
+     "instrumental": 0.71,
+     "dark": 0.12
     }
    }
   },
@@ -172617,8 +172617,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.07
+     "instrumental": 0.05,
+     "dark": 0.07
     }
    }
   },
@@ -172891,8 +172891,8 @@
     "key_confidence": 0.75,
     "loudness_lufs": -13.9,
     "moods": {
-     "instrumentinė": 0.41,
-     "tamsi": 0.28
+     "instrumental": 0.41,
+     "dark": 0.28
     }
    }
   },
@@ -173165,8 +173165,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -6.4,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.79
+     "instrumental": 0.78,
+     "dark": 0.79
     }
    }
   },
@@ -173439,8 +173439,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -5.4,
     "moods": {
-     "instrumentinė": 0.78,
-     "tamsi": 0.54
+     "instrumental": 0.78,
+     "dark": 0.54
     }
    }
   },
@@ -173713,8 +173713,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -5.2,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.32
+     "instrumental": 0.61,
+     "dark": 0.32
     }
    }
   },
@@ -173987,8 +173987,8 @@
     "key_confidence": 0.93,
     "loudness_lufs": -13.5,
     "moods": {
-     "instrumentinė": 0.86,
-     "tamsi": 0.88
+     "instrumental": 0.86,
+     "dark": 0.88
     }
    }
   },
@@ -174261,8 +174261,8 @@
     "key_confidence": 0.42,
     "loudness_lufs": -9.9,
     "moods": {
-     "instrumentinė": 0.93,
-     "tamsi": 0.21
+     "instrumental": 0.93,
+     "dark": 0.21
     }
    }
   },
@@ -174535,8 +174535,8 @@
     "key_confidence": 0.71,
     "loudness_lufs": -7.8,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.67
+     "instrumental": 0.44,
+     "dark": 0.67
     }
    }
   },
@@ -174809,8 +174809,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.09,
-     "tamsi": 0.35
+     "instrumental": 0.09,
+     "dark": 0.35
     }
    }
   },
@@ -175083,8 +175083,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -8.1,
     "moods": {
-     "instrumentinė": 0.44,
-     "tamsi": 0.03
+     "instrumental": 0.44,
+     "dark": 0.03
     }
    }
   },
@@ -175357,8 +175357,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -6.3,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.18
+     "instrumental": 0.65,
+     "dark": 0.18
     }
    }
   },
@@ -175631,8 +175631,8 @@
     "key_confidence": 0.65,
     "loudness_lufs": -10.1,
     "moods": {
-     "instrumentinė": 0.53,
-     "tamsi": 0.02
+     "instrumental": 0.53,
+     "dark": 0.02
     }
    }
   },
@@ -175905,8 +175905,8 @@
     "key_confidence": 0.79,
     "loudness_lufs": -8.8,
     "moods": {
-     "instrumentinė": 0.65,
-     "tamsi": 0.25
+     "instrumental": 0.65,
+     "dark": 0.25
     }
    }
   },
@@ -176179,8 +176179,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -9.3,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.77
+     "instrumental": 0.72,
+     "dark": 0.77
     }
    }
   },
@@ -176453,8 +176453,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.58
+     "instrumental": 0.85,
+     "dark": 0.58
     }
    }
   },
@@ -176727,8 +176727,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -5.8,
     "moods": {
-     "instrumentinė": 0.26,
-     "tamsi": 0.06
+     "instrumental": 0.26,
+     "dark": 0.06
     }
    }
   },
@@ -177001,8 +177001,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -8.7,
     "moods": {
-     "instrumentinė": 0.5,
-     "tamsi": 0.3
+     "instrumental": 0.5,
+     "dark": 0.3
     }
    }
   },
@@ -177275,8 +177275,8 @@
     "key_confidence": 0.49,
     "loudness_lufs": -13.7,
     "moods": {
-     "instrumentinė": 0.23,
-     "tamsi": 0.99
+     "instrumental": 0.23,
+     "dark": 0.99
     }
    }
   },
@@ -177549,8 +177549,8 @@
     "key_confidence": 0.5,
     "loudness_lufs": -12.9,
     "moods": {
-     "instrumentinė": 0.77,
-     "tamsi": 0.73
+     "instrumental": 0.77,
+     "dark": 0.73
     }
    }
   },
@@ -177823,8 +177823,8 @@
     "key_confidence": 0.89,
     "loudness_lufs": -9.7,
     "moods": {
-     "instrumentinė": 0.61,
-     "tamsi": 0.74
+     "instrumental": 0.61,
+     "dark": 0.74
     }
    }
   },
@@ -178097,8 +178097,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -10.9,
     "moods": {
-     "instrumentinė": 0.73,
-     "tamsi": 0.69
+     "instrumental": 0.73,
+     "dark": 0.69
     }
    }
   },
@@ -178371,8 +178371,8 @@
     "key_confidence": 0.69,
     "loudness_lufs": -13.1,
     "moods": {
-     "instrumentinė": 0.83,
-     "tamsi": 0.47
+     "instrumental": 0.83,
+     "dark": 0.47
     }
    }
   },
@@ -178645,8 +178645,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.98
+     "instrumental": 0.87,
+     "dark": 0.98
     }
    }
   },
@@ -178919,8 +178919,8 @@
     "key_confidence": 0.47,
     "loudness_lufs": -11.0,
     "moods": {
-     "instrumentinė": 0.03,
-     "tamsi": 0.18
+     "instrumental": 0.03,
+     "dark": 0.18
     }
    }
   },
@@ -179193,8 +179193,8 @@
     "key_confidence": 0.8,
     "loudness_lufs": -10.1,
     "moods": {
-     "instrumentinė": 0.13,
-     "tamsi": 0.23
+     "instrumental": 0.13,
+     "dark": 0.23
     }
    }
   },
@@ -179467,8 +179467,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.27,
-     "tamsi": 0.08
+     "instrumental": 0.27,
+     "dark": 0.08
     }
    }
   },
@@ -179741,8 +179741,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.42
+     "instrumental": 0.88,
+     "dark": 0.42
     }
    }
   },
@@ -180015,8 +180015,8 @@
     "key_confidence": 0.74,
     "loudness_lufs": -11.6,
     "moods": {
-     "instrumentinė": 0.24,
-     "tamsi": 0.15
+     "instrumental": 0.24,
+     "dark": 0.15
     }
    }
   },
@@ -180289,8 +180289,8 @@
     "key_confidence": 0.9,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.15,
-     "tamsi": 0.35
+     "instrumental": 0.15,
+     "dark": 0.35
     }
    }
   },
@@ -180563,8 +180563,8 @@
     "key_confidence": 0.94,
     "loudness_lufs": -7.8,
     "moods": {
-     "instrumentinė": 0.05,
-     "tamsi": 0.96
+     "instrumental": 0.05,
+     "dark": 0.96
     }
    }
   },
@@ -180837,8 +180837,8 @@
     "key_confidence": 0.86,
     "loudness_lufs": -10.3,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.62
+     "instrumental": 0.69,
+     "dark": 0.62
     }
    }
   },
@@ -181111,8 +181111,8 @@
     "key_confidence": 0.67,
     "loudness_lufs": -10.5,
     "moods": {
-     "instrumentinė": 0.66,
-     "tamsi": 0.24
+     "instrumental": 0.66,
+     "dark": 0.24
     }
    }
   },
@@ -181385,8 +181385,8 @@
     "key_confidence": 0.45,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.67,
-     "tamsi": 0.5
+     "instrumental": 0.67,
+     "dark": 0.5
     }
    }
   },
@@ -181659,8 +181659,8 @@
     "key_confidence": 0.88,
     "loudness_lufs": -10.0,
     "moods": {
-     "instrumentinė": 0.34,
-     "tamsi": 0.06
+     "instrumental": 0.34,
+     "dark": 0.06
     }
    }
   },
@@ -181933,8 +181933,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -7.1,
     "moods": {
-     "instrumentinė": 0.64,
-     "tamsi": 0.97
+     "instrumental": 0.64,
+     "dark": 0.97
     }
    }
   },
@@ -182207,8 +182207,8 @@
     "key_confidence": 0.56,
     "loudness_lufs": -12.7,
     "moods": {
-     "instrumentinė": 0.13,
-     "tamsi": 0.9
+     "instrumental": 0.13,
+     "dark": 0.9
     }
    }
   },
@@ -182481,8 +182481,8 @@
     "key_confidence": 0.68,
     "loudness_lufs": -12.0,
     "moods": {
-     "instrumentinė": 0.72,
-     "tamsi": 0.5
+     "instrumental": 0.72,
+     "dark": 0.5
     }
    }
   },
@@ -182755,8 +182755,8 @@
     "key_confidence": 0.55,
     "loudness_lufs": -11.8,
     "moods": {
-     "instrumentinė": 0.88,
-     "tamsi": 0.2
+     "instrumental": 0.88,
+     "dark": 0.2
     }
    }
   },
@@ -183029,8 +183029,8 @@
     "key_confidence": 0.64,
     "loudness_lufs": -14.0,
     "moods": {
-     "instrumentinė": 0.87,
-     "tamsi": 0.32
+     "instrumental": 0.87,
+     "dark": 0.32
     }
    }
   },
@@ -183303,8 +183303,8 @@
     "key_confidence": 0.61,
     "loudness_lufs": -10.7,
     "moods": {
-     "instrumentinė": 0.81,
-     "tamsi": 0.12
+     "instrumental": 0.81,
+     "dark": 0.12
     }
    }
   },
@@ -183577,8 +183577,8 @@
     "key_confidence": 0.72,
     "loudness_lufs": -6.7,
     "moods": {
-     "instrumentinė": 0.84,
-     "tamsi": 0.36
+     "instrumental": 0.84,
+     "dark": 0.36
     }
    }
   },
@@ -183851,8 +183851,8 @@
     "key_confidence": 0.77,
     "loudness_lufs": -11.7,
     "moods": {
-     "instrumentinė": 0.08,
-     "tamsi": 0.83
+     "instrumental": 0.08,
+     "dark": 0.83
     }
    }
   },
@@ -184125,8 +184125,8 @@
     "key_confidence": 0.81,
     "loudness_lufs": -12.2,
     "moods": {
-     "instrumentinė": 0.69,
-     "tamsi": 0.99
+     "instrumental": 0.69,
+     "dark": 0.99
     }
    }
   },
@@ -184399,8 +184399,8 @@
     "key_confidence": 0.91,
     "loudness_lufs": -10.6,
     "moods": {
-     "instrumentinė": 0.54,
-     "tamsi": 0.48
+     "instrumental": 0.54,
+     "dark": 0.48
     }
    }
   },
@@ -184673,8 +184673,8 @@
     "key_confidence": 0.82,
     "loudness_lufs": -11.4,
     "moods": {
-     "instrumentinė": 0.21,
-     "tamsi": 0.61
+     "instrumental": 0.21,
+     "dark": 0.61
     }
    }
   },
@@ -184947,8 +184947,8 @@
     "key_confidence": 0.59,
     "loudness_lufs": -7.4,
     "moods": {
-     "instrumentinė": 0.96,
-     "tamsi": 0.47
+     "instrumental": 0.96,
+     "dark": 0.47
     }
    }
   },
@@ -185221,8 +185221,8 @@
     "key_confidence": 0.4,
     "loudness_lufs": -6.5,
     "moods": {
-     "instrumentinė": 0.7,
-     "tamsi": 0.57
+     "instrumental": 0.7,
+     "dark": 0.57
     }
    }
   },
@@ -185495,8 +185495,8 @@
     "key_confidence": 0.92,
     "loudness_lufs": -8.3,
     "moods": {
-     "instrumentinė": 0.15,
-     "tamsi": 0.67
+     "instrumental": 0.15,
+     "dark": 0.67
     }
    }
   },
@@ -185769,8 +185769,8 @@
     "key_confidence": 0.62,
     "loudness_lufs": -7.2,
     "moods": {
-     "instrumentinė": 0.85,
-     "tamsi": 0.48
+     "instrumental": 0.85,
+     "dark": 0.48
     }
    }
   },
@@ -186043,8 +186043,8 @@
     "key_confidence": 0.57,
     "loudness_lufs": -13.6,
     "moods": {
-     "instrumentinė": 0.46,
-     "tamsi": 0.3
+     "instrumental": 0.46,
+     "dark": 0.3
     }
    }
   }
