@@ -33,6 +33,10 @@ Kiekviena taisyklė turi priežastį ir būdą pasitikrinti. Visas patikras iš 
 ## Testai
 
 - Kiekvienas testas turi tris dalis: `# Arrange`, `# Act`, `# Assert`. Vardas sako, kas turi būti tiesa.
+- `test_scoring.py` tikrina `scoring.py` ir taip toliau. Kiti failai tikrina ne vieną modulį, o vieną pažadą:
+  `test_approved_values.py` – patvirtintos reikšmės nepasikeitė, `test_properties.py` – taisyklės galioja bet kokioms dainoms,
+  `test_repository_contract.py` – visos saugyklos elgiasi vienodai, `test_tenant_isolation.py` – svetimų dainų niekas nemato,
+  `test_lookup.py` – dainą galima rasti pagal pavadinimą.
 - Klaidai pirma rašomas testas, kuris krenta, tik tada pataisymas.
 - Laukiamos reikšmės imamos iš dokumento arba suskaičiuojamos ranka, ne nukopijuojamos iš programos išvesties.
 

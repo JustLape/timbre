@@ -48,7 +48,8 @@ dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisy
 |---|---|---|
 | svorius | balai, eilė. Krinta `tests/test_approved_values.py`: svorius keičia tik autorius | kandidatai, šešių dokumento balų testas (jis turi savo svorius) |
 | kriterijaus formulę | balai, eilė, dalis paaiškinimų, šešių dokumento balų testas | kandidatai, katalogas |
-| dublių, atlikėjo ar įvairovės taisyklę | kurios dainos lieka ir kokia jų eilė | balai, kandidatai |
+| dublių ar įvairovės taisyklę, atlikėjo limitą | kurios dainos lieka ir kokia jų eilė | balai, kandidatai |
+| kas laikoma tuo pačiu atlikėju (`domain/selection.py:main_artist`) | kandidatai, dubliai, atlikėjo limitas | balai |
 | kandidatų kiekį (200) | kandidatai, todėl ir sąrašas | kiekvienos dainos balas |
 | pridedi kriterijų | `domain/scoring.py`: klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; balai, eilė | kiti kriterijai, bendro balo formulė, atranka, `cli.py` |
 | pridedi dainos skaičių, kurio reikia naujam kriterijui | katalogo laukas `extra` ir jį pildantis generatorius | visa programa: ji perduoda jį nežinodama, ką jis reiškia |

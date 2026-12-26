@@ -74,7 +74,7 @@ argumentus parodo `python -m timbre --help`.
 python -m pytest
 ```
 
-Testams nereikia nei interneto, nei duomenų bazės, tad jie trunka apie sekundę. Svarbiausias yra
+Testams nereikia nei interneto, nei duomenų bazės. Jie trunka apie 10 sekundžių. Svarbiausias yra
 `test_document_example_gives_all_six_scores` faile `tests/test_scoring.py`: jis tikrina šešis balus, suskaičiuotus I užduoties dokumente.
 
 | Ko nori | Komanda |
