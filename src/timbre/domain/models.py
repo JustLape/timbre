@@ -74,6 +74,7 @@ class FilterSpec:
     bpm_min: float | None = None
     bpm_max: float | None = None
     instrumental_only: bool = False
+    key: str | None = None  # Camelot, for example "8A"
 
 
 @dataclass(frozen=True)

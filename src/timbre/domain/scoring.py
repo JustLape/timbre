@@ -42,7 +42,7 @@ def cosine(a: tuple[float, ...], b: tuple[float, ...]) -> float:
     return dot / (math.sqrt(norm_a) * math.sqrt(norm_b))
 
 
-def _parse_camelot(key: str) -> tuple[int, str] | None:
+def parse_camelot(key: str) -> tuple[int, str] | None:
     """Split "8A" into (8, "A"). Anything that is not a Camelot key gives None."""
     text = key.strip().upper()
     if len(text) < 2:
@@ -61,8 +61,8 @@ def camelot_steps(a: str, b: str) -> int:
 
     An unknown key is KEY_MAX_STEPS away from every other, so it never counts as similar.
     """
-    parsed_a = _parse_camelot(a)
-    parsed_b = _parse_camelot(b)
+    parsed_a = parse_camelot(a)
+    parsed_b = parse_camelot(b)
     if parsed_a is None or parsed_b is None:
         return int(KEY_MAX_STEPS)
     position_a, letter_a = parsed_a

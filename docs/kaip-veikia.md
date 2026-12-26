@@ -314,6 +314,20 @@ tinkančių yra daugiau.
 
 **Kur kode.** `adapters/in_memory.py:fetch_candidates`.
 
+### Kokie filtrai yra
+
+| Filtras | Argumentai | Praeina |
+|---|---|---|
+| tempas | `--bpm-min`, `--bpm-max` | dainos tarp ribų, ribos įskaitomos |
+| instrumentinės | `--instrumental-only` | tik instrumentinės dainos |
+| tonacija | `--key 8A` | tik lygiai tokios tonacijos dainos |
+
+Tonacijos filtras griežtas: 9A ir 8B su 8A dera, bet nepraeina. Derančias dainas aukščiau iškelia tonacijos balas, tam filtro nereikia.
+Neatpažinta tonacija, pvz. `--key H`, yra klaida.
+
+**Kur kode.** `adapters/in_memory.py`, sąrašas `FILTERS`. Naujas filtras yra viena funkcija ir vienas įrašas jame, dar laukas `FilterSpec`
+ir argumentas `cli.py`.
+
 ### Iš kur žinoma, kad daina instrumentinė
 
 Atskiro lauko nėra. Daina laikoma instrumentine, kai jos nuotaika `instrumental` yra 0,5 arba daugiau. Taip faktas saugomas vienoje
@@ -556,6 +570,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Yra tonacijos filtras `--key` | I etapas jį žadėjo funkcijų lentelėje ir antrame scenarijuje, bet jo nebuvo | `python -m timbre --song-id t-0000 --tenant bendras --key 8A` |
 | Ieškoti galima ir pagal dainą, kurios kataloge dar nėra: `search_similar` | `search` priima tik id, o ką tik įkelta daina jo neturi. To reikės III etapo svetainei | `test_query_does_not_have_to_be_in_the_catalog` faile `tests/test_search_service.py` |
 | Vektoriaus ilgis priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_length_depends_on_the_model` faile `tests/test_models.py` |
 | Kriterijai ir jų numatytieji svoriai yra vienoje lentelėje, reikšmės tos pačios | svoris gulėjo kitame faile; jį pamiršus naujas kriterijus būdavo suskaičiuojamas, bet nieko nekeisdavo | `domain/scoring.py`, lentelė `DEFAULT_CRITERIA` |
@@ -577,7 +592,7 @@ pasikeitė kode, rašoma tik čia.
 
 **Nukrypimų nuo I etapo yra daugiau nei penki** (docs/2, 8 skyrius). Jame nepaminėta, kad:
 
-- nėra tonacijos filtro;
+- nėra tonacijos filtro (vėliau pataisyta);
 - JSON išvestyje neparašyta, kuris filtras apribojo rezultatą (vėliau pataisyta);
 - paaiškinimų būna iki penkių, o I etapas žada 2–4;
 - netikrinama, ar vektorius normalizuotas ir ar nuotaikos yra tarp 0 ir 1 (vėliau pataisyta);

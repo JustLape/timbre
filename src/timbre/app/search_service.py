@@ -26,6 +26,7 @@ from ..domain.scoring import (
     DEFAULT_STRATEGIES,
     DEFAULT_WEIGHTS,
     cosine,
+    parse_camelot,
     score_all,
     validate_weights,
 )
@@ -192,6 +193,11 @@ class SearchService:
             raise TimbreError(
                 ErrorCode.INVALID_FILTER,
                 messages.empty_tempo_range(filters.bpm_min, filters.bpm_max),
+            )
+        if filters.key is not None and parse_camelot(filters.key) is None:
+            raise TimbreError(
+                ErrorCode.INVALID_FILTER,
+                messages.unknown_key(filters.key),
             )
 
     @staticmethod

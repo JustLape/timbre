@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from tests.conftest import make_entry, write_catalog
+from tests.conftest import make_entry, unit_vector_with_cosine, write_catalog
 from timbre.cli import (
     FILTER_NAMES,
     build_parser,
@@ -71,7 +71,7 @@ def test_tenant_argument_is_required():
 def test_filters_have_lithuanian_names():
     # Assert
     assert FILTER_NAMES["bpm"] == "tempas"
-    assert set(FILTER_NAMES) == {"bpm", "instrumental"}
+    assert set(FILTER_NAMES) == {"bpm", "instrumental", "key"}
 
 
 def test_empty_weights_are_not_the_default_ones(capsys):
@@ -123,6 +123,34 @@ def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
         "  s-2 – vektoriaus ilgis 1, turi būti 256",
         "Pastaba: praleista dainų, kurių savininkas nenurodytas: 1",
     ]
+
+
+def test_filters_reach_the_search(tmp_path, capsys):
+    # Arrange: every song but the last one fails exactly one filter
+    changes = {
+        "slow": {"bpm": 90.0},
+        "fast": {"bpm": 150.0},
+        "sung": {"moods": {"instrumental": 0.1}},
+        "other key": {"key": "3B"},
+        "good": {},
+    }
+    entries = [make_entry("query", vector=list(unit_vector_with_cosine(1.0)))]
+    for axis, (name, features) in enumerate(changes.items(), start=1):
+        vector = list(unit_vector_with_cosine(0.8, axis))
+        entries.append({**make_entry(name, vector=vector, **features), "title": name})
+    path = write_catalog(tmp_path, entries)
+    search = ["--song-id", "query", "--tenant", "t-77", "--catalog", str(path), "--json"]
+    filters = ["--bpm-min", "120", "--bpm-max", "130", "--instrumental-only", "--key", "8A"]
+
+    # Act
+    main(search)
+    everything = json.loads(capsys.readouterr().out)["rezultatai"]
+    main([*search, *filters])
+    filtered = json.loads(capsys.readouterr().out)["rezultatai"]
+
+    # Assert
+    assert {song["daina"] for song in everything} == set(changes)
+    assert [song["daina"] for song in filtered] == ["good"]
 
 
 def test_songs_with_the_same_title_are_listed_to_choose_from(tmp_path, capsys):

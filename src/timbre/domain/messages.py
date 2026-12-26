@@ -47,6 +47,10 @@ def empty_tempo_range(bpm_min: float, bpm_max: float) -> str:
     return f"tempo intervalas tuščias: {bpm_min} > {bpm_max}"
 
 
+def unknown_key(key: str) -> str:
+    return f"tonacija {key!r} neatpažinta; tinka nuo 1A iki 12A ir nuo 1B iki 12B"
+
+
 def catalog_not_found(path: object) -> str:
     return (
         f"katalogo failas nerastas: {path}. "

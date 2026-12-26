@@ -12,7 +12,7 @@ from ..domain.constants import (
     SHARED_CATALOG,
 )
 from ..domain.models import CandidatePool, FilterSpec, Track
-from ..domain.scoring import cosine
+from ..domain.scoring import cosine, parse_camelot
 from ..domain.selection import fold, same_artist
 
 
@@ -24,9 +24,9 @@ def is_readable(owner: str | None, tenant_id: str) -> bool:
 def passes_bpm(track: Track, filters: FilterSpec) -> bool:
     """A limit that is not given lets every song through."""
     bpm = track.features.bpm
-    if filters.bpm_min is not None and bpm < filters.bpm_min:
-        return False
-    return not (filters.bpm_max is not None and bpm > filters.bpm_max)
+    not_too_slow = filters.bpm_min is None or bpm >= filters.bpm_min
+    not_too_fast = filters.bpm_max is None or bpm <= filters.bpm_max
+    return not_too_slow and not_too_fast
 
 
 def passes_instrumental(track: Track, filters: FilterSpec) -> bool:
@@ -36,8 +36,19 @@ def passes_instrumental(track: Track, filters: FilterSpec) -> bool:
     return track.features.moods.get(MOOD_INSTRUMENTAL, 0.0) >= INSTRUMENTAL_THRESHOLD
 
 
+def passes_key(track: Track, filters: FilterSpec) -> bool:
+    """Only the same key passes, not the ones that go well with it: the key score does that."""
+    if filters.key is None:
+        return True
+    return parse_camelot(track.features.key) == parse_camelot(filters.key)
+
+
+# Every filter, under the name that the results use to say which one to loosen.
+FILTERS = {"bpm": passes_bpm, "instrumental": passes_instrumental, "key": passes_key}
+
+
 def passes_all(track: Track, filters: FilterSpec) -> bool:
-    return passes_bpm(track, filters) and passes_instrumental(track, filters)
+    return all(passes(track, filters) for passes in FILTERS.values())
 
 
 class InMemoryCatalog:
@@ -103,21 +114,25 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
-        # Songs of another model are left out: their numbers mean different things.
-        others = [
-            track
-            for track in self._searchable()
-            if track.identity != query.identity
-            and track.features.feature_set == query.features.feature_set
-        ]
-        # The query's artist never gets into the results, so their songs must not take places here.
-        visible = [track for track in others if not same_artist(track.artist, query.artist)]
+        visible: list[Track] = []
+        by_query_artist = 0
+        for track in self._searchable():
+            if track.identity == query.identity:
+                continue
+            # The numbers of another model mean different things.
+            if track.features.feature_set != query.features.feature_set:
+                continue
+            # The query's artist never gets into the results, so their songs must not take places.
+            if same_artist(track.artist, query.artist):
+                by_query_artist += passes_all(track, filters)
+                continue
+            visible.append(track)
 
         # Every filter is counted alone. If they were counted one after another, the last one would
         # always look like the strictest.
         survivors_per_filter = {
-            "bpm": sum(1 for track in visible if passes_bpm(track, filters)),
-            "instrumental": sum(1 for track in visible if passes_instrumental(track, filters)),
+            name: sum(passes(track, filters) for track in visible)
+            for name, passes in FILTERS.items()
         }
 
         # Filter first, then take the closest songs. The other way round, a narrow filter would
@@ -134,7 +149,7 @@ class InMemoryCatalog:
             candidates=matching[:pool_size],
             visible_count=len(visible),
             survivors_per_filter=survivors_per_filter,
-            by_query_artist=sum(passes_all(track, filters) for track in others) - len(matching),
+            by_query_artist=by_query_artist,
         )
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:

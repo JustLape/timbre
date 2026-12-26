@@ -20,7 +20,7 @@ from .domain.models import FilterSpec, SearchResult, Track
 from .domain.scoring import DEFAULT_WEIGHTS
 
 # Names of the filters as the user sees them.
-FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės"}
+FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės", "key": "tonacija"}
 
 
 def _use_utf8_output() -> None:
@@ -86,6 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--bpm-min", type=float, default=None, help="tempo filtro apatinė riba")
     parser.add_argument("--bpm-max", type=float, default=None, help="tempo filtro viršutinė riba")
+    parser.add_argument("--key", default=None, help="tik šios tonacijos dainos, pvz. 8A")
     parser.add_argument(
         "--instrumental-only", action="store_true", help="tik instrumentinės dainos"
     )
@@ -227,6 +228,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 bpm_min=args.bpm_min,
                 bpm_max=args.bpm_max,
                 instrumental_only=args.instrumental_only,
+                key=args.key,
             ),
             weights=weights,
             limit=args.limit,

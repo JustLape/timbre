@@ -3,7 +3,7 @@
 Kursinis darbas. Programų sistemų projektavimas, Vilnius Tech, 2026 m. rudens semestras.
 
 Timbre pagal vieną dainą suranda panašiai **skambančias**: lygina pačios dainos garsą, o ne žanrą ar klausymo statistiką. Rezultatus
-galima susiaurinti pagal tempą ir instrumentalumą, o prie kiekvienos dainos parašyta, kodėl ji pateko į sąrašą.
+galima susiaurinti pagal tempą, tonaciją ir instrumentalumą, o prie kiekvienos dainos parašyta, kodėl ji pateko į sąrašą.
 
 ```
 > python -m timbre --song-id t-0000 --tenant bendras

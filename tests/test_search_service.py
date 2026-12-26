@@ -446,3 +446,74 @@ def test_wrong_request_is_refused_before_any_song_is_looked_for(wrong, code):
     with pytest.raises(TimbreError) as by_song:
         service.search_similar(tenant_id="t-77", query=query, filters=FilterSpec(), **wrong)
     assert by_id.value.code is by_song.value.code is code
+
+
+def test_key_filter_keeps_only_songs_in_that_key():
+    # Arrange: 8B and 9A go well with 8A, but the user asked for 8A itself
+    keys = {"same": "8A", "small": "8a", "letter": "8B", "next": "9A", "unknown": ""}
+    songs = [
+        build_track(name, title=name, artist=name, key=key, cosine_to_query=0.8, axis=1 + axis)
+        for axis, (name, key) in enumerate(keys.items())
+    ]
+    service = make_service([build_track("Q", title="Query", artist="Me"), *songs])
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(key="8a"))
+
+    # Assert
+    assert {item.track.song_id for item in result.items} == {"same", "small"}
+    assert result.most_restricting_filter == "key"
+
+
+@pytest.mark.parametrize("key", ["13A", "8C", "A minor", ""])
+def test_key_that_is_not_on_the_wheel_is_an_invalid_filter(key):
+    # Arrange
+    service = make_service([build_track("Q", title="Query", artist="Me")])
+
+    # Act & Assert
+    with pytest.raises(TimbreError) as info:
+        service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(key=key))
+    assert info.value.code is ErrorCode.INVALID_FILTER
+
+
+def test_second_scenario_of_the_document_with_all_three_filters():
+    # Arrange: tempo 121 to 123, only instrumental, key 8A. Four songs pass, ten are requested.
+    # Each filter alone lets more songs through, and the tempo filter the fewest.
+    def song(name, number, **features):
+        return build_track(
+            f"{name}{number}",
+            title=f"{name} {number}",
+            artist=f"Artist {name}{number}",
+            cosine_to_query=0.8,
+            axis=1 + number,
+            **features,
+        )
+
+    passing = [song("pass", number, bpm=122.0) for number in range(4)]
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="A-1021"),
+            *passing,
+            *[song("fast", number, bpm=150.0) for number in range(10, 16)],
+            *[song("other-key", number, bpm=122.0, key="3B") for number in range(20, 23)],
+            song("sung", 30, bpm=122.0, moods={MOOD_INSTRUMENTAL: 0.1}),
+        ]
+    )
+
+    # Act
+    result = service.search(
+        tenant_id="t-77",
+        song_id="Q",
+        filters=FilterSpec(bpm_min=121.0, bpm_max=123.0, instrumental_only=True, key="8A"),
+        limit=10,
+    )
+
+    # Assert
+    assert sorted(item.track.song_id for item in result.items) == [
+        "pass0",
+        "pass1",
+        "pass2",
+        "pass3",
+    ]
+    assert result.is_partial is True
+    assert result.most_restricting_filter == "bpm"
