@@ -225,7 +225,8 @@ atsakyme.
 `--artist-limit`.
 
 **Kodėl.** To paties atlikėjo dainos skamba panašiai, tad be ribos visą dešimtuką užimtų vienas albumas. Užklausos atlikėjas
-išmetamas visada, nes ieškai ne jo paties.
+išmetamas visada, nes ieškai ne jo paties. Tai padaroma dar renkant kandidatus: kitaip jo dainos užimtų dalį iš 200 vietų, o jei jų būtų
+labai daug, atsakymas liktų tuščias.
 
 **Pavyzdys.** `python -m timbre --song-id t-0000 --tenant bendras`, šešios aukščiausią balą turinčios dainos:
 
@@ -292,8 +293,8 @@ didžiausią balą**, nes ją renkant dar nėra už ką bausti.
 
 ### Ką reiškia eilutė „Pašalinta“
 
-„Pašalinta: dublikatų 1, pagal atlikėjo limitą 82; neįtilpo į prašytą kiekį 107“. Trečias skaičius nereiškia, kad įvairovė ką nors
-atmetė. Ji tik surikiuoja, o šios dainos liko už prašyto dešimtuko ribos.
+„Pašalinta: dublikatų 1, pagal atlikėjo limitą 83; neįtilpo į prašytą kiekį 107“. Į antrą skaičių įeina ir užklausos atlikėjo dainos.
+Trečias nereiškia, kad įvairovė ką nors atmetė: ji tik surikiuoja, o šios dainos liko už prašyto dešimtuko ribos.
 
 ## 4. Filtrai ir dalinis rezultatas
 
@@ -530,6 +531,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Užklausos atlikėjo dainos nebeužima kandidatų vietų | jos vis tiek išmetamos vėliau, o kitų atlikėjų dainoms vietos neužtekdavo | „pagal atlikėjo limitą 83“ vietoj 82; `test_songs_by_the_query_artist_do_not_take_the_places_of_others` faile `tests/test_search_service.py` |
 | Pati užklausa kitu vardu nebegrįžta | kandidatai buvo lyginami tik tarpusavyje | `test_copy_of_the_query_under_another_name_is_a_duplicate` faile `tests/test_search_service.py` |
 | Atlikėjas su svečiu yra tas pats atlikėjas, o „6 ft Under“ nebenukerpama | limitas praleisdavo „Adele“ ir „Adele feat. Mara“ kaip du atlikėjus | `tests/test_selection.py` |
 | Dainą nusako pora: savininkas ir id | kai paskyros ir bendro katalogo id sutapdavo, viena iš dviejų dainų dingdavo | `test_own_song_wins_over_a_shared_one_with_the_same_id` faile `tests/test_tenant_isolation.py` |

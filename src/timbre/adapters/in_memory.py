@@ -13,7 +13,7 @@ from ..domain.constants import (
 )
 from ..domain.models import CandidatePool, FilterSpec, Track
 from ..domain.scoring import cosine
-from ..domain.selection import fold
+from ..domain.selection import fold, same_artist
 
 
 def is_readable(owner: str | None, tenant_id: str) -> bool:
@@ -107,7 +107,9 @@ class InMemoryCatalog:
             for track in visible
             if passes_bpm(track, filters) and passes_instrumental(track, filters)
         ]
-        matching.sort(
+        # The query's artist never gets into the results, so their songs must not take places here.
+        others = [track for track in matching if not same_artist(track.artist, query.artist)]
+        others.sort(
             key=lambda track: (
                 -cosine(query.features.vector, track.features.vector),
                 track.song_id,
@@ -115,9 +117,10 @@ class InMemoryCatalog:
         )
 
         return CandidatePool(
-            candidates=matching[:pool_size],
+            candidates=others[:pool_size],
             visible_count=len(visible),
             survivors_per_filter=survivors_per_filter,
+            by_query_artist=len(matching) - len(others),
         )
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:

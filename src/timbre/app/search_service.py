@@ -113,7 +113,7 @@ class SearchService:
             most_restricting_filter=self._most_restricting_filter(pool),
             removal_counts={
                 "duplicates": removed_duplicates,
-                "artist_limit": removed_artist,
+                "artist_limit": removed_artist + pool.by_query_artist,
                 "diversity": len(after_artist) - len(selected),
             },
         )

@@ -5,7 +5,7 @@ import pytest
 from tests.conftest import build_features, build_track
 from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
-from timbre.domain.constants import MOOD_INSTRUMENTAL
+from timbre.domain.constants import MOOD_INSTRUMENTAL, POOL_SIZE
 from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.models import FilterSpec
 
@@ -283,3 +283,52 @@ def test_song_by_the_query_artist_does_not_push_out_a_namesake():
 
     # Assert
     assert [item.track.song_id for item in result.items] == ["other"]
+
+
+def test_songs_by_the_query_artist_do_not_take_the_places_of_others():
+    # Arrange: the 200 closest songs are by the query's artist, and only 200 become candidates
+    own = [
+        build_track(f"own-{i}", title=f"Own {i}", artist="Me", cosine_to_query=0.95, axis=1 + i)
+        for i in range(POOL_SIZE)
+    ]
+    others = [
+        build_track(
+            f"other-{i}",
+            title=f"Other {i}",
+            artist=f"Artist {i}",
+            cosine_to_query=0.9,
+            axis=1 + POOL_SIZE + i,
+        )
+        for i in range(3)
+    ]
+    service = make_service([build_track("Q", title="Query", artist="Me"), *own, *others])
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["other-0", "other-1", "other-2"]
+    assert result.removal_counts["artist_limit"] == POOL_SIZE
+
+
+def test_songs_by_the_query_artist_are_counted_only_if_they_pass_the_filters():
+    # Arrange: without the artist rule, two of the three songs could have been results
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me", bpm=122.0),
+            build_track("in-1", title="In 1", artist="Me", bpm=122.0, cosine_to_query=0.9, axis=1),
+            build_track(
+                "in-2", title="In 2", artist="ME feat. Mara", bpm=122.0, cosine_to_query=0.9, axis=2
+            ),
+            build_track("out", title="Out", artist="Me", bpm=60.0, cosine_to_query=0.9, axis=3),
+        ]
+    )
+
+    # Act
+    result = service.search(
+        tenant_id="t-77", song_id="Q", filters=FilterSpec(bpm_min=121.0, bpm_max=123.0)
+    )
+
+    # Assert
+    assert result.items == []
+    assert result.removal_counts["artist_limit"] == 2

@@ -48,6 +48,12 @@ def main_artist(artist: str) -> str:
     return _GUEST.sub("", fold(artist)).strip()
 
 
+def same_artist(first: str, second: str) -> bool:
+    """Compare two artists. An unknown one is not the same as anybody."""
+    artist = main_artist(first)
+    return bool(artist) and artist == main_artist(second)
+
+
 def pairwise_key(a: str, b: str) -> tuple[str, str]:
     """Put two ids in a fixed order, so that (A, B) and (B, A) are the same pair."""
     return (a, b) if a <= b else (b, a)

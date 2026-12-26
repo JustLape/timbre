@@ -79,6 +79,7 @@ class CandidatePool:
     # there is no default value to hide behind.
     visible_count: int
     survivors_per_filter: dict[str, int] = field(default_factory=dict)
+    by_query_artist: int = 0  # songs that pass the filters but are by the query's artist
 
 
 @dataclass(frozen=True)

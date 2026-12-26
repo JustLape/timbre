@@ -20,7 +20,7 @@ kviečia devynis žingsnius.
 | 1 | Patikrina **svorius**: kiek ieškant svarbus skambesys, tempas, nuotaika, tonacija ir garsumas | `domain/scoring.py:validate_weights` |
 | 2 | Patikrina filtrus ir prašomą kiekį | `app/search_service.py:_validate_filters` |
 | 3 | Randa tavo dainą bendrame kataloge arba tarp tavo įkeltų | `adapters/in_memory.py:get_track` |
-| 4 | Atmeta filtrams netinkančias dainas ir iš likusių paima 200 panašiausių. Tai **kandidatai** | `adapters/in_memory.py:fetch_candidates` |
+| 4 | Atmeta filtrams netinkančias ir to paties atlikėjo dainas, iš likusių paima 200 panašiausių. Tai **kandidatai** | `adapters/in_memory.py:fetch_candidates` |
 | 5 | Palygina kandidatus tarpusavyje. To reikės 7 žingsniui | `app/search_service.py:_compute_pairwise` |
 | 6 | Kiekvienam kandidatui suskaičiuoja **balą**, t. y. kiek jis panašus į tavo dainą, ir surikiuoja nuo geriausio | `domain/scoring.py:score_all` |
 | 7 | Atrenka: išmeta **dublius** (tą pačią dainą kitu vardu), palieka po vieną atlikėjo dainą, renka kuo įvairesnes | `domain/selection.py` |
