@@ -1,9 +1,11 @@
 """Which numbers a song may have."""
 
 import math
+from dataclasses import is_dataclass
 
 import pytest
 
+from timbre.domain import models
 from timbre.domain.constants import VECTOR_DIM
 from timbre.domain.models import Features, Track
 
@@ -97,7 +99,7 @@ def test_every_position_of_the_vector_is_checked():
         ({"bpm": 1000.1}, "tempas"),
         ({"loudness_lufs": math.nan}, "garsumas"),
         ({"loudness_lufs": -math.inf}, "garsumas"),
-        ({"moods": {"dark": 7.0}}, "dark"),
+        ({"moods": {"dark": 1.01}}, "dark"),
         ({"moods": {"dark": -0.1}}, "dark"),
         ({"moods": {"instrumental": 0.5, "dark": math.nan}}, "dark"),
         ({"key_confidence": math.nan}, "key_confidence"),
@@ -142,7 +144,7 @@ def test_song_must_have_an_id_and_an_owner(missing, empty):
     fields = {"song_id": "s-1", "tenant_id": "t-77", missing: empty}
 
     # Act & Assert: without an owner nobody would know who may see the song
-    with pytest.raises(ValueError, match=missing):
+    with pytest.raises(ValueError, match=f"^nėra lauko {missing}$"):
         Track(**fields, title="Title", artist="Artist", features=make())
 
 
@@ -158,10 +160,19 @@ def test_vector_length_depends_on_the_model(second_model):
         make(feature_set=second_model)
 
 
-def test_vector_of_an_unknown_model_is_rejected():
-    # Act & Assert
-    with pytest.raises(ValueError, match="no-such-model"):
+def test_vector_of_an_unknown_model_is_rejected(second_model):
+    # Act & Assert: the message names the models that are known
+    with pytest.raises(ValueError, match=f"'no-such-model'; galimi: {second_model}, synthetic-v1$"):
         make(feature_set="no-such-model")
+
+
+def test_nothing_changes_after_it_is_created():
+    # Arrange: every kind of data that modules pass to each other
+    kinds = [kind for kind in vars(models).values() if is_dataclass(kind)]
+
+    # Assert
+    assert Features in kinds
+    assert all(kind.__dataclass_params__.frozen for kind in kinds)
 
 
 def test_extra_measurements_may_have_any_name_but_must_be_numbers():

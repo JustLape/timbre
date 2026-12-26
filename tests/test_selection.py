@@ -76,6 +76,13 @@ def test_normalize_title_removes_brackets_and_version_words(raw, expected):
     assert normalize_title(raw) == expected
 
 
+@pytest.mark.parametrize("version", ["Live", "Remix", "Remaster", "Remastered", "Radio Edit"])
+def test_every_version_word_is_cut_even_without_brackets(version):
+    # Act & Assert: but only as a whole word
+    assert normalize_title(f"Nightfield {version}") == "nightfield"
+    assert normalize_title(f"Nightfield {version}s") != "nightfield"
+
+
 @pytest.mark.stage2
 def test_songs_by_the_query_artist_are_always_removed(document_scored):
     # Arrange: K6 is by the query's artist and has the best score of all
@@ -110,6 +117,34 @@ def test_diversity_gives_the_order_k1_k5_k4(document_scored, document_pairwise):
 
     # Assert: K5 overtakes K4 with a lower score, because K4 is too similar to K1
     assert [item.track.song_id for item in selected] == ["K1", "K5", "K4"]
+
+
+def test_diversity_looks_at_the_closest_of_the_chosen_songs(scored_factory):
+    # Arrange: C is almost like A and not like B, D is a little like both
+    scored = [
+        scored_factory("A", 0.90),
+        scored_factory("B", 0.89),
+        scored_factory("C", 0.80),
+        scored_factory("D", 0.78),
+    ]
+    pairwise = {("A", "C"): 0.9, ("B", "C"): 0.0, ("A", "D"): 0.3, ("B", "D"): 0.3}
+
+    # Act
+    selected = select_diverse(scored, pairwise, limit=4)
+
+    # Assert: C gets 0.7 * 0.80 - 0.3 * 0.9 = 0.29, D gets 0.7 * 0.78 - 0.3 * 0.3 = 0.456
+    assert [item.track.song_id for item in selected] == ["A", "B", "D", "C"]
+
+
+def test_song_without_a_known_similarity_has_no_penalty(scored_factory):
+    # Arrange: nothing says how alike A and C are
+    scored = [scored_factory("A", 0.90), scored_factory("B", 0.80), scored_factory("C", 0.75)]
+
+    # Act
+    selected = select_diverse(scored, {("A", "B"): 0.5}, limit=3)
+
+    # Assert: B gets 0.7 * 0.80 - 0.3 * 0.5 = 0.41, C gets 0.7 * 0.75 = 0.525
+    assert [item.track.song_id for item in selected] == ["A", "C", "B"]
 
 
 @pytest.mark.stage2

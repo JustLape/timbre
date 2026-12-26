@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import catalog_text, make_entry, write_catalog
-from timbre.adapters.json_catalog import JsonCatalogRepository
-from timbre.domain.constants import SHARED_CATALOG
+from timbre.adapters.json_catalog import DEFAULT_CATALOG_PATH, JsonCatalogRepository
+from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL, SHARED_CATALOG
 from timbre.domain.errors import ErrorCode, TimbreError
 
 
@@ -65,6 +65,42 @@ def test_song_can_name_another_model_than_the_file(tmp_path, second_model):
     assert repo.skipped_for("t-77") == []
     assert repo.get_track("t-77", "s-1").features.feature_set == "synthetic-v1"
     assert repo.get_track("t-77", "s-2").features.feature_set == second_model
+
+
+def test_model_of_the_file_is_the_model_of_its_songs(tmp_path, second_model):
+    # Arrange
+    path = write_catalog(
+        tmp_path, [make_entry("s-1", vector=[1.0, 0.0, 0.0])], feature_set=second_model
+    )
+
+    # Act
+    track = JsonCatalogRepository(path).get_track("t-77", "s-1")
+
+    # Assert
+    assert track is not None
+    assert track.features.feature_set == second_model
+
+
+def test_real_catalog_calls_the_moods_what_the_code_calls_them():
+    # Act
+    catalog = json.loads(DEFAULT_CATALOG_PATH.read_text(encoding="utf-8"))
+
+    # Assert
+    names = {name for entry in catalog["tracks"] for name in entry["features"]["moods"]}
+    assert names == {MOOD_INSTRUMENTAL, MOOD_DARK}
+
+
+def test_file_does_not_have_to_name_the_model(tmp_path):
+    # Arrange
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps({"tracks": [make_entry("s-1")]}), encoding="utf-8")
+
+    # Act
+    track = JsonCatalogRepository(path).get_track("t-77", "s-1")
+
+    # Assert
+    assert track is not None
+    assert track.features.feature_set == "synthetic-v1"
 
 
 def test_extra_measurements_are_read_whatever_their_names_are(tmp_path):
@@ -216,6 +252,17 @@ def test_tenant_learns_only_about_shared_and_own_skipped_songs(tmp_path):
     assert [song.song_id for song in repo.skipped_for(SHARED_CATALOG)] == ["s-1"]
 
 
+def test_skipped_song_without_an_id_is_shown_with_a_question_mark(tmp_path):
+    # Arrange
+    path = write_catalog(tmp_path, [{**make_entry("s-1"), "song_id": None}])
+
+    # Act
+    (song,) = JsonCatalogRepository(path).skipped_for("t-77")
+
+    # Assert
+    assert (song.song_id, song.reason) == ("?", "nėra lauko song_id")
+
+
 def test_skipped_song_has_a_reason(tmp_path):
     # Arrange: the vector has 3 numbers
     path = write_catalog(tmp_path, [make_entry("s-1", vector=[1.0, 0.0, 0.0])])
@@ -260,7 +307,7 @@ def test_entry_that_is_not_a_song_is_only_counted(tmp_path):
 
 def test_removing_a_song_changes_nothing_else_in_the_file(tmp_path):
     # Arrange
-    before = make_entry("s-1")
+    before = {**make_entry("s-1"), "title": "Žiema"}
     mine = make_entry("m-1", "t-77")
     after = make_entry("s-2")
     path = write_catalog(tmp_path, [before, mine, after])

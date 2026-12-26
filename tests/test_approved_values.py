@@ -70,10 +70,11 @@ def test_json_output_has_the_form_of_the_document():
     )
 
     # Act
-    output = json.loads(format_json(SearchResult(items=[item], is_partial=False)))
+    output = format_json(SearchResult(items=[item], is_partial=False))
 
-    # Assert
-    assert output == {
+    # Assert: one field per line, and Lithuanian letters are not turned into codes
+    assert '      "atlikėjas": "Kepler Grove",' in output.splitlines()
+    assert json.loads(output) == {
         "rezultatai": [
             {
                 "daina": "Nightfield",

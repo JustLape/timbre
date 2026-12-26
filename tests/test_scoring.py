@@ -164,6 +164,17 @@ def test_half_tempo_counts_as_the_same_tempo():
     assert score == pytest.approx(1.0, abs=0.001)
 
 
+def test_double_tempo_counts_as_the_same_tempo_from_either_side():
+    # Arrange
+    slow, fast = make_features(bpm=62.0), make_features(bpm=126.0)
+
+    # Act
+    scores = [TempoCriterion().score(slow, fast), TempoCriterion().score(fast, slow)]
+
+    # Assert: twice 62 is 124, so 2 BPM are missing, and e^(-(2/6)^2) = 0.895
+    assert scores == pytest.approx([0.895, 0.895], abs=0.001)
+
+
 @pytest.mark.stage2
 def test_tempo_difference_of_14_bpm_scores_almost_zero():
     # Arrange
@@ -253,6 +264,25 @@ def test_unknown_criterion_name_is_an_invalid_weight():
     assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
+def test_wrong_name_of_a_criterion_is_answered_with_the_right_ones():
+    # Arrange
+    strategies = {"tempo": TempoCriterion(), "key": KeyCriterion()}
+
+    # Act & Assert
+    with pytest.raises(TimbreError, match=r"'foo'; galimi: key, tempo$"):
+        validate_weights({"foo": 1.0}, strategies)
+
+
+def test_scoring_checks_the_weights_itself():
+    # Arrange: without the check this would be a division by zero
+    track = make_track("Q", "Query", "A", make_features())
+
+    # Act & Assert
+    with pytest.raises(TimbreError) as info:
+        score_all(track, [track], {"tempo": 0.0}, DEFAULT_STRATEGIES)
+    assert info.value.code is ErrorCode.ZERO_WEIGHTS
+
+
 @pytest.mark.stage2
 def test_weights_that_sum_to_zero_are_rejected():
     # Arrange
@@ -289,6 +319,28 @@ def test_every_criterion_scores_from_0_to_1():
         for name, strategy in DEFAULT_STRATEGIES.items():
             score = strategy.score(query, candidate)
             assert 0.0 <= score <= 1.0, f"{name} = {score}"
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "expected"),
+    [
+        ((3.0, 4.0), (6.0, 8.0), 1.0),  # the same direction, another length
+        ((3.0, 4.0), (-3.0, -4.0), -1.0),
+        ((3.0, 4.0), (4.0, -3.0), 0.0),
+        ((3.0, 4.0), (4.0, 3.0), 0.96),  # 24 / (5 * 5)
+        ((0.0, 0.0), (3.0, 4.0), 0.0),
+        ((3.0, 4.0), (0.0, 0.0), 0.0),
+    ],
+)
+def test_cosine_compares_only_the_direction(first, second, expected):
+    # Act & Assert
+    assert cosine(first, second) == pytest.approx(expected)
+
+
+def test_vectors_of_different_lengths_have_no_cosine():
+    # Act & Assert: otherwise the end of the longer one would be left out silently
+    with pytest.raises(ValueError, match="shorter"):
+        cosine((1.0, 0.0), (1.0,))
 
 
 def test_vector_score_does_not_exceed_1_because_of_rounding():

@@ -6,6 +6,7 @@ from tests.conftest import DOCUMENT_WEIGHTS, build_features, build_track
 from timbre.domain import messages
 from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL
 from timbre.domain.explain import explain
+from timbre.domain.models import ScoredTrack
 from timbre.domain.scoring import DEFAULT_STRATEGIES, score_track
 
 
@@ -126,3 +127,93 @@ def test_keys_that_clash_are_not_called_matching():
 
     # Assert
     assert "tonacijos dera" not in explanations
+
+
+def reasons(scores, *, query_mood=0.1, candidate_mood=0.1, min_count=0, **query_features):
+    """Explain a song that was given these scores. By default neither song is instrumental."""
+    query = build_track("Q", moods={MOOD_INSTRUMENTAL: query_mood}, **query_features)
+    candidate = build_track("C", moods={MOOD_INSTRUMENTAL: candidate_mood})
+    return explain(query, ScoredTrack(candidate, 0.5, scores), min_count)
+
+
+@pytest.mark.parametrize(
+    ("criterion", "enough", "reason"),
+    [
+        ("tempo", 0.80, "124 ir 124 BPM"),
+        ("mood", 0.90, "panaši nuotaika"),
+        ("key", 0.60, "tonacijos dera"),
+        ("loudness", 0.85, "panašus garsumas"),
+        ("vector", 0.85, "labai panašus skambėjimas"),
+    ],
+)
+def test_criterion_is_a_reason_from_its_own_score_on(criterion, enough, reason):
+    # Act & Assert
+    assert reasons({criterion: enough}) == [reason]
+    assert reasons({criterion: enough - 0.01}) == []
+
+
+def test_reasons_go_from_the_strongest_one():
+    # Act
+    found = reasons({"tempo": 0.81, "key": 0.6, "loudness": 0.9, "vector": 0.99, "mood": 0.95})
+
+    # Assert
+    assert found == [
+        "labai panašus skambėjimas",
+        "panaši nuotaika",
+        "panašus garsumas",
+        "124 ir 124 BPM",
+        "tonacijos dera",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("query_mood", "candidate_mood", "expected"),
+    [
+        (0.5, 0.5, ["abi instrumentinės"]),
+        (0.49, 0.5, ["panaši nuotaika"]),
+        (0.5, 0.49, ["panaši nuotaika"]),
+    ],
+)
+def test_both_songs_must_be_instrumental_to_say_so(query_mood, candidate_mood, expected):
+    # Act & Assert
+    found = reasons({"mood": 0.99}, query_mood=query_mood, candidate_mood=candidate_mood)
+    assert found == expected
+
+
+def test_song_without_mood_data_is_not_called_instrumental():
+    # Arrange
+    known = build_track("K", moods={MOOD_INSTRUMENTAL: 0.9})
+    unknown = build_track("U", moods={})
+
+    # Act & Assert
+    assert explain(known, ScoredTrack(unknown, 0.5, {}), min_count=0) == []
+    assert explain(unknown, ScoredTrack(known, 0.5, {}), min_count=0) == []
+
+
+@pytest.mark.parametrize(
+    ("query_bpm", "expected"),
+    [
+        (62.0, "62 ir 124 BPM - tas pats tempas dvigubai"),
+        (248.0, "248 ir 124 BPM - tas pats tempas dvigubai"),
+        (125.0, "125 ir 124 BPM"),
+    ],
+)
+def test_either_tempo_can_be_the_double_one(query_bpm, expected):
+    # Act & Assert
+    assert reasons({"tempo": 0.9}, bpm=query_bpm) == [expected]
+
+
+def test_scores_fill_the_gap_when_there_are_too_few_reasons():
+    # Arrange: one real reason, and a criterion that has no Lithuanian name yet
+    scores = {"tempo": 0.1, "loudness": 0.9, "energy": 0.456}
+
+    # Act & Assert: the total comes first, then the criteria from the closest one
+    assert reasons(scores, min_count=1) == ["panašus garsumas"]
+    assert reasons(scores, min_count=2) == ["panašus garsumas", "bendras balas 0,50"]
+    assert reasons(scores, min_count=5) == [
+        "panašus garsumas",
+        "bendras balas 0,50",
+        "garsumo artumas 0,90",
+        "energy 0,46",
+        "tempo sutapimas 0,10",
+    ]

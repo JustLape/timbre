@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import replace
+from itertools import combinations
 
 import pytest
 
@@ -10,7 +11,7 @@ from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
 from timbre.domain.constants import MOOD_INSTRUMENTAL
 from timbre.domain.errors import ErrorCode, TimbreError
-from timbre.domain.models import FilterSpec
+from timbre.domain.models import CandidatePool, FilterSpec
 
 
 def make_service(tracks) -> SearchService:
@@ -274,7 +275,28 @@ def test_copy_of_the_query_under_another_name_is_a_duplicate():
 
     # Assert
     assert [item.track.song_id for item in result.items] == ["near"]
+    assert result.removal_counts == {"duplicates": 1, "artist_limit": 0, "diversity": 0}
+
+
+@pytest.mark.parametrize(("first", "second"), list(combinations(range(4), 2)))
+def test_copies_are_found_wherever_they_stand_among_the_candidates(first, second):
+    # Arrange: four candidates, the closest one first. Two of them are the same recording.
+    axes = [1, 2, 3, 4]
+    axes[second] = axes[first]
+    songs = [
+        build_track(
+            f"s-{i}", title=f"Song {i}", artist=f"By {i}", cosine_to_query=0.8 - i / 100, axis=axis
+        )
+        for i, axis in enumerate(axes)
+    ]
+    service = make_service([build_track("Q", title="Query", artist="Me"), *songs])
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
+
+    # Assert
     assert result.removal_counts["duplicates"] == 1
+    assert f"s-{second}" not in [item.track.song_id for item in result.items]
 
 
 def test_song_by_the_query_artist_does_not_push_out_a_namesake():
@@ -412,6 +434,56 @@ def test_songs_of_another_model_are_not_compared(second_model):
 
     # Assert
     assert [item.track.song_id for item in result.items] == ["same"]
+
+
+def test_catalog_that_mixes_models_is_an_error(second_model):
+    # Arrange: a catalog with a mistake, it offers a song of another model
+    other_model = replace(build_features(), vector=(1.0, 0.0, 0.0), feature_set=second_model)
+
+    class WrongCatalog(InMemoryCatalog):
+        def fetch_candidates(self, *args) -> CandidatePool:
+            return CandidatePool([build_track("s-1", features=other_model)], 1, {}, 0)
+
+    # Act & Assert: better no answer than one that means nothing
+    with pytest.raises(ValueError, match=r"^feature sets differ: .*'synthetic-v1', 's-1' has 'oth"):
+        SearchService(WrongCatalog([])).search_similar(
+            tenant_id="t-77", query=build_track("Q"), filters=FilterSpec()
+        )
+
+
+@pytest.mark.parametrize(
+    ("weights", "stays"),
+    [
+        ({"vector": 1.0}, "s-3"),  # sounds the closest
+        ({"tempo": 1.0}, "s-1"),  # s-1 and s-2 have the tempo of the query, the id decides
+    ],
+)
+def test_artist_keeps_the_song_with_the_best_total(weights, stays):
+    # Arrange: three songs by one artist, the catalog gives s-3 first
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me"),
+            build_track("s-1", title="One", artist="X", cosine_to_query=0.5, axis=1),
+            build_track("s-2", title="Two", artist="X", cosine_to_query=0.7, axis=2),
+            build_track("s-3", title="Three", artist="X", cosine_to_query=0.9, axis=3, bpm=100.0),
+        ]
+    )
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), weights=weights)
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == [stays]
+
+
+def test_tempo_range_can_be_a_single_tempo(filter_catalog_tracks):
+    # Act
+    result = make_service(filter_catalog_tracks).search(
+        tenant_id="t-77", song_id="Q", filters=FilterSpec(bpm_min=122.0, bpm_max=122.0)
+    )
+
+    # Assert
+    assert {item.track.features.bpm for item in result.items} == {122.0}
 
 
 def test_query_does_not_have_to_be_in_the_catalog():
