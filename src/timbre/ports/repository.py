@@ -33,9 +33,9 @@ class CatalogRepository(Protocol):
     ) -> CandidatePool:
         """Return up to `pool_size` searchable songs that are closest to the query's vector.
 
-        These are left out first, so that they do not take places: the query itself, songs that do
-        not pass the filters and songs by the query's artist. `survivors_per_filter` counts the
-        songs that pass one filter when the others are ignored.
+        These are left out first, so that they do not take places: the query itself, songs of
+        another model, songs that do not pass the filters and songs by the query's artist.
+        `survivors_per_filter` counts the songs that pass one filter when the others are ignored.
         """
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:

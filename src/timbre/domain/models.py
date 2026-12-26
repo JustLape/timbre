@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import messages
-from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_DIM
+from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_LENGTHS
 
 
 @dataclass(frozen=True)
@@ -15,17 +15,21 @@ class Features:
     value in a vector would ruin the order of all results, so such a song must not get in.
     """
 
-    vector: tuple[float, ...]  # VECTOR_DIM numbers, length 1
+    vector: tuple[float, ...]  # the sum of the squares is 1
     bpm: float
     key: str  # Camelot, for example "8A"; "" if unknown
     key_confidence: float  # from 0 to 1
     loudness_lufs: float
     moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
-    feature_set: str = "synthetic-v1"  # what made the vector
+    feature_set: str = "synthetic-v1"  # the model that made the vector, one of VECTOR_LENGTHS
 
     def __post_init__(self) -> None:
-        if len(self.vector) != VECTOR_DIM:
-            raise ValueError(messages.wrong_vector_length(len(self.vector), VECTOR_DIM))
+        if self.feature_set not in VECTOR_LENGTHS:
+            known = ", ".join(sorted(VECTOR_LENGTHS))
+            raise ValueError(messages.unknown_feature_set(self.feature_set, known))
+        expected = VECTOR_LENGTHS[self.feature_set]
+        if len(self.vector) != expected:
+            raise ValueError(messages.wrong_vector_length(len(self.vector), expected))
         for i, x in enumerate(self.vector):
             if not math.isfinite(x):
                 raise ValueError(messages.vector_value_not_a_number(i, x))

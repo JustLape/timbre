@@ -53,6 +53,20 @@ def test_missing_file_is_a_catalog_error(tmp_path):
     assert "missing.json" in info.value.message
 
 
+def test_song_can_name_another_model_than_the_file(tmp_path, second_model):
+    # Arrange
+    other = make_entry("s-2", vector=[1.0, 0.0, 0.0], feature_set=second_model)
+    path = write_catalog(tmp_path, [make_entry("s-1"), other])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    assert repo.skipped_for("t-77") == []
+    assert repo.get_track("t-77", "s-1").features.feature_set == "synthetic-v1"
+    assert repo.get_track("t-77", "s-2").features.feature_set == second_model
+
+
 def test_invisible_mark_at_the_start_of_the_file_does_not_matter(tmp_path):
     # Arrange: some Windows editors put a mark (BOM) in front of the text
     path = tmp_path / "catalog.json"

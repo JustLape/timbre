@@ -97,7 +97,7 @@ class JsonCatalogRepository:
             key_confidence=float(_field(data, "key_confidence", int, float, default=0.0)),
             loudness_lufs=float(_field(data, "loudness_lufs", int, float)),
             moods={name: float(_field(moods, name, int, float)) for name in moods},
-            feature_set=self.feature_set,
+            feature_set=_field(data, "feature_set", str, default=self.feature_set),
         )
         return Track(
             song_id=_field(entry, "song_id", str),

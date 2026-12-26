@@ -3,7 +3,9 @@
 POOL_SIZE = 200  # candidates taken from the catalog
 DEFAULT_LIMIT = 10  # results returned
 DEFAULT_ARTIST_LIMIT = 1  # songs by the same artist
-VECTOR_DIM = 256  # numbers in a vector
+VECTOR_DIM = 256  # numbers in a vector of a generated song
+# How many numbers a vector has depends on the model that made it. A new model needs one line here.
+VECTOR_LENGTHS = {"synthetic-v1": VECTOR_DIM}
 UNIT_LENGTH_TOLERANCE = 0.001  # the length of a vector is 1, give or take this much
 MAX_BPM = 1000.0  # a faster tempo is a mistake in the data
 DUPLICATE_COSINE = 0.98  # above this, two songs are the same recording

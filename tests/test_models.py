@@ -144,3 +144,21 @@ def test_song_must_have_an_id_and_an_owner(missing, empty):
     # Act & Assert: without an owner nobody would know who may see the song
     with pytest.raises(ValueError, match=missing):
         Track(**fields, title="Title", artist="Artist", features=make())
+
+
+def test_vector_length_depends_on_the_model(second_model):
+    # Arrange
+    three_numbers = (1.0, 0.0, 0.0)
+
+    # Act & Assert: right for one model, wrong for the other
+    assert make(vector=three_numbers, feature_set=second_model).vector == three_numbers
+    with pytest.raises(ValueError, match="ilgis 3, turi būti 256"):
+        make(vector=three_numbers)
+    with pytest.raises(ValueError, match="ilgis 256, turi būti 3"):
+        make(feature_set=second_model)
+
+
+def test_vector_of_an_unknown_model_is_rejected():
+    # Act & Assert
+    with pytest.raises(ValueError, match="no-such-model"):
+        make(feature_set="no-such-model")

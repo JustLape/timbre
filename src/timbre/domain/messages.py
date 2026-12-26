@@ -76,6 +76,10 @@ def wrong_field(name: str, value: object) -> str:
     return f"netinkama lauko {name} reikšmė: {value!r:.40}"
 
 
+def unknown_feature_set(name: str, known: str) -> str:
+    return f"nežinomas feature_set {name!r}; galimi: {known}"
+
+
 def wrong_vector_length(length: int, expected: int) -> str:
     return f"vektoriaus ilgis {length}, turi būti {expected}"
 

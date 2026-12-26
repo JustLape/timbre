@@ -103,7 +103,13 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
-        others = [track for track in self._searchable() if track.identity != query.identity]
+        # Songs of another model are left out: their numbers mean different things.
+        others = [
+            track
+            for track in self._searchable()
+            if track.identity != query.identity
+            and track.features.feature_set == query.features.feature_set
+        ]
         # The query's artist never gets into the results, so their songs must not take places here.
         visible = [track for track in others if not same_artist(track.artist, query.artist)]
 

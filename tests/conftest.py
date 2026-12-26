@@ -14,6 +14,7 @@ from timbre.domain.constants import (
     MOOD_INSTRUMENTAL,
     SHARED_CATALOG,
     VECTOR_DIM,
+    VECTOR_LENGTHS,
 )
 from timbre.domain.models import Features, ScoredTrack, Track
 from timbre.domain.scoring import DEFAULT_STRATEGIES, score_all
@@ -297,3 +298,10 @@ def scored_factory():
         )
 
     return make
+
+
+@pytest.fixture
+def second_model(monkeypatch) -> str:
+    """Another model, known only during the test. Its vectors have 3 numbers."""
+    monkeypatch.setitem(VECTOR_LENGTHS, "other-v1", 3)
+    return "other-v1"

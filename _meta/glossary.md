@@ -6,6 +6,7 @@
 | kandidatas | viena iš 200 panašiausių dainų, dar galinti patekti į atsakymą | `candidate`, `CandidatePool` |
 | dainos skaičiai (požymiai) | skambėjimas skaičiais: vektorius, tempas, tonacija, garsumas, nuotaika | `Features` |
 | vektorius | 256 skaičiai, aprašantys skambesį | `Features.vector` |
+| modelis | kas iš garso padaro vektorių. Dabar vektoriai sugalvoti, jų modelis – `synthetic-v1` | `feature_set`, `VECTOR_LENGTHS` |
 | kosinusas | kiek du vektoriai panašūs: 1 – ta pati kryptis, 0 – visai kita | `cosine` |
 | kriterijus | vienas būdas palyginti dvi dainas | `CriterionStrategy` |
 | svoris | kiek kriterijus svarbus, nuo 0 iki 1 | `weights`, `DEFAULT_WEIGHTS` |

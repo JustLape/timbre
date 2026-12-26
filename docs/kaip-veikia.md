@@ -485,7 +485,7 @@ programa parašo jos id ir priežastį.
 
 | Skaičius | Kada tinka |
 |---|---|
-| vektorius | jame 256 tikri skaičiai, o jų kvadratų suma lygi 1 (toks vektorius vadinamas normalizuotu) |
+| vektorius | jame tiek tikrų skaičių, kiek priklauso jo modeliui (dabar 256), o jų kvadratų suma lygi 1 (toks vektorius vadinamas normalizuotu) |
 | tempas | daugiau už 0 ir ne daugiau kaip 1000 |
 | nuotaikos ir pasitikėjimas tonacija | nuo 0 iki 1 |
 | garsumas | bet koks tikras skaičius |
@@ -503,7 +503,16 @@ Jei faile neparašyta, kieno daina, rodomas tik tokių dainų kiekis. Jų id gal
 
 ### Skirtingų modelių vektoriai nelyginami
 
-Prie dainos įrašyta, kas sukūrė jos vektorių (`feature_set`). Kito modelio skaičiai reiškia ką kita, tad jų kosinusas nieko nesakytų.
+**Kas daroma.** Vektorių iš garso padaro **modelis**. Kuris, parašyta lauke `feature_set`: viso katalogo arba, jei modeliai skiriasi,
+atskiros dainos. Ieškoma tik tarp to paties modelio dainų.
+
+**Kodėl.** Kito modelio skaičiai reiškia ką kita, tad jų kosinusas nieko nesakytų. Ir jų kiekis kitoks: vieno modelio vektoriuje gali
+būti 512 skaičių, kito – 1280.
+
+**Dabar** modelis vienas, `synthetic-v1`: jo vektoriai sugalvoti. Naujam modeliui reikia vienos eilutės lentelėje `VECTOR_LENGTHS`.
+Nežinomo modelio daina praleidžiama ir parašoma kodėl.
+
+**Kur kode.** `domain/constants.py`, lentelė `VECTOR_LENGTHS`; ieškant dainas atskiria `adapters/in_memory.py:fetch_candidates`.
 
 ### Kaip sugalvoti vektoriai
 
@@ -547,6 +556,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Vektoriaus ilgis priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_length_depends_on_the_model` faile `tests/test_models.py` |
 | Kriterijai ir jų numatytieji svoriai yra vienoje lentelėje, reikšmės tos pačios | svoris gulėjo kitame faile; jį pamiršus naujas kriterijus būdavo suskaičiuojamas, bet nieko nekeisdavo | `domain/scoring.py`, lentelė `DEFAULT_CRITERIA` |
 | Tempas pirma apvalinamas, tik tada rašomas: 123,96 yra „124“ | būdavo „124,0“, nors kitur rašoma „124“ | `test_tempo_has_at_most_one_decimal_and_no_useless_zero` faile `tests/test_explain.py` |
 | Kai pavadinimas tinka kelioms dainoms, žinutė prasideda kodu `KELIOS_DAINOS` | tai buvo vienintelė klaida be kodo | `test_songs_with_the_same_title_are_listed_to_choose_from` faile `tests/test_cli.py` |

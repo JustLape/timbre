@@ -40,7 +40,8 @@ Vienas darbas: laikyti `catalog.json`, iš kurio programa ima visas dainas. Dain
 }
 ```
 
-`feature_set` pasako, kas sukūrė vektorius. `key_confidence` – kiek tikra dėl tonacijos, nuo 0 iki 1.
+`feature_set` pasako, koks modelis sukūrė vektorius. Jei vienos dainos modelis kitas, tas pats laukas rašomas tarp jos `features`.
+`key_confidence` – kiek tikra dėl tonacijos, nuo 0 iki 1.
 
 Dainai privalomi visi laukai, išskyrus `key`, `key_confidence` ir `moods`: jų gali nežinoti. Be privalomo lauko arba su
 [netinkamu skaičiumi](../docs/kaip-veikia.md#bloga-daina-praleidžiama-o-ne-sustabdo-programą) daina praleidžiama, ir programa parašo

@@ -1,6 +1,7 @@
 """The whole search, from a request to results, over a catalog in memory."""
 
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -393,3 +394,21 @@ def test_tempo_limit_that_is_not_a_number_is_an_invalid_filter(side, limit):
     with pytest.raises(TimbreError) as info:
         service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(**{side: limit}))
     assert info.value.code is ErrorCode.INVALID_FILTER
+
+
+def test_songs_of_another_model_are_not_compared(second_model):
+    # Arrange: the numbers of two models mean different things
+    other_model = replace(build_features(), vector=(1.0, 0.0, 0.0), feature_set=second_model)
+    service = make_service(
+        [
+            build_track("Q", title="Query", artist="Me"),
+            build_track("same", title="Same", artist="One", cosine_to_query=0.8, axis=1),
+            build_track("other", title="Other", artist="Two", features=other_model),
+        ]
+    )
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec())
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["same"]
