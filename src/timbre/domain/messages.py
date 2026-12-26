@@ -74,8 +74,24 @@ def vector_value_not_a_number(position: int, value: float) -> str:
     return f"vektoriaus reikšmė {position} nėra skaičius: {value!r}"
 
 
+def vector_not_normalized(length: float) -> str:
+    return f"vektorius nenormalizuotas: jo norma {length:.3f}, turi būti 1"
+
+
+def tempo_out_of_range(bpm: float, maximum: float) -> str:
+    return f"tempas {bpm}, turi būti daugiau už 0 ir ne daugiau kaip {maximum:.0f}"
+
+
 def key_confidence_out_of_range(value: float) -> str:
     return f"key_confidence {value} už intervalo [0; 1]"
+
+
+def loudness_not_a_number(value: float) -> str:
+    return f"garsumas {value}, turi būti skaičius"
+
+
+def mood_out_of_range(name: str, value: float) -> str:
+    return f"nuotaika {name!r} = {value}, leistina tik [0; 1]"
 
 
 # --- Why a song is in the results -----------------------------------------------------------------

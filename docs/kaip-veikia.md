@@ -438,10 +438,18 @@ liktų sveikas.
 
 ### Bloga daina praleidžiama, o ne sustabdo programą
 
-**Kas daroma.** Skaitant dainą tikrinama, ar yra visi privalomi laukai, ar vektorius reikiamo ilgio, ar visi jo skaičiai tikri ir ar
-pasitikėjimas tarp 0 ir 1. Netinkama daina į paiešką nepatenka, o programa parašo jos id ir priežastį.
+**Kas daroma.** Skaitant dainą tikrinama, ar yra visi privalomi laukai ir ar tinka jos skaičiai. Netinkama daina į paiešką nepatenka, o
+programa parašo jos id ir priežastį.
 
-**Kodėl.** Vektorius su tuščia reikšme sugadintų visą rikiavimą. Dėl vienos blogos dainos neturi dingti visos kitos.
+| Skaičius | Kada tinka |
+|---|---|
+| vektorius | jame 256 tikri skaičiai, o jų kvadratų suma lygi 1 (toks vektorius vadinamas normalizuotu) |
+| tempas | daugiau už 0 ir ne daugiau kaip 1000 |
+| nuotaikos ir pasitikėjimas tonacija | nuo 0 iki 1 |
+| garsumas | bet koks tikras skaičius |
+
+**Kodėl.** Vienas blogas skaičius sugadina visą sąrašą: daina, kurios tempas „ne skaičius“ (`NaN`), atsidurdavo pirma, nes jos balo su
+kitais palyginti neįmanoma. O dėl vienos blogos dainos neturi dingti visos kitos.
 
 **Kas apie ją sužino.** Tik tas, kas ją matytų, jei ji būtų sveika: apie bendro katalogo dainą – visi, apie įkeltą – tik jos savininkas.
 Jei faile neparašyta, kieno daina, rodomas tik tokių dainų kiekis. Jų id galėtų išduoti svetimą dainą.
@@ -496,6 +504,7 @@ pasikeitė kode, rašoma tik čia.
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
 | `--remove` iš failo išima tik vieną įrašą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
+| Daina su neįmanomu skaičiumi praleidžiama: tempas 0, nuotaika 7, nenormalizuotas vektorius | tokia daina gadindavo eilę, o tempas `NaN` ją iškeldavo į pirmą vietą | `tests/test_models.py` |
 | Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 
 ## 10. Pateiktų dokumentų patikslinimai
@@ -507,7 +516,7 @@ pasikeitė kode, rašoma tik čia.
 - nėra tonacijos filtro;
 - JSON išvestyje neparašyta, kuris filtras apribojo rezultatą;
 - paaiškinimų būna iki penkių, o I etapas žada 2–4;
-- netikrinama, ar vektoriaus ilgis lygus 1 ir ar nuotaikos yra tarp 0 ir 1;
+- netikrinama, ar vektorius normalizuotas ir ar nuotaikos yra tarp 0 ir 1 (vėliau pataisyta);
 - praleistos dainos priežastis įsimenama, bet nerodoma (vėliau pataisyta);
 - nėra automatinių taisyklių testų (Hypothesis).
 

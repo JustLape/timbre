@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import messages
-from .constants import VECTOR_DIM
+from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_DIM
 
 
 @dataclass(frozen=True)
@@ -29,8 +29,19 @@ class Features:
         for i, x in enumerate(self.vector):
             if not math.isfinite(x):
                 raise ValueError(messages.vector_value_not_a_number(i, x))
+        length = math.sqrt(sum(x * x for x in self.vector))
+        if abs(length - 1.0) > UNIT_LENGTH_TOLERANCE:
+            raise ValueError(messages.vector_not_normalized(length))
+        # NaN is not greater, less or equal to anything, so these checks refuse it too.
+        if not 0.0 < self.bpm <= MAX_BPM:
+            raise ValueError(messages.tempo_out_of_range(self.bpm, MAX_BPM))
         if not 0.0 <= self.key_confidence <= 1.0:
             raise ValueError(messages.key_confidence_out_of_range(self.key_confidence))
+        if not math.isfinite(self.loudness_lufs):
+            raise ValueError(messages.loudness_not_a_number(self.loudness_lufs))
+        for name, value in self.moods.items():
+            if not 0.0 <= value <= 1.0:
+                raise ValueError(messages.mood_out_of_range(name, value))
 
 
 @dataclass(frozen=True)

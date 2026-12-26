@@ -87,6 +87,54 @@ def test_every_position_of_the_vector_is_checked():
         make(vector=tuple(bad))
 
 
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"bpm": 0.0}, "tempas"),
+        ({"bpm": -124.0}, "tempas"),
+        ({"bpm": math.nan}, "tempas"),
+        ({"bpm": math.inf}, "tempas"),
+        ({"bpm": 1000.1}, "tempas"),
+        ({"loudness_lufs": math.nan}, "garsumas"),
+        ({"loudness_lufs": -math.inf}, "garsumas"),
+        ({"moods": {"dark": 7.0}}, "dark"),
+        ({"moods": {"dark": -0.1}}, "dark"),
+        ({"moods": {"instrumental": 0.5, "dark": math.nan}}, "dark"),
+        ({"key_confidence": math.nan}, "key_confidence"),
+    ],
+)
+def test_impossible_number_is_rejected(change, message):
+    # Act & Assert: the message says which number is wrong
+    with pytest.raises(ValueError, match=message):
+        make(**change)
+
+
+@pytest.mark.parametrize("first", [0.0, 0.99, 1.01, 3.0])
+def test_vector_of_another_length_is_rejected(first):
+    # Arrange: scores compare only the direction, so all vectors must have length 1
+    vector = (first, *VALID_VECTOR[1:])
+
+    # Act & Assert
+    with pytest.raises(ValueError, match="nenormalizuotas"):
+        make(vector=vector)
+
+
+def test_rounded_vector_is_accepted():
+    # Arrange: the numbers in the catalog are rounded, so the length is not exactly 1
+    vector = (0.9999, *VALID_VECTOR[1:])
+
+    # Act & Assert
+    assert make(vector=vector).vector == vector
+
+
+@pytest.mark.parametrize(
+    "change", [{"bpm": 0.1}, {"bpm": 1000.0}, {"moods": {"dark": 0.0}}, {"moods": {"dark": 1.0}}]
+)
+def test_number_at_the_edge_is_accepted(change):
+    # Act & Assert
+    make(**change)
+
+
 @pytest.mark.parametrize("missing", ["song_id", "tenant_id"])
 @pytest.mark.parametrize("empty", ["", " "])
 def test_song_must_have_an_id_and_an_owner(missing, empty):
