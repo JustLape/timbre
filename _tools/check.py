@@ -22,6 +22,7 @@ CHECKS = {
     "types fit together": "python -m mypy",
     "code is English": "python _tools/check_language.py",
     "links lead somewhere": "python -I _tools/links.py --skip reports --skip research_notes",
+    "documents name code that exists": "python _tools/check_docs.py",
     "handed-in documents are untouched": f"git diff --exit-code --stat etapas-2 -- {HANDED_IN}",
 }
 
