@@ -1,14 +1,7 @@
-"""Paaiškinimai, kodėl daina pateko į rezultatus. Specifikacijos 8 skyrius.
+"""Why a song is in the results, in words. The strongest reason comes first.
 
-Dokumento išvesties kontraktas garantuoja, kad kiekvienas rezultatas turi bent
-MIN_EXPLANATIONS paaiškinimus („kodėl": ["124 ir 126 BPM", "abi
-instrumentinės", "tonacijos dera"]). Garantija laikoma besąlygiškai: jei
-konkrečių požymių nepakanka, pridedamos bendros frazės iš vektoriaus balo.
-
-Paaiškinimai renkami nuo stipriausio kriterijaus balo žemėjančiai, kad
-pirmiausia būtų pasakyta tai, kas labiausiai sutampa.
-
-Modulis grynas: tekstai grąžinami sąrašu, niekas nespausdinama.
+Every result has at least MIN_EXPLANATIONS reasons. If too few of its features are close, general
+reasons with scores fill the gap.
 """
 
 from collections.abc import Mapping
@@ -19,7 +12,7 @@ from .models import Features, ScoredTrack, Track
 
 
 def _is_tempo_doubled(query: Features, candidate: Features) -> bool:
-    """Ar mažiausią tempo skirtumą davė dvigubinimo atvejis?"""
+    """Tell whether the tempos are closest when one of them is doubled."""
     direct = abs(query.bpm - candidate.bpm)
     doubled = min(
         abs(2 * query.bpm - candidate.bpm),
@@ -40,17 +33,12 @@ def explain(
     candidate: ScoredTrack,
     min_count: int = MIN_EXPLANATIONS,
 ) -> list[str]:
-    """Suformuoja paaiškinimų sąrašą vienam rezultatui.
-
-    Sąlygos ir tekstai — iš specifikacijos 8 skyriaus lentelės. Kiekvienam
-    kriterijui paimamas tik vienas, labiausiai tinkantis tekstas.
-    """
+    """Return the reasons for one result: one for every criterion that is close enough."""
     query_features = query.features
     candidate_features = candidate.track.features
     scores = candidate.criterion_scores
 
-    # (kriterijaus balas, tekstas) — rikiuojama pagal balą mažėjančiai.
-    found: list[tuple[float, str]] = []
+    found: list[tuple[float, str]] = []  # (score, reason)
 
     tempo = scores.get("tempo", 0.0)
     if tempo >= 0.8:
@@ -91,11 +79,7 @@ def _fallbacks(
     total_score: float,
     needed: int,
 ) -> list[str]:
-    """Bendros frazės, kad garantija „bent min_count" laikytųsi visada.
-
-    Frazių sugeneruojama tiek, kiek yra kriterijų, plius bendras balas, todėl
-    garantija laikosi ir tada, kai `min_count` didesnis už 2.
-    """
+    """Return general reasons: the total score, then the criteria from the closest one."""
     general = [messages.overall_score(total_score)]
     for name, score in sorted(scores.items(), key=lambda pair: -pair[1]):
         general.append(messages.criterion_score(name, score))

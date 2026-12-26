@@ -1,7 +1,11 @@
+"""Errors that the user can fix."""
+
 from enum import StrEnum
 
 
 class ErrorCode(StrEnum):
+    """The names are for code. The values are what the user sees, so they are Lithuanian."""
+
     TRACK_NOT_FOUND = "DAINA_NERASTA"
     ZERO_WEIGHTS = "NULINIAI_SVORIAI"
     INVALID_WEIGHT = "NETINKAMAS_SVORIS"

@@ -1,11 +1,7 @@
-"""Katalogas atmintyje. Specifikacijos 5 skyrius.
+"""A catalog in memory: who sees what, the filters and the closest songs.
 
-Naudojamas visuose testuose: jokio failo, tinklo ar duomenų bazės, todėl
-testai greiti ir vienas kito nepaveikia.
-
-Čia gyvena visa katalogo užklausų logika (matomumas, filtrai, rikiavimas pagal
-vektorių). `JsonCatalogRepository` jos NEDUBLIUOJA — jis šį adapterį naudoja
-vidumi, o pats tik nuskaito ir įrašo failą.
+`JsonCatalogRepository` keeps its songs here too, so tests check the same rules that the program
+uses.
 """
 
 from collections.abc import Sequence
@@ -20,7 +16,7 @@ from ..domain.scoring import cosine
 
 
 def passes_bpm(track: Track, filters: FilterSpec) -> bool:
-    """Ar daina praeina tempo filtrą? Nenurodytas filtras praleidžia visas."""
+    """A limit that is not given lets every song through."""
     bpm = track.features.bpm
     if filters.bpm_min is not None and bpm < filters.bpm_min:
         return False
@@ -28,48 +24,37 @@ def passes_bpm(track: Track, filters: FilterSpec) -> bool:
 
 
 def passes_instrumental(track: Track, filters: FilterSpec) -> bool:
-    """Ar daina praeina instrumentalumo filtrą?
-
-    Instrumentalumas nėra atskiras laukas — jis skaitomas iš nuotaikų, kad
-    būtų vienas tiesos šaltinis, o ne du, kurie gali nesutapti.
-    """
+    """The mood tells whether a song is instrumental. A second field could contradict it."""
     if not filters.instrumental_only:
         return True
     return track.features.moods.get(MOOD_INSTRUMENTAL, 0.0) >= INSTRUMENTAL_THRESHOLD
 
 
 class InMemoryCatalog:
-    """Katalogas, laikomas Python sąraše."""
+    """A `CatalogRepository` over a list of songs.
+
+    All methods start from `_readable`, `_searchable` or `_owned`, so none of them can forget to
+    check the tenant. Only this code protects the songs: there is no database to stop a mistake.
+    """
 
     def __init__(self, tracks: Sequence[Track]) -> None:
         self._tracks: list[Track] = list(tracks)
 
-    # TRYS matomumo sritys, ne viena. Jos skiriasi sąmoningai, nes klausimai
-    # skirtingi: „ką galiu paimti kaip užklausą", „ką galiu gauti atsakyme" ir
-    # „ką galiu pakeisti". Visi viešieji metodai kviečia būtent šias funkcijas,
-    # todėl „užmiršti sąlygą vienoje užklausoje" fiziškai nebėra kur.
-    #
-    # Tai programinė, ne duomenų bazės lygio apsauga — eilučių lygio saugumas
-    # (RLS) numatytas III etapui.
-
     def _readable(self, tenant_id: str) -> list[Track]:
-        """UŽKLAUSAI: bendras katalogas ir paties kliento įkeltos dainos."""
+        """Songs to search by: the shared ones and the tenant's own."""
         return [track for track in self._tracks if track.tenant_id in (SHARED_CATALOG, tenant_id)]
 
     def _searchable(self) -> list[Track]:
-        """ATSAKYMUI: tik bendras katalogas.
+        """Songs that can be results: only the shared ones.
 
-        Kliento įkelta daina niekada negrįžta rezultatuose — nei svetimam
-        klientui, nei jam pačiam. Dėl to įkelta daina negali nutekėti kitam
-        net netiesiogiai, per panašumo rezultatą.
+        An uploaded song is never a result, not even for its owner. So it cannot leak to anyone.
         """
         return [track for track in self._tracks if track.tenant_id == SHARED_CATALOG]
 
     def _owned(self, tenant_id: str) -> list[Track]:
-        """KEITIMUI: tik paties kliento įkeltos dainos.
+        """Songs that can be removed: only the tenant's own.
 
-        Bendras katalogas yra tik skaitomas — jo nekeičia niekas, įskaitant
-        neprisijungusį naudotoją, kurio tenant_id ir yra `bendras`.
+        The shared catalog is read-only. Visitors use its id as their own and still own nothing.
         """
         if tenant_id == SHARED_CATALOG:
             return []
@@ -84,18 +69,7 @@ class InMemoryCatalog:
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
     ) -> list[Track]:
-        """Randa dainas pagal pavadinimą ir, jei nurodytas, atlikėją.
-
-        Grąžinamas SĄRAŠAS, o ne viena daina, ir tai sąmoningas sprendimas.
-        Tikruose kataloguose tas pats pavadinimas su tuo pačiu atlikėju
-        atitinka daug įrašų: patikrinta, kad „Billie Jean" ir Michael Jackson
-        MusicBrainz duomenyse duoda 152 įrašus, o kanoninis yra tik penktas.
-        Tyliai paėmus pirmą būtų ieškoma panašių į visai kitą kūrinį, ir
-        naudotojas apie tai nesužinotų. Pasirinkimą palieka kviečiančiajam.
-
-        Lyginama per casefold().strip(), kad didžiosios raidės ir tarpai
-        kraštuose nekliudytų.
-        """
+        """Letter case and spaces at the ends do not matter. The songs come sorted by id."""
         wanted_title = title.casefold().strip()
         wanted_artist = artist.casefold().strip() if artist is not None else None
         found = [
@@ -116,15 +90,15 @@ class InMemoryCatalog:
     ) -> CandidatePool:
         visible = [track for track in self._searchable() if track.song_id != query.song_id]
 
-        # Kiekvienam filtrui ATSKIRAI, o ne pakopomis: jei skaičiuotume
-        # pakopomis, paskutinis filtras visada atrodytų ribojantis labiausiai
-        # vien dėl eilės tvarkos.
+        # Every filter is counted alone. If they were counted one after another, the last one would
+        # always look like the strictest.
         survivors_per_filter = {
             "bpm": sum(1 for track in visible if passes_bpm(track, filters)),
             "instrumental": sum(1 for track in visible if passes_instrumental(track, filters)),
         }
 
-        # Filtrai taikomi PAIEŠKOS METU, prieš balų skaičiavimą, o ne po jo.
+        # Filter first, then take the closest songs. The other way round, a narrow filter would
+        # leave almost none of them.
         matching = [
             track
             for track in visible
@@ -144,11 +118,7 @@ class InMemoryCatalog:
         )
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:
-        """Pašalina dainą tik tada, kai klientas ją pats įkėlė.
-
-        Bendro katalogo dainos nepašalina niekas, nors ji puikiai matoma
-        paieškoje: matyti ir keisti yra du skirtingi dalykai.
-        """
+        """A shared song stays: everyone sees it, but nobody owns it."""
         for track in self._owned(tenant_id):
             if track.song_id == song_id:
                 self._tracks.remove(track)
@@ -156,5 +126,5 @@ class InMemoryCatalog:
         return False
 
     def all_tracks(self) -> list[Track]:
-        """Visos dainos be jokio kliento filtro — tik failo įrašymui."""
+        """All songs of all tenants. Only for writing the catalog to a file."""
         return list(self._tracks)

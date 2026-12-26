@@ -1,53 +1,10 @@
-"""Čia apskaičiuojama, KIEK DVI DAINOS PANAŠIOS.
+"""How similar two songs are: one number from 0 to 1.
 
-KĄ ŠIS FAILAS DARO
-------------------
-Gauna dvi dainas ir grąžina vieną skaičių nuo 0 iki 1.
-1 reiškia „labai panašios", 0 — „visiškai nepanašios".
+Five criteria compare the songs, each in its own way. Their scores are multiplied by weights, added
+up and divided by the sum of the weights, so the result is from 0 to 1 whatever the weights are.
 
-Tas skaičius gaunamas iš penkių atskirų palyginimų:
-
-    vektorius   ar panašiai skamba        svoris 0,70   <- svarbiausias
-    tempas      ar panašus greitis        svoris 0,10
-    tonacija    ar dera harmoningai       svoris 0,05
-    garsumas    ar panašiai garsu         svoris 0,05
-    nuotaika    ar panašus charakteris    svoris 0,10
-
-Kiekvienas duoda savo balą nuo 0 iki 1. Tada visi penki padauginami iš savo
-svorio, sudedami ir padalijami iš svorių sumos. Dalyba reikalinga tam, kad
-rezultatas liktų tarp 0 ir 1, kad ir kokius svorius naudotojas nurodytų.
-
-PAVYZDYS su tikrais skaičiais (daina K1 „Nightfield" iš dokumento)
-------------------------------------------------------------------
-    penki balai:  0,91 · 0,895 · 0,81 · 0,890 · 0,965
-
-    (0,70 x 0,91 + 0,10 x 0,895 + 0,05 x 0,81
-     + 0,05 x 0,890 + 0,10 x 0,965) / 1,00 = 0,908
-
-KODĖL ČIA NIEKO NESKAITOMA IŠ FAILŲ
------------------------------------
-Šis failas neatidaro failų, nesijungia prie interneto, nespausdina ir
-nenaudoja laiko ar atsitiktinių skaičių. Jis gauna skaičius per argumentus ir
-grąžina skaičius.
-
-Nauda labai praktiška: testui pakanka sugalvoti kelis skaičius ranka.
-Nereikia nei duomenų bazės, nei garso failų, nei interneto, ir todėl visi
-83 testai praeina per 0,3 sekundės.
-
-KODĖL KIEKVIENAS KRITERIJUS YRA ATSKIRA KLASĖ
----------------------------------------------
-Tai projektavimo šablonas, vadinamas Strategy. Kiekvienas kriterijus turi
-savo vardą (`name`) ir vieną metodą (`score`), o `DEFAULT_STRATEGIES` yra jų
-sąrašas, kuris susidaro IŠ PAČIŲ kriterijų vardų.
-
-Praktinė nauda: nori šešto kriterijaus? Parašai vieną naują klasę ir pridedi
-vieną eilutę į `DEFAULT_STRATEGIES`. Daugiau niekur nieko keisti nereikia —
-nei bendro balo skaičiavimo, nei komandinės eilutės. Būtent todėl svoriai
-perduodami VARDAIS (`--weights vector=0.7`), o ne penkiais skaičiais iš eilės:
-pozicinis sąrašas įkaltų, kad kriterijų yra lygiai penki.
-
-Formulės paimtos iš patvirtinto I etapo dokumento 3 skyriaus, signatūros — iš
-specifikacijos 6 skyriaus.
+Every criterion is a class with a `name` and one method, `score` (the Strategy pattern). The code
+that adds them up goes through a table and does not know how many criteria there are.
 """
 
 import math
@@ -61,12 +18,7 @@ from .models import Features, ScoredTrack, Track
 
 
 class CriterionStrategy(Protocol):
-    """Vieno kriterijaus sąsaja.
-
-    Visi penki kriterijai sutelpa į šią vieną sąsają, nes visi reikalingi
-    duomenys yra `Features`. Būtent tai ir daro Strategy šabloną čia natūralų,
-    o ne prilipintą.
-    """
+    """One way to compare two songs: 0 is completely different, 1 is the same."""
 
     name: str
 
@@ -74,14 +26,9 @@ class CriterionStrategy(Protocol):
 
 
 def cosine(a: tuple[float, ...], b: tuple[float, ...]) -> float:
-    """Kosinuso panašumas tarp dviejų vektorių.
+    """Return 1 if two vectors point the same way, 0 if they are unrelated, less if opposite.
 
-    Grąžinama neapvalinta ir neapribota reikšmė: `pairwise` skaičiavimui,
-    dublikatų ribai ir įvairovės baudai reikia žalio kosinuso. Kriterijaus
-    balą į [0; 1] apriboja `VectorCriterion`, o ne ši funkcija.
-
-    Nulinio ilgio vektorius neturi krypties, todėl grąžinama 0,0 — tai
-    sąžiningesnis atsakymas nei `ZeroDivisionError`.
+    A vector of zeros has no direction, so it is not similar to anything: the answer is 0.
     """
     dot = 0.0
     norm_a = 0.0
@@ -96,7 +43,7 @@ def cosine(a: tuple[float, ...], b: tuple[float, ...]) -> float:
 
 
 def _parse_camelot(key: str) -> tuple[int, str] | None:
-    """Išskiria "8A" į (8, "A"); grąžina None, jei raktas neparsinamas."""
+    """Split "8A" into (8, "A"). Anything that is not a Camelot key gives None."""
     text = key.strip().upper()
     if len(text) < 2:
         return None
@@ -110,14 +57,9 @@ def _parse_camelot(key: str) -> tuple[int, str] | None:
 
 
 def camelot_steps(a: str, b: str) -> int:
-    """Žingsniai Camelot rate.
+    """Count the steps between two keys on the Camelot wheel: 8A to 9A is 1, 8A to 3B is 6.
 
-    min(|n1-n2|, 12-|n1-n2|) + (1 jei raidės skiriasi).
-    Patikrinta pagal dokumentą: 8A-8A = 0, 8A-9A = 1, 8A-3B = 6.
-
-    Neparsinamas arba tuščias raktas grąžina int(KEY_MAX_STEPS) — tai
-    reikšmė, prie kurios max(0, 1 - žingsniai/KEY_MAX_STEPS) yra lygiai 0.
-    Nežinoma tonacija neturi duoti panašumo.
+    An unknown key is KEY_MAX_STEPS away from every other, so it never counts as similar.
     """
     parsed_a = _parse_camelot(a)
     parsed_b = _parse_camelot(b)
@@ -130,19 +72,20 @@ def camelot_steps(a: str, b: str) -> int:
 
 
 class VectorCriterion:
-    """Kosinuso panašumas tarp garso vektorių."""
+    """How alike the songs sound."""
 
     name = "vector"
 
     def score(self, query: Features, candidate: Features) -> float:
-        # Apribojama iš apačios, nes kosinusas matematiškai gali būti
-        # negatyvus net su visiškai taisyklingais normalizuotais vektoriais,
-        # o CLAUDE.md kontraktas sako, kad visi balai yra tarp 0 ir 1.
+        # A cosine can be negative, a score cannot.
         return max(0.0, cosine(query.vector, candidate.vector))
 
 
 class TempoCriterion:
-    """Tempo sutapimas, atsižvelgiant į dvigubinimą (dokumento 1 taisyklė)."""
+    """How close the tempos are. Half and double tempo count as the same.
+
+    Programs that measure tempo are often wrong by exactly two times.
+    """
 
     name = "tempo"
 
@@ -157,7 +100,7 @@ class TempoCriterion:
 
 
 class KeyCriterion:
-    """Tonacijų suderinamumas, sumažintas mažesniuoju pasitikėjimu."""
+    """How well the keys go together. If one of them is uncertain, the score is lower."""
 
     name = "key"
 
@@ -169,7 +112,7 @@ class KeyCriterion:
 
 
 class LoudnessCriterion:
-    """Garsumo artumas. Formulė NE kvadratinė: exp(-|delta|/6)."""
+    """How close the loudness is. Unlike in tempo, the difference is not squared."""
 
     name = "loudness"
 
@@ -179,10 +122,9 @@ class LoudnessCriterion:
 
 
 class MoodCriterion:
-    """Nuotaikų artumas: 1 - vidutinis absoliutus skirtumas.
+    """1 minus the average difference of the moods that both songs have.
 
-    Vidurkis imamas TIK per bendrus raktus. Bendrų raktų nėra — balas 0,0:
-    negalima teigti panašumo, kurio nėra kuo pamatuoti.
+    If they have none in common, there is nothing to measure and the score is 0.
     """
 
     name = "mood"
@@ -211,14 +153,10 @@ def validate_weights(
     weights: Mapping[str, float],
     strategies: Mapping[str, CriterionStrategy],
 ) -> None:
-    """Patikrina svorius; klaidos atveju kelia TimbreError.
+    """Raise `TimbreError` if a name is unknown, a weight is not from 0 to 1, or all are 0.
 
-    Trys patikros iš specifikacijos 6 skyriaus: svoris už [0; 1] ir nežinomas
-    kriterijaus vardas duoda NETINKAMAS_SVORIS, nulinė suma —
-    NULINIAI_SVORIAI. Nulinės sumos atveju visų dainų balas būtų 0 ir eilė
-    taptų atsitiktinė, todėl geriau klaida nei apsimestinis rezultatas.
-
-    Svorio nenurodyti galima — tada kriterijus tiesiog neįtraukiamas į sumą.
+    With only zeros every song would score 0 and the order would be random. A criterion without a
+    weight is allowed: it is left out of the total.
     """
     for name, weight in weights.items():
         if name not in strategies:
@@ -245,21 +183,10 @@ def score_track(
     weights: Mapping[str, float],
     strategies: Mapping[str, CriterionStrategy],
 ) -> ScoredTrack:
-    """Suskaičiuoja vieno kandidato kriterijų balus ir bendrą svorinį balą.
+    """Score one candidate by every criterion and combine the scores.
 
-    Bendras balas: (suma wi*balasi) / suma wi. Dalyba iš sumos užtikrina, kad
-    balas visada yra tarp 0 ir 1.
-
-    criterion_scores užpildomas VISIEMS registro kriterijams, net jei jų
-    svoris 0 arba nenurodytas: paaiškinimams (8 skyrius) reikia ir mažą svorį
-    turinčių kriterijų balų.
-
-    validate_weights kviečiamas čia, nors specifikacijos 9 skyrius jį kviečia
-    ir search_service pradžioje: patikra idempotentiška ir pigi, o funkcija
-    dėl jos tampa pilna — nė vienas kviečiantysis negali gauti dalybos iš nulio.
-
-    feature_set nesutapimo patikra čia SĄMONINGAI nedaroma: specifikacijos
-    9 skyrius ją priskiria app sluoksniui.
+    Criteria without a weight are scored too, because an explanation may need them. The weights are
+    checked here again, so that no caller can cause a division by zero.
     """
     validate_weights(weights, strategies)
     criterion_scores = {
@@ -280,9 +207,5 @@ def score_all(
     weights: Mapping[str, float],
     strategies: Mapping[str, CriterionStrategy],
 ) -> list[ScoredTrack]:
-    """Suskaičiuoja visus kandidatus, išlaikydama jų pradinę eilę.
-
-    Čia NERIKIUOJAMA: pagal total_score rikiuoja app/search_service.py
-    (9 skyriaus 6 žingsnis), nes ten yra ir antrinis raktas song_id.
-    """
+    """Score every candidate. The order stays the same: the caller sorts."""
     return [score_track(query, candidate, weights, strategies) for candidate in candidates]

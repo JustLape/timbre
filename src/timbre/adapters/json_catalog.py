@@ -1,13 +1,6 @@
-"""Katalogas iš JSON failo. Specifikacijos 3 ir 5 skyriai.
+"""A catalog in a JSON file. This module only reads and writes the file.
 
-Failas nuskaitomas VIENĄ kartą konstruktoriuje ir toliau laikomas atmintyje.
-Užklausų logikos šis adapteris nedubliuoja — jis naudoja `InMemoryCatalog`, o
-pats atsako tik už failą: nuskaitymą, patikrą ir įrašymą.
-
-Duomenų bazės čia sąmoningai nėra. II etape katalogas yra tekstinis JSON
-failas, kurį dėstytojas gali atsidaryti ir pamatyti savo akimis; PostgreSQL su
-pgvector numatytas III etapui ir atsiras kaip dar viena šios pačios sąsajos
-realizacija, nekeičiant pagrindinio modulio.
+The file is read once. After that `InMemoryCatalog` answers all questions.
 """
 
 import json
@@ -19,13 +12,13 @@ from ..domain import messages
 from ..domain.models import CandidatePool, Features, FilterSpec, Track
 from .in_memory import InMemoryCatalog
 
-# Projekto šaknis: .../src/timbre/adapters/json_catalog.py -> parents[3]
+# Three folders up from src/timbre/adapters/.
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CATALOG_PATH = PROJECT_ROOT / "data" / "catalog.json"
 
 
 class JsonCatalogRepository:
-    """Katalogas, skaitomas iš `data/catalog.json`."""
+    """A `CatalogRepository` over a file. `skipped` has the songs that could not be used."""
 
     def __init__(self, path: str | os.PathLike[str] | None = None) -> None:
         self.path = Path(path) if path is not None else DEFAULT_CATALOG_PATH
@@ -45,9 +38,7 @@ class JsonCatalogRepository:
             try:
                 tracks.append(self._build_track(entry))
             except (ValueError, TypeError, KeyError) as error:
-                # Patvirtinto dokumento 3 skyriaus "atsakymo tikrinimas":
-                # netinkamų požymių daina NEINDEKSUOJAMA ir pažymima su
-                # priežastimi, o ne verčia visą katalogą nebeįsikelti.
+                # One bad song must not take all the others down with it.
                 skipped.append((song_id, str(error)))
 
         self.skipped: list[tuple[str, str]] = skipped
@@ -72,8 +63,6 @@ class JsonCatalogRepository:
             features=features,
         )
 
-    # --- CatalogRepository sąsaja: skaitymas deleguojamas atminties katalogui ---
-
     def get_track(self, tenant_id: str, song_id: str) -> Track | None:
         return self._catalog.get_track(tenant_id, song_id)
 
@@ -92,14 +81,14 @@ class JsonCatalogRepository:
         return self._catalog.fetch_candidates(tenant_id, query, filters, pool_size)
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:
-        """Pašalina dainą ir, jei pavyko, įrašo katalogą atgal į failą."""
+        """Remove the song and, if there was one, write the file again."""
         removed = self._catalog.remove_track(tenant_id, song_id)
         if removed:
             self._save()
         return removed
 
     def _save(self) -> None:
-        """Įrašo katalogą atgal per laikiną failą, kad jo nesugadintų."""
+        """Write a temporary file, then swap it in: a crash cannot leave half a catalog."""
         payload = {
             "feature_set": self.feature_set,
             "generated_with_seed": self.generated_with_seed,

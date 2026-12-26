@@ -1,47 +1,7 @@
-"""Čia surašyta VISA PAIEŠKOS EIGA nuo pradžios iki pabaigos.
+"""The whole search, from a request to results: which module is called and when.
 
-KĄ ŠIS FAILAS DARO
-------------------
-Jis pats beveik nieko neskaičiuoja. Jo darbas — teisinga tvarka pakviesti
-kitus ir perduoti rezultatus toliau. Maždaug kaip receptas: jame surašyta,
-ką daryti ir kada, bet pjausto ir verda kiti failai.
-
-Devyni žingsniai, visada ta pačia tvarka:
-
-    1. Patikrinti svorius               -> scoring.validate_weights
-    2. Patikrinti filtrus ir limitus    -> čia pat, _validate_filters
-    3. Rasti užklausos dainą            -> repo.get_track
-    4. Paimti kandidatus su filtrais    -> repo.fetch_candidates
-    5. Suskaičiuoti kandidatų           -> čia pat, _compute_pairwise
-       tarpusavio panašumus
-    6. Suskaičiuoti balus ir surikiuoti -> scoring.score_all
-    7. Dublikatai, atlikėjas, įvairovė  -> selection.*
-    8. Paaiškinimai                     -> explain.explain
-    9. Surinkti atsakymą                -> models.SearchResult
-
-Pirmi du žingsniai yra patikros. Jos daromos PIRMA sąmoningai: nėra prasmės
-skaityti katalogą, jei užklausa vis tiek bloga.
-
-KODĖL ČIA NEŽINOMA, IŠ KUR ATEINA DAINOS
-----------------------------------------
-Šis failas niekada nemini nei JSON, nei duomenų bazės. Jis žino tik, kad
-gaus kažką, kas moka tris dalykus: `get_track`, `fetch_candidates` ir
-`remove_track`. Tas „kažkas" paduodamas į konstruktorių.
-
-Praktinė nauda: testuose paduodamas atminties katalogas (greitas, nieko
-neskaito iš disko), o paleidžiant — JSON failas. Tas pats kodas, skirtingi
-duomenų šaltiniai. Norint pereiti prie duomenų bazės, užtektų parašyti dar
-vieną tokį „kažką" ir pakeisti vieną eilutę cli.py.
-
-Terminas, kurio ieškotum vadovėlyje: priklausomybių injekcija.
-
-VIENINTELIS DALYKAS, KURĮ ŠIS FAILAS TIKRAI SKAIČIUOJA
-------------------------------------------------------
-5 žingsnis: kiek kandidatai panašūs vienas į kitą (`pairwise`).
-
-To reikia dublikatams ir įvairovei. Skaičiuojama būtent čia, o ne
-`domain/selection.py`, kad `domain` galėtų tuos skaičius GAUTI. Kodėl tai
-svarbu — paaiškinta `domain/selection.py` viršuje.
+Where the songs come from is not known here. The catalog is given to the constructor (dependency
+injection): tests give one in memory, the program gives one in a file.
 """
 
 from collections.abc import Mapping
@@ -97,20 +57,19 @@ class SearchService:
         limit: int = DEFAULT_LIMIT,
         artist_limit: int = DEFAULT_ARTIST_LIMIT,
     ) -> SearchResult:
-        """Visas paieškos scenarijus nuo įvesties iki rezultato.
+        """Find songs similar to one song of the catalog.
 
-        `tenant_id` yra keyword-only ir be numatytosios reikšmės — kliento
-        atskyrimas neturi priklausyti nuo to, ar kas nors nepamiršo parametro.
+        The request is checked first: if it is wrong, there is no point in reading the catalog.
         """
         effective_weights = dict(DEFAULT_WEIGHTS if weights is None else weights)
 
-        # 1. Svoriai.
+        # 1. Check the weights.
         validate_weights(effective_weights, self._strategies)
 
-        # 2. Filtrai ir limitai.
+        # 2. Check the filters and limits.
         self._validate_filters(filters, limit, artist_limit)
 
-        # 3. Užklausos daina.
+        # 3. Find the query song.
         query = self._repo.get_track(tenant_id, song_id)
         if query is None:
             raise TimbreError(
@@ -118,25 +77,25 @@ class SearchService:
                 messages.track_not_found(song_id, tenant_id),
             )
 
-        # 4. Kandidatai; filtrai pritaikomi paieškos metu.
+        # 4. Take the closest songs that pass the filters.
         pool = self._repo.fetch_candidates(tenant_id, query, filters, POOL_SIZE)
         self._check_feature_sets(query, pool.candidates)
 
-        # 5. Kandidatų tarpusavio kosinusai — `app` sluoksnio darbas.
+        # 5. Compare the candidates with each other.
         pairwise = self._compute_pairwise(pool.candidates)
 
-        # 6. Balai ir rikiavimas; antrinis raktas song_id, kad eilė būtų determinuota.
+        # 6. Score and sort. The id decides between equal scores, so the order never varies.
         scored = score_all(query, pool.candidates, effective_weights, self._strategies)
         scored.sort(key=lambda item: (-item.total_score, item.track.song_id))
 
-        # 7. Atranka: dublikatai -> atlikėjo limitas -> įvairovė.
+        # 7. Choose: duplicates, artist limit, diversity.
         after_duplicates, removed_duplicates = remove_duplicates(scored, pairwise)
         after_artist, removed_artist = apply_artist_limit(
             after_duplicates, query.artist, artist_limit
         )
         selected = select_diverse(after_artist, pairwise, limit)
 
-        # 8. Paaiškinimai.
+        # 8. Explain.
         items = [
             ResultItem(
                 track=item.track,
@@ -147,7 +106,7 @@ class SearchService:
             for item in selected
         ]
 
-        # 9. Rezultatas.
+        # 9. Return the results.
         return SearchResult(
             items=items,
             is_partial=len(items) < limit,
@@ -160,12 +119,7 @@ class SearchService:
         )
 
     def remove(self, *, tenant_id: str, song_id: str) -> None:
-        """Pašalina kliento dainą iš katalogo.
-
-        Svetimo kliento daina tam klientui tiesiog neegzistuoja, todėl
-        grąžinamas tas pats `DAINA_NERASTA`, kaip ir visai nesančiai dainai.
-        Taip neatskleidžiama, kad tas `song_id` kataloge yra.
-        """
+        """Remove a song of the tenant. Another tenant's song is "not found", like a missing one."""
         if not self._repo.remove_track(tenant_id, song_id):
             raise TimbreError(
                 ErrorCode.TRACK_NOT_FOUND,
@@ -173,15 +127,10 @@ class SearchService:
             )
 
     def find_song(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
-        """Randa užklausos dainą pagal pavadinimą, kai song_id nežinomas.
+        """Find a song by its title, for someone who does not know its id.
 
-        Tai „nuorodos" eiga be jokio tinklo: iš nuorodos gaunamas atlikėjas ir
-        pavadinimas, o čia jie paverčiami į kataloge esančią dainą. Būtent
-        todėl paieška be paskyros apskritai įmanoma — žmogus nežino song_id.
-
-        Nieko neradus keliama DAINA_NERASTA. Radus daugiau nei vieną,
-        grąžinamos VISOS: pasirinkimas priklauso naudotojui, nes tyliai paėmus
-        pirmą būtų ieškoma panašių į visai kitą kūrinį.
+        All matches are returned and the user chooses. If the first one were taken, the search could
+        run for a different song and nobody would notice.
         """
         found = self._repo.find_by_title_artist(tenant_id, title, artist)
         if not found:
@@ -198,9 +147,7 @@ class SearchService:
                 ErrorCode.INVALID_FILTER,
                 messages.limit_too_small(limit),
             )
-        # Be šios patikros `--artist-limit 0` tyliai grąžintų tuščią sąrašą:
-        # atlikėjo limitas išmestų visus kandidatus, ir naudotojas nesuprastų,
-        # kodėl nieko nerado.
+        # A limit of 0 would remove every candidate and give an empty list without a reason.
         if artist_limit <= 0:
             raise TimbreError(
                 ErrorCode.INVALID_FILTER,
@@ -218,10 +165,9 @@ class SearchService:
 
     @staticmethod
     def _check_feature_sets(query: Track, candidates: list[Track]) -> None:
-        """Skirtingų modelių vektoriai nėra lyginami.
+        """Refuse to compare vectors of different models: their numbers mean different things.
 
-        Tai programuotojo, ne naudotojo klaida, todėl `ValueError`, o ne
-        `TimbreError`.
+        The user cannot fix this, so it is a `ValueError` and not a `TimbreError`.
         """
         expected = query.features.feature_set
         for candidate in candidates:
@@ -233,6 +179,7 @@ class SearchService:
 
     @staticmethod
     def _compute_pairwise(candidates: list[Track]) -> dict[tuple[str, str], float]:
+        """Compare every pair of candidates, for duplicates and diversity."""
         pairwise: dict[tuple[str, str], float] = {}
         for index, first in enumerate(candidates):
             for second in candidates[index + 1 :]:
@@ -242,20 +189,10 @@ class SearchService:
 
     @staticmethod
     def _most_restricting_filter(pool: CandidatePool) -> str | None:
-        """Labiausiai apribojęs filtras — tik jei filtras tikrai ką nors atmetė.
+        """Name the filter that lets the fewest songs through, or None if none removed anything.
 
-        Jei rezultatų mažiau vien dėl dublikatų ar atlikėjo limito, laukas
-        lieka `None`: priešingu atveju naudotojui būtų nurodyta atlaisvinti
-        filtrą, kuris nieko neatmetė.
-
-        Filtras ką nors atmetė tada ir tik tada, kai jį vieną praėjusių dainų
-        yra mažiau, nei apskritai matomų kliento dainų. Todėl lyginama su
-        `visible_count`, o ne su kandidatų sąrašo ilgiu ar su didžiausia
-        `survivors_per_filter` reikšme — abu tie pakaitalai duoda neteisingą
-        atsakymą. Didžiausia reikšmė klysta, kai visi filtrai aktyvūs ir atmeta
-        tą patį rinkinį (tada laukas liktų tuščias, nors atmesta). Kandidatų
-        sąrašo ilgis klysta, kai matomų dainų daugiau nei POOL_SIZE (tada būtų
-        nurodytas filtras, kuris nieko neatmetė).
+        A filter removed something only if fewer songs pass it than were visible before filtering.
+        The length of the candidate list would not do: it is never longer than POOL_SIZE.
         """
         survivors = pool.survivors_per_filter
         if not survivors:

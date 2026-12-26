@@ -1,11 +1,4 @@
-"""Duomenų tipai. Specifikacijos 2 skyrius.
-
-Visi tipai yra frozen dataclass'ai: domain sluoksnis gauna duomenis per
-argumentus ir grąžina per reikšmes, nieko nekeisdamas vietoje.
-
-Features turi dict lauką (moods), todėl yra nehashable. Tai nieko nelaužo:
-pairwise raktai yra song_id eilutės, ne objektai.
-"""
+"""The data that modules pass to each other. Nothing here changes after it is created."""
 
 import math
 from dataclasses import dataclass, field
@@ -16,21 +9,21 @@ from .constants import VECTOR_DIM
 
 @dataclass(frozen=True)
 class Features:
-    vector: tuple[float, ...]  # VECTOR_DIM skaičių, normalizuotas (ilgis 1)
+    """What a song sounds like, in numbers.
+
+    Bad numbers raise `ValueError`, not `TimbreError`: the data is wrong, not the user. One empty
+    value in a vector would ruin the order of all results, so such a song must not get in.
+    """
+
+    vector: tuple[float, ...]  # VECTOR_DIM numbers, length 1
     bpm: float
-    key: str  # Camelot, pvz. "8A"; "" jei nežinoma
-    key_confidence: float  # [0; 1]
+    key: str  # Camelot, for example "8A"; "" if unknown
+    key_confidence: float  # from 0 to 1
     loudness_lufs: float
     moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
-    feature_set: str = "synthetic-v1"
+    feature_set: str = "synthetic-v1"  # what made the vector
 
     def __post_init__(self) -> None:
-        """Specifikacijos 11 skyriaus patikros.
-
-        Visos kelia ValueError, ne TimbreError: tai duomenų, o ne naudotojo
-        klaida. Dokumento 3 skyriaus „atsakymo tikrinimas" reikalauja būtent
-        to — vektorius su tuščiomis reikšmėmis paieškai grąžintų šiukšles.
-        """
         if len(self.vector) != VECTOR_DIM:
             raise ValueError(messages.wrong_vector_length(len(self.vector), VECTOR_DIM))
         for i, x in enumerate(self.vector):
@@ -43,7 +36,7 @@ class Features:
 @dataclass(frozen=True)
 class Track:
     song_id: str
-    tenant_id: str
+    tenant_id: str  # the account that uploaded the song, or SHARED_CATALOG
     title: str
     artist: str
     features: Features
@@ -59,11 +52,8 @@ class FilterSpec:
 @dataclass(frozen=True)
 class CandidatePool:
     candidates: list[Track]
-    # Kiek kliento dainų apskritai buvo matoma PRIEŠ filtrus (be užklausos
-    # dainos). Be šio skaičiaus neįmanoma pasakyti, ar filtras ką nors atmetė:
-    # survivors_per_filter reikšmės to neatskleidžia, kai visi filtrai aktyvūs
-    # ir atmeta tą patį rinkinį. Laukas privalomas sąmoningai — jo pamiršti
-    # negalima, nes be jo atsakymas būtų tyliai neteisingas.
+    # Songs visible before any filter. Nothing else can tell whether a filter removed anything, so
+    # there is no default value to hide behind.
     visible_count: int
     survivors_per_filter: dict[str, int] = field(default_factory=dict)
 
@@ -86,6 +76,6 @@ class ResultItem:
 @dataclass(frozen=True)
 class SearchResult:
     items: list[ResultItem]
-    is_partial: bool
-    most_restricting_filter: str | None = None
+    is_partial: bool  # fewer songs than asked for
+    most_restricting_filter: str | None = None  # None if no filter removed anything
     removal_counts: dict[str, int] = field(default_factory=dict)

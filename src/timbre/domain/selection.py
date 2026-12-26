@@ -1,57 +1,10 @@
-"""Čia iš surikiuoto sąrašo IŠRENKAMAS GALUTINIS DEŠIMTUKAS.
+"""Choose the final list from scored songs that are sorted from the best.
 
-KĄ ŠIS FAILAS DARO
-------------------
-Balai jau suskaičiuoti (tai padarė scoring.py), dainos jau surikiuotos nuo
-geriausios. Bet paimti pirmas dešimt negalima — gautum šlamštą.
+Three rules, always in this order: duplicates, artist limit, diversity. If diversity went first, it
+would spend its places on songs that the artist limit removes.
 
-Trys problemos ir trys taisyklės, BŪTENT ŠIA TVARKA:
-
-1. DUBLIKATAI
-   Problema: ta pati daina kataloge gali būti penkiais variantais —
-   „Nightfield", „Nightfield (Remix)", „Nightfield - Radio Edit".
-   Visos skamba beveik vienodai, tad visos gaus aukštą balą, ir dešimtuke
-   atsidurtų ta pati daina penkis kartus.
-   Sprendimas: iš pavadinimo nuimamos versijų žymės, ir jei po to pavadinimai
-   sutampa — antroji išmetama. Arba jei jų tarpusavio panašumas > 0,98.
-
-2. ATLIKĖJO LIMITAS
-   Problema: to paties atlikėjo dainos įrašytos toje pačioje studijoje ir
-   skamba panašiai. Be ribojimo visą dešimtuką užimtų vienas albumas.
-   Sprendimas: užklausos atlikėjas išmetamas VISADA (ieškai ne jo paties),
-   o iš kitų paliekama ne daugiau nei limitas, numatytai viena daina.
-
-3. ĮVAIROVĖ
-   Problema: dainos, panašios į užklausą, paprastai panašios ir viena į kitą.
-   Gautum dešimt beveik vienodų rezultatų.
-   Sprendimas: renkama po vieną, ir kiekvienam kandidatui balas sumažinamas
-   tiek, kiek jis panašus į JAU ATRINKTAS. Formulė:
-   0,7 x balas - 0,3 x panašumas su atrinktomis.
-
-KODĖL TVARKA SVARBI
--------------------
-Jei įvairovę paleistum pirma, ji rinktųsi dainas, kurias atlikėjo limitas
-vis tiek išmes. Tvarka yra taisyklė, ne įgyvendinimo smulkmena.
-
-KODĖL PANAŠUMAI TARP KANDIDATŲ ATEINA KAIP ARGUMENTAS
------------------------------------------------------
-1 ir 3 taisyklėms reikia žinoti, kiek kandidatai panašūs VIENAS Į KITĄ.
-Šis failas tų skaičių NESKAIČIUOJA — jis juos gauna argumentu `pairwise`.
-Skaičiuoja app/search_service.py.
-
-Taip padaryta dėl dviejų priežasčių.
-
-Pirma, praktinė. Patvirtintame dokumente nurodyta cos(K1,K5) = 0,55. Tokio
-skaičiaus negali būti: kai K1 ir K5 abi labai panašios į užklausą (0,91 ir
-0,88), jos negali būti labai nepanašios viena kitai — geometrija leidžia tik
-nuo 0,6039 iki 0,9977. Priimant skaičius kaip duomenis, dokumento pavyzdys
-atkuriamas tiksliai toks, koks jis yra.
-
-Antra, projektavimo. Tikroje sistemoje tuos panašumus dažnai jau turi
-paieškos indeksas, tad jų perskaičiavimas būtų dvigubas darbas.
-
-Visos trys funkcijos gauna jau surikiuotą sąrašą ir grąžina, kiek dainų
-pašalino — kad būtų galima parodyti „pašalinta: dublikatų 1".
+The rules need to know how similar the candidates are to each other. These numbers are given as
+`pairwise`; they are not calculated here.
 """
 
 import re
@@ -65,10 +18,8 @@ from .constants import (
 )
 from .models import ScoredTrack
 
-# Versijos žymės, nuimamos norminant pavadinimą. Sąrašas yra TIKSLIAI toks,
-# kaip patvirtintame dokumente — neplėsti savo nuožiūra, nes `edit` ar
-# `version` atskirai išmestų ir teisėtus pavadinimus kaip „The Edit".
-# Ilgesnės frazės tikrinamos pirmiau nei trumpesni žodžiai.
+# Exactly the list in the stage I document. A word like "edit" would damage real titles, for example
+# "The Edit".
 _VERSION_MARKERS = ("radio edit", "remastered", "remaster", "remix", "live")
 
 _BRACKETS = re.compile(r"[\(\[][^\)\]]*[\)\]]")
@@ -78,26 +29,15 @@ _SPACES = re.compile(r"\s+")
 
 
 def pairwise_key(a: str, b: str) -> tuple[str, str]:
-    """Surikiuota pora, kad (A,B) ir (B,A) būtų tas pats raktas."""
+    """Put two ids in a fixed order, so that (A, B) and (B, A) are the same pair."""
     return (a, b) if a <= b else (b, a)
 
 
 def normalize_title(title: str) -> str:
-    """Sunormina pavadinimą dublikatų paieškai.
+    """Leave only the part of a title that all versions of the song share.
 
-    Žingsniai būtent šia eilės tvarka (specifikacijos 7 skyrius):
-
-    1. casefold (ne lower — korektiškiau su ne ASCII raidėmis).
-    2. Išmesti skliaustų ir laužtinių skliaustų turinį su pačiais skliaustais.
-    3. Nukirpti viską nuo bendraautorystės žymės iki eilutės galo, o ne tik
-       pačią žymę. Tai būtina: nukirpus tik žymę, „Nightfield feat. Mara Vale"
-       normalizuotųsi į „nightfield mara vale" ir dublikatas nebūtų pastebėtas.
-    4. Išmesti versijos žymes kaip atskirus žodžius.
-    5. Pašalinti visus simbolius, išskyrus raides, skaičius ir tarpus.
-    6. Suspausti tarpus į vieną ir nukirpti kraštus.
-
-    „Night Field" -> „night field" NĖRA tas pats kaip „nightfield":
-    tarpas yra reikšmingas.
+    The guest is cut together with the name. Otherwise "Nightfield feat. Mara Vale" would become
+    "nightfield mara vale" and would not match "Nightfield".
     """
     text = title.casefold()
     text = _BRACKETS.sub(" ", text)
@@ -112,14 +52,10 @@ def remove_duplicates(
     scored: Sequence[ScoredTrack],
     pairwise: Mapping[tuple[str, str], float],
 ) -> tuple[list[ScoredTrack], int]:
-    """Pašalina dublikatus, paliekant aukštesnį balą turinčią dainą.
+    """Keep the best of the songs that are the same, and count the removed ones.
 
-    Kandidatas atmetamas, jei bent vienas jau paliktas kandidatas tenkina ARBA
-    normalize_title sutapimą, ARBA pairwise > DUPLICATE_COSINE. Nėra poros
-    pairwise žodyne — ta sąlyga tiesiog netenkinama (ne klaida).
-
-    Palyginimas su riba yra GRIEŽTAS (>), ne >=. Tai svarbu: dokumento
-    pavyzdyje cos(K1,K4) = 0,95, o riba 0,98, tad K4 privalo išlikti.
+    Two songs are the same if their normalized titles match or their cosine is above
+    DUPLICATE_COSINE. A pair that is not in `pairwise` is not a duplicate.
     """
     kept: list[ScoredTrack] = []
     kept_titles: set[str] = set()
@@ -127,10 +63,7 @@ def remove_duplicates(
 
     for candidate in scored:
         title = normalize_title(candidate.track.title)
-        # Tuščias sunormintas pavadinimas NĖRA sutapimas. „Live", „Remix",
-        # „(Live)" ir „!!!" visi normalizuojasi į "", ir be šios sąlygos
-        # antroji tokia daina būtų atmesta kaip pirmosios dublikatas, nors
-        # apie jų panašumą nieko nežinome.
+        # "Live", "Remix" and "!!!" all become "". That does not make them the same song.
         is_duplicate = bool(title) and title in kept_titles
         if not is_duplicate:
             for already in kept:
@@ -154,15 +87,9 @@ def apply_artist_limit(
     query_artist: str,
     per_artist: int = DEFAULT_ARTIST_LIMIT,
 ) -> tuple[list[ScoredTrack], int]:
-    """Pritaiko atlikėjo limitą.
+    """Keep the best `per_artist` songs of each artist and none by the query's artist.
 
-    Užklausos atlikėjas išmetamas VISADA, nepriklausomai nuo per_artist:
-    naudotojas ieško ne to paties atlikėjo. Iš kitų atlikėjų paliekamos
-    per_artist aukščiausio balo dainos — sąrašas jau surikiuotas, todėl
-    pakanka skaičiuoti, kiek kurio atlikėjo jau palikta.
-
-    Atlikėjai lyginami per casefold().strip(), kad „Kepler Grove" ir
-    „kepler grove" būtų tas pats.
+    `scored` must be sorted by score: the first songs of an artist are the ones that stay.
     """
     query_key = query_artist.casefold().strip()
     seen: dict[str, int] = {}
@@ -185,29 +112,16 @@ def select_diverse(
     pairwise: Mapping[tuple[str, str], float],
     limit: int,
 ) -> list[ScoredTrack]:
-    """Atrenka iki limit dainų, atsižvelgiant į įvairovę (MMR).
+    """Pick up to `limit` songs one by one, so that they are not all alike (MMR).
 
-    Pirmas elementas — didžiausio balo. Toliau kiekvienam likusiam
-    skaičiuojama pataisyta vertė:
-
-        MMR_RELEVANCE*balas - MMR_PENALTY*max(pairwise su jau atrinktomis)
-
-    ir imamas didžiausias. Nėra poros žodyne — ta pora į maksimumą
-    neįtraukiama; nėra nė vienos — bauda yra 0.
-
-    Be šio žingsnio dešimtuke atsirastų dešimt beveik vienodų dainų, nes
-    arčiausios užklausai dainos paprastai artimos ir viena kitai.
-
-    Lygios vertės laužiamos pagal song_id, kad eilė būtų determinuota ir du
-    paleidimai duotų tą patį rezultatą.
+    Every step takes the song with the highest score after a penalty for being similar to the songs
+    already chosen. The first one has no penalty, so it is always the song with the best score.
     """
     remaining = list(scored)
     selected: list[ScoredTrack] = []
 
     while remaining and len(selected) < limit:
-        # Pirmam elementui atskiros šakos nereikia: kai atrinktų dar nėra,
-        # bauda yra 0, o MMR_RELEVANCE*balas yra monotoninė balo funkcija,
-        # tad didžiausią pataisytą vertę turi būtent didžiausio balo daina.
+        # The id decides between equal values, so every run gives the same list.
         best = min(
             remaining,
             key=lambda c: (-_adjusted_score(c, selected, pairwise), c.track.song_id),
@@ -223,7 +137,7 @@ def _adjusted_score(
     selected: Sequence[ScoredTrack],
     pairwise: Mapping[tuple[str, str], float],
 ) -> float:
-    """Įvairovės pataisyta vertė vienam kandidatui."""
+    """Lower the score by the similarity to the closest of the chosen songs."""
     similarities = [
         pairwise[key]
         for already in selected

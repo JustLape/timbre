@@ -1,12 +1,9 @@
-"""Komandinės eilutės sąsaja. Specifikacijos 10 skyrius.
+"""The command line: reads arguments and prints results. Nothing is calculated here.
 
-Čia yra tik `argparse` ir spausdinimas — jokios skaičiavimo logikos. Taip pat
-čia ir TIK čia žinomos konkrečios realizacijos: `JsonCatalogRepository` ir
-`DEFAULT_STRATEGIES` sujungiami ir paduodami `SearchService` per konstruktorių.
-Norint pakeisti katalogą duomenų baze, keičiama viena eilutė šiame faile.
+This is the only module that knows which catalog is used. To use a database, change the line in
+`main` that creates the repository.
 
-Išėjimo kodai: 0 pavyko · 1 TimbreError arba katalogo failo klaida ·
-2 argumentų klaida (argparse).
+Exit codes: 0 success, 1 wrong request or catalog, 2 wrong arguments.
 """
 
 import argparse
@@ -21,30 +18,21 @@ from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, DEFAULT_WEIGH
 from .domain.errors import ErrorCode, TimbreError
 from .domain.models import FilterSpec, SearchResult
 
-# Filtrų vardai naudotojui. Vidiniai vardai (`bpm`, `instrumental`) yra
-# duomenų struktūros raktai, o čia — tik išvestis, todėl vertimas gyvena
-# sąsajos sluoksnyje.
+# Names of the filters as the user sees them.
 FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės"}
 
 
 def _use_utf8_output() -> None:
-    """Perjungia išvestį į UTF-8.
-
-    Be šito Windows konsolėje (cp1252/cp1257) `print("instrumentinė")` kelia
-    UnicodeEncodeError ir nukristų būtent klaidų demonstracija. Patikrinta
-    šioje mašinoje — tai ne teorinė rizika.
-    """
+    """Without this, printing a Lithuanian letter crashes in many Windows consoles."""
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(encoding="utf-8")
 
 
 def parse_weights(text: str) -> dict[str, float]:
-    """`"vector=0.7,tempo=0.1"` -> `{"vector": 0.7, "tempo": 0.1}`.
+    """Turn "vector=0.7,tempo=0.1" into {"vector": 0.7, "tempo": 0.1}.
 
-    Svoriai perduodami vardiniu registru, ne pozicijomis, kad kriterijų
-    skaičius nebūtų įkaltas sąsajoje: šeštas kriterijus reiškia vieną naują
-    klasę ir vieną įrašą registre, o CLI nesikeičia.
+    Weights have names, so a new criterion changes nothing here.
     """
     weights: dict[str, float] = {}
     for part in text.split(","):
@@ -74,10 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m timbre",
         description="Timbre — panašiai skambančių dainų paieška pagal dainos garsą.",
     )
-    # Dainą galima nurodyti DVIEM būdais, ir tai atitinka dvi produkto eigas:
-    # prisijungęs žmogus žino savo įkeltos dainos id, o atėjęs su nuoroda
-    # težino pavadinimą ir atlikėją. Grupė yra `required`, tad vieną iš dviejų
-    # nurodyti privaloma, o abu kartu argparse atmeta pats.
+    # Exactly one of the two: the owner of a song knows its id, a visitor knows only the title.
     song = parser.add_mutually_exclusive_group(required=True)
     song.add_argument("--song-id", help="užklausos dainos id")
     song.add_argument("--title", help="užklausos dainos pavadinimas")
@@ -118,7 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def format_table(result: SearchResult) -> str:
-    """Žmogui skaitoma lentelė."""
+    """The results as a table for a person."""
     lines = [
         f"{'#':>2}  {'Daina':24s} {'Atlikėjas':18s} {'Balas':>6s} {'BPM':>6s} {'Ton.':>5s}  Kodėl",
         "-" * 110,
@@ -146,10 +131,7 @@ def format_table(result: SearchResult) -> str:
                 "\nRezultatų mažiau nei prašyta; filtrai nieko neatmetė "
                 "(apribojo dublikatų šalinimas arba atlikėjo limitas)"
             )
-    # Trečiasis skaičius NĖRA „įvairovė atmetė": įvairovės žingsnis rikiuoja,
-    # o ne šalina. Tai dainos, kurios liko už prašyto kiekio ribos. Duomenų
-    # rakto (`diversity`) nekeičiame — jis yra kontrakto dalis, o keičiamas
-    # tik naudotojui matomas tekstas.
+    # Diversity only sorts, it removes nothing. Its number is the songs beyond the requested limit.
     lines.append(
         f"\nPašalinta: dublikatų {result.removal_counts.get('duplicates', 0)}, "
         f"pagal atlikėjo limitą {result.removal_counts.get('artist_limit', 0)}; "
@@ -159,7 +141,7 @@ def format_table(result: SearchResult) -> str:
 
 
 def format_json(result: SearchResult) -> str:
-    """Tiksliai I etapo dokumento išvesties forma."""
+    """The results in the JSON form of the stage I document."""
     payload = {
         "rezultatai": [
             {
@@ -193,8 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 file=sys.stderr,
             )
 
-        # Pavadinimas paverčiamas į song_id PRIEŠ viską kitą: toliau visas
-        # kodas dirba tik su id, tad dvi įvesties eigos susilieja į vieną.
+        # Turn a title into an id first, so that the rest works with ids only.
         song_id = args.song_id
         if song_id is None:
             found = service.find_song(tenant_id=args.tenant, title=args.title, artist=args.artist)
