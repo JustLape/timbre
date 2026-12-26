@@ -1,0 +1,519 @@
+# Kaip veikia Timbre ir kodėl būtent taip
+
+Čia atsakoma į klausimą „kodėl?“. Kiekviena tema turi tą pačią formą: kas daroma, kodėl, pavyzdys su tikrais skaičiais, kodėl ne
+kitaip ir kur tai yra kode. Kelias `domain/scoring.py` reiškia `src/timbre/domain/scoring.py`.
+
+| Skyrius | Į ką atsako |
+|---|---|
+| [1. Kodėl aplankai tokie](#1-kodėl-aplankai-tokie) | kodėl skaičiavimas neatidaro failų |
+| [2. Balas](#2-balas) | kaip iš penkių palyginimų gaunamas vienas skaičius |
+| [3. Atranka](#3-atranka) | kodėl nepakanka paimti dešimt geriausių |
+| [4. Filtrai ir dalinis rezultatas](#4-filtrai-ir-dalinis-rezultatas) | kaip sužinoma, kuris filtras kaltas |
+| [5. Kas ką mato](#5-kas-ką-mato) | kodėl svetima daina nenuteka |
+| [6. Klaidos ir dviprasmybės](#6-klaidos-ir-dviprasmybės) | ką programa sako, kai negali atsakyti |
+| [7. Paaiškinimai](#7-paaiškinimai) | iš kur atsiranda stulpelis „Kodėl“ |
+| [8. Katalogas](#8-katalogas) | iš kur dainos ir jų skaičiai |
+| [9. Nukrypimai po II etapo](#9-nukrypimai-po-ii-etapo) | kas pasikeitė nuo pateiktų dokumentų |
+| [10. Pateiktų dokumentų patikslinimai](#10-pateiktų-dokumentų-patikslinimai) | ką jie sako netiksliai |
+
+## 1. Kodėl aplankai tokie
+
+### Skaičiavimas atskirtas nuo failų
+
+**Kas daroma.** Aplankas `domain/` tik skaičiuoja. Jis neatidaro failų, neina į internetą, nespausdina, nežiūri į laikrodį ir
+nenaudoja atsitiktinių skaičių. Dainas gauna per argumentus, o atsakymą grąžina.
+
+**Kodėl.** Testui užtenka sugalvoti kelis skaičius ranka. Nereikia nei garso failų, nei duomenų bazės, nei interneto, todėl visi
+testai trunka apie sekundę ir nelūžta dėl to, kas vyksta ne pačioje programoje.
+
+**Pavyzdys.** Tempo formulei patikrinti užtenka dviejų dainų, kurių tempas 124 ir 62. Balas turi būti 1,0.
+
+**Kaip įsitikinti.** Ši komanda ieško failų ir argumentų skaitymo žodžių. Ji neturi nieko rasti:
+
+```bash
+grep -rn -e sqlite3 -e argparse -e json -e open src/timbre/domain/
+```
+
+### Paieška nežino, iš kur dainos
+
+**Kas daroma.** `app/search_service.py` niekada nemini nei failo, nei duomenų bazės. Jam paduodama saugykla, kuri moka keturis
+dalykus: rasti dainą pagal id, rasti pagal pavadinimą, duoti kandidatus ir pašalinti dainą. Tas sąrašas surašytas
+`ports/repository.py`. Programuotojai tokį padavimą iš išorės vadina priklausomybių injekcija.
+
+**Kodėl.** Testuose paduodama atminties saugykla, paleidus programą – JSON failas, o paieškos kodas tas pats.
+
+**Pavyzdys.** Testuose rašoma `SearchService(InMemoryCatalog(tracks))`, o `cli.py` – `SearchService(JsonCatalogRepository())`.
+
+**Kodėl ne kitaip.** Jei paieška failą atidarytų pati, kiekvienam testui reikėtų failo. Pereinant prie duomenų bazės reikėtų keisti
+paiešką. Dabar pakaks naujo failo aplanke `adapters/` ir vienos eilutės `cli.py`.
+
+**Smulkmena.** Sąsaja aprašyta kaip `typing.Protocol`. Tai reiškia, kad saugyklai nereikia nieko paveldėti: pakanka turėti tuos
+pačius metodus.
+
+### Dvi saugyklos, bet viena logika
+
+**Kas daroma.** `adapters/json_catalog.py` moka tik perskaityti ir įrašyti failą. Visas užklausas jis perduoda
+`adapters/in_memory.py`.
+
+**Kodėl.** Matomumo taisyklės, filtrai ir rikiavimas parašyti vieną kartą. Jei būtų parašyti du kartus, anksčiau ar vėliau jie
+nesutaptų, ir testai tikrintų ne tą kodą, kuris veikia iš tikrųjų.
+
+### Duomenys nekeičiami vietoje
+
+**Kas daroma.** Daina, filtrai ir rezultatas (`domain/models.py`) po sukūrimo nebesikeičia. Kiekvienas žingsnis grąžina naują
+reikšmę.
+
+**Kodėl.** Vienas žingsnis negali tyliai sugadinti to, ką naudoja kitas.
+
+### Patikros eina pirmos
+
+Paieška pirmiausia patikrina svorius ir filtrus, tik tada ieško dainos. Jei užklausa bloga, nėra prasmės skaityti katalogo.
+
+## 2. Balas
+
+### Iš penkių palyginimų – vienas skaičius
+
+**Kas daroma.** Dvi dainos palyginamos penkiais būdais. Kiekvienas būdas, **kriterijus**, duoda balą nuo 0 iki 1. Balai padauginami
+iš **svorių** (kiek kuris kriterijus svarbus), sudedami ir padalijami iš svorių sumos.
+
+| Kriterijus | Ką lygina | Svoris |
+|---|---|---|
+| vektorius | ar panašiai skamba | 0,70 |
+| tempas | ar panašus greitis | 0,10 |
+| nuotaika | ar panašus charakteris | 0,10 |
+| tonacija | ar dera harmoningai | 0,05 |
+| garsumas | ar panašiai garsu | 0,05 |
+
+**Pavyzdys.** „Nightfield“, kai užklausa yra `t-0000`:
+
+```
+(0,70 × 0,91 + 0,10 × 0,895 + 0,05 × 0,81 + 0,05 × 0,890 + 0,10 × 0,965) / 1,00 = 0,908
+```
+
+**Kodėl dalijama iš svorių sumos.** Kad ir kokius svorius nurodytum, balas lieka tarp 0 ir 1.
+
+**Iš kur svoriai.** Iš I etapo dokumento. Jie parinkti ranka, o ne išmatuoti. Tai III etapo darbas.
+
+**Kur kode.** `domain/scoring.py:score_track`. Šešis dokumento balus tikrina `tests/test_scoring.py`.
+
+### Vektorius
+
+**Kas daroma.** **Vektorius** yra 256 skaičiai, aprašantys dainos skambesį. **Kosinusas** parodo, ar du vektoriai rodo ta pačia
+kryptimi: 1 – ta pati kryptis, 0 – visai kita.
+
+**Ribiniai atvejai.**
+
+- Kosinusas gali būti ir neigiamas. Tada balas yra 0, nes visi balai turi likti tarp 0 ir 1.
+- Vektorius iš vienų nulių krypties neturi, todėl jo kosinusas yra 0. Tai sąžiningiau negu klaida dėl dalybos iš nulio.
+- Dubliams ir įvairovei imamas tas pats kosinusas, bet neapribotas: ten jis nėra balas.
+
+**Kur kode.** `domain/scoring.py:cosine` ir `VectorCriterion`.
+
+### Tempas
+
+**Kas daroma.** Tempo skirtumas skaičiuojamas trimis būdais ir imamas mažiausias: `|a − b|`, `|2a − b|`, `|a − 2b|`. Balas yra
+`exp(−(skirtumas / 6)²)`.
+
+**Kodėl.** Tempą nustatančios programos dažnai suklysta lygiai du kartus, nes muzikoje abu skaičiavimo būdai teisingi.
+
+**Pavyzdys.** 124 ir 62 BPM duoda 1,0. 124 ir 126 – 0,895. 124 ir 138 – 0,004.
+
+### Tonacija
+
+**Kas daroma.** Naudojamas **Camelot ratas**: DJ schema, kurioje greta stovinčios tonacijos kartu dera. Suskaičiuojama, kiek žingsnių
+rate skiria dvi tonacijas, ir balas yra `max(0, 1 − žingsniai / 4)`. Jis dar padauginamas iš mažesnio pasitikėjimo, t. y. iš to, kiek
+analizės programa tikra dėl nustatytos tonacijos.
+
+**Pavyzdys.** 8A ir 9A skiria 1 žingsnis. 8A ir 8B – irgi 1, nes skiriasi tik raidė. 1A ir 12A – vėl 1, nes ratas apsisuka.
+8A ir 3B – 6 žingsniai, balas 0.
+
+**Ribinis atvejis.** Nežinoma tonacija duoda 0: iš to, ko nežinome, panašumo neteigiame.
+
+### Garsumas
+
+**Kas daroma.** Balas yra `exp(−skirtumas / 6)`, o skirtumas matuojamas garsumo vienetais LUFS.
+
+**Lengva supainioti su tempu.** Tempo formulėje skirtumas keliamas kvadratu, garsumo – ne. Kai skirtumas 6, abi duoda 0,368. Kai
+skirtumas 2, tempas duoda 0,895, o garsumas 0,717. Tempo formulė mažą skirtumą atleidžia lengviau.
+
+### Nuotaika
+
+**Kas daroma.** Kiekviena nuotaika yra skaičius nuo 0 iki 1, pavyzdžiui, `instrumental: 0.93`. Balas yra 1 minus vidutinis skirtumas.
+
+**Pavyzdys.** Užklausos nuotaikos 0,93 ir 0,71, kandidato 0,88 ir 0,69. Skirtumai 0,05 ir 0,02, vidurkis 0,035, balas 0,965.
+
+**Ribinis atvejis.** Lyginamos tik tos nuotaikos, kurias turi abi dainos. Jei bendrų nėra, balas 0: nėra kuo pamatuoti.
+
+### Svorių taisyklės
+
+- **Svoris yra nuo 0 iki 1.** Kitoks duoda klaidą `NETINKAMAS_SVORIS`.
+- **Bent vienas svoris turi būti didesnis už 0.** Kitaip visų dainų balas būtų 0, o eilė atsitiktinė. Klaida `NULINIAI_SVORIAI` yra
+  geriau negu apsimestinis atsakymas.
+- **Svoriai rašomi vardais:** `--weights vector=0.7,tempo=0.1`. Penki skaičiai iš eilės įkaltų, kad kriterijų visada bus lygiai penki.
+- **Nenurodytas kriterijus į balą neįeina**, bet jo balas vis tiek suskaičiuojamas, nes jo gali reikėti paaiškinimui.
+- **Svoriai tikrinami du kartus:** paieškos pradžioje, kad be reikalo nebūtų ieškoma, ir prieš pat dalybą, kad niekas negalėtų padalyti
+  iš nulio.
+
+**Kur kode.** `domain/scoring.py:validate_weights`, vardus perskaito `cli.py:parse_weights`.
+
+### Kodėl kiekvienas kriterijus yra atskira klasė
+
+**Kas daroma.** Kiekvienas kriterijus turi vardą ir vieną metodą `score`. Bendras balas tik eina per sąrašą `DEFAULT_STRATEGIES` ir
+nežino, kiek kriterijų yra ir ką jie skaičiuoja. Toks sprendimas vadinamas Strategy šablonu.
+
+**Kodėl.** Kriterijų dar teks pridėti, išmesti ir keisti. Pakeitus vieną, kitų liesti nereikia.
+
+**Ko dabar reikia šeštam kriterijui.** Klasės ir įrašo sąraše `DEFAULT_STRATEGIES`, svorio `domain/constants.py` ir pavadinimo
+`domain/messages.py`. Pamiršus svorį kriterijus suskaičiuojamas, bet eilės nekeičia.
+
+**Kur kode.** `domain/scoring.py`, sąrašas `DEFAULT_STRATEGIES`.
+
+## 3. Atranka
+
+Balai jau suskaičiuoti ir dainos surikiuotos nuo geriausios. Paimti pirmų dešimties negalima, nes dalis jų kartotųsi. Todėl visada
+šia eile taikomos trys taisyklės: **dubliai, atlikėjo limitas, įvairovė**.
+
+**Kodėl eilė svarbi.** Jei įvairovę rinktum pirma, ji rinktųsi dainas, kurias limitas vis tiek išmestų.
+
+### Dubliai
+
+**Kas daroma.** Iš dviejų vienodų dainų lieka ta, kurios balas didesnis. Dubliu laikoma daina, jei tinka bent vienas požymis:
+
+- sutampa **sutvarkytas pavadinimas**;
+- dainų vektorių kosinusas didesnis už 0,98, t. y. tai tas pats įrašas kitu vardu.
+
+**Kodėl.** Ta pati daina kataloge gali būti keliais variantais: „Nightfield“, „Nightfield (Remix)“, „Nightfield - Radio Edit“. Visi
+skamba panašiai, tad visi patektų į dešimtuką.
+
+**Kaip tvarkomas pavadinimas.** Žingsniai eina būtent šia eile:
+
+| Žingsnis | Pavyzdys |
+|---|---|
+| 1. Didžiosios raidės virsta mažosiomis | „Nightfield“ → „nightfield“ |
+| 2. Išmetami skliaustai su viskuo, kas juose | „nightfield (remix)“ → „nightfield“ |
+| 3. Nukerpama nuo „feat“, „ft“ ar „featuring“ iki galo | „nightfield feat. mara vale“ → „nightfield“ |
+| 4. Išmetami versijų žodžiai: radio edit, remastered, remaster, remix, live | „nightfield - radio edit“ → „nightfield -“ |
+| 5. Išmetami ženklai, kurie nėra raidės, skaičiai ar tarpai | „nightfield -“ → „nightfield“ |
+| 6. Keli tarpai virsta vienu | |
+
+**Ribiniai atvejai.**
+
+- Svečias nukerpamas visas, ne tik žodis „feat“. Kitaip liktų „nightfield mara vale“, ir dublis būtų nepastebėtas.
+- „Night Field“ ir „Nightfield“ yra skirtingi pavadinimai: tarpas svarbus.
+- „Live“, „Remix“ ir „!!!“ po tvarkymo lieka tušti. Tuščias pavadinimas nelaikomas sutapimu, nes apie tų dainų panašumą nieko nežinome.
+- Riba griežta: lygiai 0,98 dar nėra dublis. Dokumento pavyzdyje dviejų dainų kosinusas yra 0,95, ir abi turi likti.
+- Versijų žodžių sąrašas toks, koks patvirtintame dokumente. Jei į jį įrašytum vien „edit“, sugadintum tikrus pavadinimus, pvz.
+  „The Edit“.
+
+**Kur kode.** `domain/selection.py:normalize_title` ir `remove_duplicates`, testai `tests/test_selection.py`.
+
+### Atlikėjo limitas
+
+**Kas daroma.** Iš kiekvieno atlikėjo lieka viena daina, o užklausos atlikėjo – nė vienos. Kiek dainų palikti, keičia
+`--artist-limit`.
+
+**Kodėl.** To paties atlikėjo dainos skamba panašiai, tad be ribos visą dešimtuką užimtų vienas albumas. Užklausos atlikėjas
+išmetamas visada, nes ieškai ne jo paties.
+
+**Pavyzdys.** `python -m timbre --song-id t-0000 --tenant bendras`, šešios aukščiausią balą turinčios dainos:
+
+| Balas | Daina | Atlikėjas | Kas jai nutinka |
+|---|---|---|---|
+| 0,945 | Inner Field | A-1021 | nepatenka: tai užklausos atlikėjas |
+| 0,908 | Nightfield | Kepler Grove | **lieka** |
+| 0,900 | Nightfield (Remix) | Kepler Grove | nepatenka: „Nightfield“ dublis |
+| 0,883 | Drift Layer | Kepler Grove | nepatenka: šis atlikėjas jau yra |
+| 0,877 | Slow Tide | Mara Vale | **lieka** |
+| 0,720 | Copper Dust | Juno Reef | nepatenka: per daug panaši į „Nightfield“, ją aplenkia įvairesnės |
+
+**Ribinis atvejis.** Didžiosios raidės ir tarpai kraštuose nesvarbūs: „Kepler Grove“ ir „kepler grove“ yra tas pats atlikėjas.
+
+**Kur kode.** `domain/selection.py:apply_artist_limit`, testai `tests/test_selection.py`.
+
+### Įvairovė
+
+**Kas daroma.** Dainos renkamos po vieną. Pirma imama didžiausio balo daina. Toliau kiekvienai likusiai skaičiuojama pataisyta vertė, ir
+imama ta, kurios vertė didžiausia:
+
+```
+pataisyta vertė = 0,7 × balas − 0,3 × didžiausias panašumas į jau atrinktas
+```
+
+**Kodėl.** Dainos, panašios į užklausą, dažniausiai panašios ir viena į kitą. Be šios taisyklės gautum dešimt beveik vienodų.
+
+**Pavyzdys.** Ta pati paieška, trečia vieta. „Nightfield“ ir „Slow Tide“ jau atrinktos.
+
+| Kandidatas | Balas | Panašumas į atrinktas | Pataisyta vertė |
+|---|---|---|---|
+| Copper Dust | 0,720 | 0,801 | 0,7 × 0,720 − 0,3 × 0,801 = 0,264 |
+| Dusty Ember | 0,593 | 0,452 | 0,7 × 0,593 − 0,3 × 0,452 = **0,280** |
+
+Todėl trečia yra „Dusty Ember“, nors jos balas mažesnis. Taip matyti, kad įvairovė iš tikrųjų veikia.
+
+**Ribiniai atvejai.**
+
+- Pirmai dainai atskiros taisyklės nereikia: kol nieko neatrinkta, atimti nėra ko.
+- Jei apie dviejų dainų panašumą nieko nežinoma, už jį nebaudžiama.
+- Jei dvi vertės lygios, pirma eina ta, kurios id mažesnis. Todėl ta pati paieška visada duoda tą patį sąrašą.
+
+**Kur kode.** `domain/selection.py:select_diverse`.
+
+### Kodėl balai sąraše nebūtinai mažėja
+
+Įvairovė gali perkelti mažesnio balo dainą aukščiau. Todėl testai tikrina tik tai, kas tikrai visada galioja: **pirma daina turi
+didžiausią balą**, nes ją renkant dar nėra už ką bausti.
+
+### Kodėl dainų tarpusavio panašumai ateina iš išorės
+
+**Kas daroma.** Dubliams ir įvairovei reikia žinoti, kiek kandidatai panašūs vienas į kitą. Šiuos skaičius suskaičiuoja
+`app/search_service.py` ir paduoda `domain/selection.py` kaip argumentą `pairwise`.
+
+**Kodėl.** Yra dvi priežastys.
+
+1. Dokumento pavyzdyje dviejų dainų panašumas yra 0,55, o iš tikrų vektorių toks skaičius neišeina
+   ([10 skyrius](#10-pateiktų-dokumentų-patikslinimai)). Kai skaičiai paduodami, pavyzdį galima atkurti tiksliai.
+2. Tikroje sistemoje tuos panašumus dažnai jau turi paieškos indeksas. Skaičiuoti jų antrą kartą nereikėtų.
+
+### Ką reiškia eilutė „Pašalinta“
+
+„Pašalinta: dublikatų 1, pagal atlikėjo limitą 82; neįtilpo į prašytą kiekį 107“. Trečias skaičius nereiškia, kad įvairovė ką nors
+atmetė. Ji tik surikiuoja, o šios dainos liko už prašyto dešimtuko ribos.
+
+## 4. Filtrai ir dalinis rezultatas
+
+### Filtrai taikomi ieškant, ne po paieškos
+
+**Kas daroma.** Pirma atmetamos netinkančios dainos, tada iš likusių paimama 200 panašiausių. Jos vadinamos **kandidatais**.
+
+**Kodėl ne kitaip.** Jei pirma paimtum 200 panašiausių ir tik tada filtruotum, siauras filtras paliktų vos kelias, nors kataloge
+tinkančių yra daugiau.
+
+**Kur kode.** `adapters/in_memory.py:fetch_candidates`.
+
+### Iš kur žinoma, kad daina instrumentinė
+
+Atskiro lauko nėra. Daina laikoma instrumentine, kai jos nuotaika `instrumental` yra 0,5 arba daugiau. Taip faktas saugomas vienoje
+vietoje, ir du laukai negali prieštarauti vienas kitam.
+
+### Dalinis rezultatas
+
+**Kas daroma.** Jei dainų rasta mažiau, negu prašyta, programa grąžina tiek, kiek turi, ir pasako, kuris filtras apribojo labiausiai.
+
+**Pavyzdys.** `--bpm-min 121 --bpm-max 121.5 --instrumental-only` randa 4 dainas iš 10 ir parašo „labiausiai apribojo filtras: tempas“.
+
+**Kaip randamas kaltas filtras.**
+
+1. Kiekvienam filtrui atskirai suskaičiuojama, kiek dainų jį praeitų, jei kitų filtrų nebūtų. Skaičiuojant pakopomis kaltas visada
+   atrodytų paskutinis.
+2. Šis skaičius lyginamas su tuo, kiek dainų buvo prieš visus filtrus. Jei nė vienas filtras nieko neatmetė, jis ir nekaltinamas:
+   sąrašą sutrumpino dubliai arba atlikėjo limitas.
+3. Iš likusių įvardijamas tas filtras, kurį praeina mažiausiai dainų.
+
+**Kodėl skaičius prieš filtrus privalomas.** Ankstesnis variantas jį spėjo iš didžiausio filtrų skaičiaus. Kai abu filtrai atmesdavo tas
+pačias dainas, skaičiai sutapdavo, ir programa rašydavo „filtrai nieko neatmetė“, nors buvo atmetę. Kandidatų sąrašo ilgis irgi netinka:
+jis niekada neviršija 200, tad didesniame kataloge atrodytų, kad filtras kažką atmetė.
+
+**Kur kode.** `app/search_service.py:_most_restricting_filter`, laukas `CandidatePool.visible_count`.
+
+## 5. Kas ką mato
+
+### Trys klausimai, trys atsakymai
+
+**Klientas** yra paskyra, pavyzdžiui, `t-77`. **Bendras katalogas** (`bendras`) priklauso visiems. Matomumas yra ne vienas klausimas, o
+trys:
+
+| Klausimas | Atsakymas | Kode |
+|---|---|---|
+| Pagal kurią dainą galiu ieškoti? | pagal bendro katalogo ir pagal savo įkeltą | `_readable` |
+| Kurią dainą galiu gauti atsakyme? | tik bendro katalogo | `_searchable` |
+| Kurią dainą galiu pašalinti? | tik savo įkeltą | `_owned` |
+
+**Kodėl.** Įkelta daina gali būti klausimas, bet niekada ne atsakymas. Todėl ji nenuteka kitam klientui net netiesiogiai, per panašių
+dainų sąrašą. Atsakyme jos nemato net savininkas.
+
+**Kodėl trys atskiros funkcijos.** Visi kiti metodai kviečia jas, tad nebelieka vietos, kurioje sąlygą būtų galima pamiršti.
+
+**Kur kode.** `adapters/in_memory.py`, testai `tests/test_tenant_isolation.py`.
+
+### Kliento pamiršti negalima
+
+**Kas daroma.** `tenant_id` yra privalomas kiekviename metode ir neturi numatytosios reikšmės.
+
+**Kodėl.** Jei jį pamirštum, kodas iškart nesuveiktų. Su numatytąja reikšme jis veiktų, tik rodytų ne tas dainas.
+
+**Neprisijungęs žmogus** paduoda patį `bendras`. Savų dainų jis neturi, tad atskiro atvejo kode nereikia. Trinti bendro katalogo dainų
+tai jam neleidžia: bendras katalogas tik skaitomas.
+
+### Svetima daina atsako kaip nesanti
+
+**Kas daroma.** Jei `t-77` klausia `t-88` dainos, gauna tą pačią klaidą `DAINA_NERASTA`, kaip ir klausdamas visai nesančios.
+
+**Kodėl.** Kitoks atsakymas išduotų, kad toks id kažkur yra.
+
+### Kam apskritai reikia šalinimo
+
+`--remove` parodo, kad svetimos dainos negalima ne tik perskaityti, bet ir pakeisti. Matyti ir keisti yra du skirtingi dalykai: bendro
+katalogo dainą mato visi, o pašalinti jos negali niekas.
+
+### Ko ši apsauga nedaro
+
+Dainas atskiria programos kodas, ne duomenų bazė. Tai silpnesnė apsauga: jei kas nors aplenktų `adapters/in_memory.py`, duomenų bazė jo
+nesustabdytų, nes jos nėra. Duomenų bazės lygio taisyklės numatytos III etapui.
+
+## 6. Klaidos ir dviprasmybės
+
+### Ką grąžina programa
+
+Išėjimo kodas 0 reiškia, kad pavyko, 1 – kad užklausos įvykdyti nepavyko, 2 – kad neteisingi argumentai.
+
+| Kodas ekrane | Kada |
+|---|---|
+| `DAINA_NERASTA` | tokios dainos nėra arba ji ne tavo |
+| `NETINKAMAS_SVORIS` | svoris už ribų, ne skaičius arba nežinomas kriterijus |
+| `NULINIAI_SVORIAI` | visi svoriai lygūs nuliui |
+| `NETINKAMAS_FILTRAS` | prašoma nulis dainų, tempo „nuo“ didesnis už „iki“ |
+| `KATALOGO_KLAIDA` | nėra katalogo failo |
+
+`--artist-limit 0` irgi yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
+
+**Kur kode.** `domain/errors.py`, tekstai `domain/messages.py`.
+
+### Dvi dainos tuo pačiu pavadinimu
+
+**Kas daroma.** Dainą galima nurodyti dviem būdais. Žinantis jos id rašo `--song-id`, žinantis tik pavadinimą – `--title`, o patikslina
+su `--artist`. Jei pavadinimas tinka kelioms dainoms, programa jas išvardija ir paprašo pasirinkti.
+
+**Kodėl nepaimama pirma.** Tikruose kataloguose tas pats pavadinimas kartojasi dažnai. Pavyzdžiui, „Billie Jean“ su Michael Jackson
+MusicBrainz duomenų bazėje atitinka 152 įrašus, ir tikrasis yra tik penktas. Paėmus pirmą būtų ieškoma panašių į kitą kūrinį, o
+naudotojas to nesužinotų.
+
+**Kur kode.** `app/search_service.py:find_song`, pasirinkimą rodo `cli.py`.
+
+### Lietuviškos raidės Windows konsolėje
+
+Windows konsolė dažnai naudoja seną raidžių rinkinį, kuriame nėra „ė“. Be papildomo žingsnio programa nulūžtų būtent rodydama
+lietuvišką tekstą. Todėl `cli.py` prieš viską įjungia UTF-8.
+
+## 7. Paaiškinimai
+
+**Kas daroma.** Kiekviena rasta daina turi bent du paaiškinimus. Jie rikiuojami nuo stipriausio: pirma pasakoma tai, kas labiausiai
+sutampa.
+
+| Paaiškinimas | Kada rašomas |
+|---|---|
+| „124 ir 126 BPM“ | tempo balas bent 0,8 |
+| „124 ir 62 BPM - tas pats tempas dvigubai“ | tas pats, kai sutapo dvigubas tempas |
+| „abi instrumentinės“ | abiejų dainų nuotaika `instrumental` bent 0,5 |
+| „panaši nuotaika“ | nuotaikos balas bent 0,9, bet dainos nėra abi instrumentinės |
+| „tonacijos dera“ | tonacijos balas bent 0,6 |
+| „panašus garsumas“ | garsumo balas bent 0,85 |
+| „labai panašus skambėjimas“ | vektoriaus balas bent 0,85 |
+| „bendras balas 0,54“, „garsumo artumas 0,78“ | kai kitų paaiškinimų nesusirenka du |
+
+**Kodėl bent du.** Tai pažadėta I etapo dokumente. Pažadas galioja net tada, kai dainos beveik nepanašios: tada pridedamos bendros
+frazės su balais.
+
+**Kur kode.** `domain/explain.py`, tekstai `domain/messages.py`.
+
+## 8. Katalogas
+
+### Kodėl JSON failas, o ne duomenų bazė
+
+**Kas daroma.** Visos dainos guli viename tekstiniame faile `data/catalog.json`. Programa jį perskaito vieną kartą ir toliau dirba su
+atmintimi.
+
+**Kodėl.** Failą gali atsidaryti ir pamatyti savo akimis. Duomenų bazė numatyta III etapui ir atsiras kaip dar viena saugykla.
+
+**Kaip rašoma.** Prireikus pakeisti failą, pirma parašomas laikinas, tada jis vienu veiksmu pakeičia seną. Jei programa nutrūktų
+rašydama, senas failas liktų sveikas.
+
+### Bloga daina praleidžiama, o ne sustabdo programą
+
+**Kas daroma.** Kuriant dainą tikrinama, ar jos vektorius reikiamo ilgio, ar visi jo skaičiai tikri ir ar pasitikėjimas tarp 0 ir 1.
+Netinkama daina į paiešką nepatenka, o jos id ir priežastis įsimenami.
+
+**Kodėl.** Vektorius su tuščia reikšme sugadintų visą rikiavimą. Dėl vienos blogos dainos neturi dingti visos kitos.
+
+**Kur kode.** `domain/models.py:Features`, `adapters/json_catalog.py`.
+
+### Skirtingų modelių vektoriai nelyginami
+
+Prie dainos įrašyta, kas sukūrė jos vektorių (`feature_set`). Kito modelio skaičiai reiškia ką kita, tad jų kosinusas nieko nesakytų.
+
+### Kaip sugalvoti vektoriai
+
+**Kas daroma.** Dainų požymiai sugalvoti, ne išmatuoti iš garso. Juos kuria `scripts/seed_catalog.py`. Atsitiktiniai skaičiai visada
+prasideda nuo tos pačios pradžios (`SEED`), todėl kiekvienas paleidimas sukuria tą patį failą.
+
+**Kaip gaunamas norimas panašumas.** Užklausa `t-0000` rodo tiksliai pirmos ašies kryptimi. Kitos dainos vektorius sudedamas iš dviejų
+dalių: tiek, kiek reikia panašumui, ta pačia kryptimi, o likusi dalis – statmena kryptimi.
+
+**Kodėl kiekvienai dainai sava statmena kryptis.** Pirmas variantas visoms davė tą pačią. Tada dainos tapo beveik vienodos (kosinusas
+apie 0,99), dublių taisyklė išmetė visas, ir paieška grąžino tuščią sąrašą.
+
+**Kodėl dvi vektorių funkcijos.** Šešioms dokumento dainoms duodama po atskirą ašį, kad jų skaičiai būtų tikslūs. Kitoms ašių neužtektų:
+jų yra tik 255, o dainų šimtai. Joms parenkama atsitiktinė kryptis. Dvi tokios kryptys beveik visada statmenos, tad dublių iš jų
+neatsiranda.
+
+### Kodėl „Copper Dust“ nepatenka į dešimtuką
+
+**Kas daroma.** Sugalvotų dainų panašumas į užklausą neviršija 0,55. Todėl šešių dokumento dainų balai kataloge lieka didžiausi.
+
+**Ko tai negarantuoja.** Dokumento eilė „Nightfield“, „Copper Dust“, „Slow Tide“ dideliame kataloge nepasikartoja. „Copper Dust“ balas
+0,720, bet ji 0,801 panaši į „Nightfield“, tad už tai baudžiama. Kitos dainos turi mažesnį balą ir dar mažesnę baudą, todėl ją
+aplenkia ([pavyzdys aukščiau](#įvairovė)). Mažame kataloge tokių dainų nebuvo.
+
+### Kodėl pavadinimai nesikartoja
+
+Generatorius sudeda pavadinimą iš dviejų žodžių ir tikrina, ar tokio dar nebuvo. Kitaip dalis dainų atsitiktinai sutaptų, o dublių
+taisyklė jas išmestų. Vienintelis tyčia sukurtas dublis yra „Nightfield (Remix)“.
+
+## 9. Nukrypimai po II etapo
+
+Dokumentai [docs/1](1-etapas-projektavimo-dokumentas.md) ir [docs/2](2-uzduotis-prototipas.md) yra pateikti ir nebekeičiami. Kas po jų
+pasikeitė kode, rašoma tik čia.
+
+| Kas pasikeitė | Kodėl | Kaip įsitikinti |
+|---|---|---|
+| Vardai kode angliški: `ErrorCode.TRACK_NOT_FOUND`, `SearchResult.is_partial` | kodą turi suprasti ir nemokantis lietuviškai | ekrane ir JSON matomos reikšmės tos pačios: `DAINA_NERASTA`, `dalinis_rezultatas` |
+| Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
+| Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
+
+## 10. Pateiktų dokumentų patikslinimai
+
+Šių vietų pateiktuose dokumentuose taisyti nebegalima, todėl tikslus variantas surašytas čia.
+
+**Nukrypimų nuo I etapo yra daugiau nei penki** (docs/2, 8 skyrius). Jame nepaminėta, kad:
+
+- nėra tonacijos filtro;
+- JSON išvestyje neparašyta, kuris filtras apribojo rezultatą;
+- paaiškinimų būna iki penkių, o I etapas žada 2–4;
+- netikrinama, ar vektoriaus ilgis lygus 1 ir ar nuotaikos yra tarp 0 ir 1;
+- praleistos dainos priežastis įsimenama, bet nerodoma;
+- nėra automatinių taisyklių testų (Hypothesis).
+
+**Klaidų kodų yra penki, ne keturi** (docs/2, 1 skyrius). Penktas yra `KATALOGO_KLAIDA`.
+
+**Naujam kriterijui neužtenka klasės ir vieno įrašo** (docs/2, 5 skyrius). Ko dabar reikia iš tikrųjų, parašyta
+[2 skyriuje](#kodėl-kiekvienas-kriterijus-yra-atskira-klasė).
+
+**Savą ašį turi tik šešios dokumento dainos** (docs/2, 9 skyriaus 3 punktas). Kitoms vektoriaus kryptis parenkama atsitiktinai
+([8 skyrius](#kaip-sugalvoti-vektoriai)).
+
+**Dviejų dainų panašumas 0,55 neįmanomas** (docs/1, balų skaičiavimo pavyzdys). „Nightfield“ į užklausą panaši 0,91, „Copper Dust“ –
+0,88. Jei abi taip arti užklausos, jos negali būti toli viena nuo kitos: galimas tik panašumas nuo 0,6039 iki 0,9977. Pavyzdys vis tiek
+atkuriamas tiksliai, nes panašumai paduodami kaip duomenys.
+
+**„Balai mažėja“ ne visada tiesa** (docs/1, pirmas scenarijus). Tame pačiame dokumente eilė yra 0,908, 0,720, 0,877. Įgyvendinta
+įvairovės taisyklė, nes ji turi formulę ir suskaičiuotą pavyzdį. Visada galioja tik tai, kad pirma daina turi didžiausią balą.
+
+**Neaiški tonacija balą mažina, o ne „beveik neturi įtakos“** (docs/1, 2 taisyklė). Kai pasitikėjimas artėja prie nulio, tonacijos balas
+irgi artėja prie nulio. Tai atima iki 0,05 bendro balo, o „Nightfield“ ir „Slow Tide“ skiria tik 0,031. Formulė palikta tokia, kokia
+patvirtinta.
+
+**Paskyrų dainų id nesutampa** (docs/2, 6 skyrius sako, kad paskyros turi tuos pačius `song_id`). Taip yra tik testų duomenyse, ir ten to
+reikia, kad testas ką nors įrodytų. Kataloge `t-77` dainos prasideda nuo `t-2000`, `t-88` – nuo `t-3000`.
+
+**Tikros dainos nebus imamos iš AcousticBrainz** (docs/2, 11 skyrius). Kūrėjai projektą
+[uždarė dėl prastos duomenų kokybės](https://blog.metabrainz.org/2022/02/16/acousticbrainz-making-a-hard-decision-to-end-the-project/),
+naujausi duomenys yra 2022 m., o neuroninio tinklo vektorių juose nėra.
