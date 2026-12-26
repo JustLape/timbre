@@ -113,7 +113,7 @@ class SearchService:
         query = self._repo.get_track(tenant_id, song_id)
         if query is None:
             raise TimbreError(
-                ErrorCode.DAINA_NERASTA,
+                ErrorCode.TRACK_NOT_FOUND,
                 f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra",
             )
 
@@ -149,8 +149,8 @@ class SearchService:
         # 9. Rezultatas.
         return SearchResult(
             items=items,
-            dalinis_rezultatas=len(items) < limit,
-            labiausiai_ribojes_filtras=self._most_restricting_filter(pool),
+            is_partial=len(items) < limit,
+            most_restricting_filter=self._most_restricting_filter(pool),
             removal_counts={
                 "duplicates": removed_duplicates,
                 "artist_limit": removed_artist,
@@ -167,7 +167,7 @@ class SearchService:
         """
         if not self._repo.remove_track(tenant_id, song_id):
             raise TimbreError(
-                ErrorCode.DAINA_NERASTA,
+                ErrorCode.TRACK_NOT_FOUND,
                 f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra",
             )
 
@@ -184,10 +184,10 @@ class SearchService:
         """
         found = self._repo.find_by_title_artist(tenant_id, title, artist)
         if not found:
-            kas = f"{title!r}" if artist is None else f"{title!r} ({artist})"
+            song = f"{title!r}" if artist is None else f"{title!r} ({artist})"
             raise TimbreError(
-                ErrorCode.DAINA_NERASTA,
-                f"dainos {kas} kliento {tenant_id!r} kataloge nėra",
+                ErrorCode.TRACK_NOT_FOUND,
+                f"dainos {song} kliento {tenant_id!r} kataloge nėra",
             )
         return found
 
@@ -195,7 +195,7 @@ class SearchService:
     def _validate_filters(filters: FilterSpec, limit: int, artist_limit: int) -> None:
         if limit <= 0:
             raise TimbreError(
-                ErrorCode.NETINKAMAS_FILTRAS,
+                ErrorCode.INVALID_FILTER,
                 f"rezultatų kiekis turi būti didesnis už nulį, gauta {limit}",
             )
         # Be šios patikros `--artist-limit 0` tyliai grąžintų tuščią sąrašą:
@@ -203,7 +203,7 @@ class SearchService:
         # kodėl nieko nerado.
         if artist_limit <= 0:
             raise TimbreError(
-                ErrorCode.NETINKAMAS_FILTRAS,
+                ErrorCode.INVALID_FILTER,
                 f"dainų iš to paties atlikėjo turi būti bent viena, gauta {artist_limit}",
             )
         if (
@@ -212,7 +212,7 @@ class SearchService:
             and filters.bpm_min > filters.bpm_max
         ):
             raise TimbreError(
-                ErrorCode.NETINKAMAS_FILTRAS,
+                ErrorCode.INVALID_FILTER,
                 f"tempo intervalas tuščias: {filters.bpm_min} > {filters.bpm_max}",
             )
 

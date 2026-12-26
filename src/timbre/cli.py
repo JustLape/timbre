@@ -53,7 +53,7 @@ def parse_weights(text: str) -> dict[str, float]:
             continue
         if "=" not in part:
             raise TimbreError(
-                ErrorCode.NETINKAMAS_SVORIS,
+                ErrorCode.INVALID_WEIGHT,
                 f"netinkamas svorio įrašas {part!r}; formatas: vardas=skaičius",
             )
         name, _, value = part.partition("=")
@@ -61,11 +61,11 @@ def parse_weights(text: str) -> dict[str, float]:
             weights[name.strip()] = float(value.strip())
         except ValueError:
             raise TimbreError(
-                ErrorCode.NETINKAMAS_SVORIS,
+                ErrorCode.INVALID_WEIGHT,
                 f"svoris {name.strip()!r} nėra skaičius: {value.strip()!r}",
             ) from None
     if not weights:
-        raise TimbreError(ErrorCode.NETINKAMAS_SVORIS, "svorių sąrašas tuščias")
+        raise TimbreError(ErrorCode.INVALID_WEIGHT, "svorių sąrašas tuščias")
     return weights
 
 
@@ -78,9 +78,9 @@ def build_parser() -> argparse.ArgumentParser:
     # prisijungęs žmogus žino savo įkeltos dainos id, o atėjęs su nuoroda
     # težino pavadinimą ir atlikėją. Grupė yra `required`, tad vieną iš dviejų
     # nurodyti privaloma, o abu kartu argparse atmeta pats.
-    kas = parser.add_mutually_exclusive_group(required=True)
-    kas.add_argument("--song-id", help="užklausos dainos id")
-    kas.add_argument("--title", help="užklausos dainos pavadinimas")
+    song = parser.add_mutually_exclusive_group(required=True)
+    song.add_argument("--song-id", help="užklausos dainos id")
+    song.add_argument("--title", help="užklausos dainos pavadinimas")
     parser.add_argument("--artist", default=None, help="atlikėjas, tikslinantis --title")
     parser.add_argument(
         "--tenant", required=True, help="kliento id, pvz. t-77; bendras katalogas — bendras"
@@ -136,8 +136,8 @@ def format_table(result: SearchResult) -> str:
     if not result.items:
         lines.append("    (nė vienos dainos neatitiko užklausos)")
 
-    if result.dalinis_rezultatas:
-        restricting = result.labiausiai_ribojes_filtras
+    if result.is_partial:
+        restricting = result.most_restricting_filter
         if restricting is not None:
             name = FILTER_NAMES.get(restricting, restricting)
             lines.append(f"\nRezultatų mažiau nei prašyta; labiausiai apribojo filtras: {name}")
@@ -172,7 +172,7 @@ def format_json(result: SearchResult) -> str:
             }
             for item in result.items
         ],
-        "dalinis_rezultatas": result.dalinis_rezultatas,
+        "dalinis_rezultatas": result.is_partial,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 

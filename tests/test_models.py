@@ -13,20 +13,20 @@ import pytest
 from timbre.domain.constants import VECTOR_DIM
 from timbre.domain.models import Features
 
-GERAS_VEKTORIUS = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
+VALID_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
 
 
-def make(**pakeitimai):
-    laukai = {
-        "vector": GERAS_VEKTORIUS,
+def make(**changes):
+    fields = {
+        "vector": VALID_VECTOR,
         "bpm": 124.0,
         "key": "8A",
         "key_confidence": 0.81,
         "loudness_lufs": -8.2,
         "moods": {"instrumentinė": 0.93},
     }
-    laukai.update(pakeitimai)
-    return Features(**laukai)
+    fields.update(changes)
+    return Features(**fields)
 
 
 def test_teisingi_pozymiai_sukuriami():
@@ -47,20 +47,20 @@ def test_per_trumpas_vektorius_kelia_value_error():
 def test_nan_vektoriuje_kelia_value_error():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
-        make(vector=(float("nan"), *GERAS_VEKTORIUS[1:]))
+        make(vector=(float("nan"), *VALID_VECTOR[1:]))
 
 
 def test_begalybe_vektoriuje_kelia_value_error():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
-        make(vector=(float("inf"), *GERAS_VEKTORIUS[1:]))
+        make(vector=(float("inf"), *VALID_VECTOR[1:]))
 
 
-@pytest.mark.parametrize("bloga_reiksme", [-0.1, 1.5])
-def test_pasitikejimas_uz_intervalo_kelia_value_error(bloga_reiksme):
+@pytest.mark.parametrize("bad_value", [-0.1, 1.5])
+def test_pasitikejimas_uz_intervalo_kelia_value_error(bad_value):
     # Act & Assert
     with pytest.raises(ValueError, match="key_confidence"):
-        make(key_confidence=bloga_reiksme)
+        make(key_confidence=bad_value)
 
 
 def test_pasitikejimo_kraštines_reiksmes_leidziamos():
@@ -78,9 +78,9 @@ def test_vektoriaus_ilgis_tikrinamas_pries_reiksmes():
 
 def test_begalybes_patikra_apima_visas_pozicijas():
     # Arrange — bloga reikšmė ne pirmoje vietoje
-    blogas = list(GERAS_VEKTORIUS)
-    blogas[200] = math.inf
+    bad = list(VALID_VECTOR)
+    bad[200] = math.inf
 
     # Act & Assert
     with pytest.raises(ValueError, match="200"):
-        make(vector=tuple(blogas))
+        make(vector=tuple(bad))

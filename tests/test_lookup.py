@@ -70,7 +70,7 @@ def test_netinkamas_atlikejas_dainos_neranda(catalog_with_two_accounts):
             title="Bendra daina 0",
             artist="Kazkas Kitas",
         )
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 def test_nerastas_pavadinimas_kelia_daina_nerasta(catalog_with_two_accounts):
@@ -80,7 +80,7 @@ def test_nerastas_pavadinimas_kelia_daina_nerasta(catalog_with_two_accounts):
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         service.find_song(tenant_id=SHARED_CATALOG, title="Tokios dainos nera")
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 def test_vienodi_pavadinimai_grazinami_visi():
@@ -108,7 +108,7 @@ def test_svetimos_paskyros_daina_nerandama_pagal_pavadinima(catalog_with_two_acc
     # Act & Assert — t-77 žino pavadinimą, bet jam tos dainos nėra
     with pytest.raises(TimbreError) as info:
         service.find_song(tenant_id="t-77", title="Tik t-88 daina")
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 def test_savo_ikelta_daina_randama_pagal_pavadinima(catalog_with_two_accounts):

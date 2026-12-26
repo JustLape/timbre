@@ -32,7 +32,7 @@ def test_per_siauras_filtras_grazina_dalini_rezultata(filter_catalog_tracks):
 
     # Assert — ne klaida ir ne tuščias sąrašas
     assert len(result.items) == 4
-    assert result.dalinis_rezultatas is True
+    assert result.is_partial is True
 
 
 def test_dalinis_rezultatas_nurodo_labiausiai_ribojusi_filtra(filter_catalog_tracks):
@@ -48,7 +48,7 @@ def test_dalinis_rezultatas_nurodo_labiausiai_ribojusi_filtra(filter_catalog_tra
     )
 
     # Assert
-    assert result.labiausiai_ribojes_filtras == "bpm"
+    assert result.most_restricting_filter == "bpm"
 
 
 def test_dublikatu_salinimas_nenurodo_ribojusio_filtro(document_query, document_candidates):
@@ -59,8 +59,8 @@ def test_dublikatu_salinimas_nenurodo_ribojusio_filtro(document_query, document_
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
-    assert result.dalinis_rezultatas is True
-    assert result.labiausiai_ribojes_filtras is None
+    assert result.is_partial is True
+    assert result.most_restricting_filter is None
 
 
 def test_nerastos_dainos_uzklausa_kelia_daina_nerasta(document_query, document_candidates):
@@ -70,7 +70,7 @@ def test_nerastos_dainos_uzklausa_kelia_daina_nerasta(document_query, document_c
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         service.search(tenant_id="t-77", song_id="nera-tokios", filters=FilterSpec(), limit=10)
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus(document_query, document_candidates):
@@ -169,7 +169,7 @@ def test_nulinis_rezultatu_kiekis_kelia_netinkamas_filtras(filter_catalog_tracks
         make_service(filter_catalog_tracks).search(
             tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=0
         )
-    assert info.value.code is ErrorCode.NETINKAMAS_FILTRAS
+    assert info.value.code is ErrorCode.INVALID_FILTER
 
 
 def test_apverstas_tempo_intervalas_kelia_netinkamas_filtras(filter_catalog_tracks):
@@ -181,7 +181,7 @@ def test_apverstas_tempo_intervalas_kelia_netinkamas_filtras(filter_catalog_trac
             filters=FilterSpec(bpm_min=130.0, bpm_max=118.0),
             limit=10,
         )
-    assert info.value.code is ErrorCode.NETINKAMAS_FILTRAS
+    assert info.value.code is ErrorCode.INVALID_FILTER
 
 
 def test_nulinis_atlikejo_limitas_kelia_netinkamas_filtras(filter_catalog_tracks):
@@ -195,7 +195,7 @@ def test_nulinis_atlikejo_limitas_kelia_netinkamas_filtras(filter_catalog_tracks
             limit=10,
             artist_limit=0,
         )
-    assert info.value.code is ErrorCode.NETINKAMAS_FILTRAS
+    assert info.value.code is ErrorCode.INVALID_FILTER
 
 
 def test_pasalinimo_skaitikliai_tikrai_skaiciuoja(document_query, document_candidates):
@@ -258,4 +258,4 @@ def test_abu_filtrai_atmete_ta_pati_rinkini_vis_tiek_nurodo_filtra():
 
     # Assert
     assert len(result.items) == 2
-    assert result.labiausiai_ribojes_filtras is not None
+    assert result.most_restricting_filter is not None

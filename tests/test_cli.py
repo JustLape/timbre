@@ -34,21 +34,21 @@ def test_svoris_be_lygybes_kelia_netinkamas_svoris():
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         parse_weights("blogai")
-    assert info.value.code is ErrorCode.NETINKAMAS_SVORIS
+    assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
 def test_ne_skaicius_kelia_netinkamas_svoris():
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         parse_weights("vector=daug")
-    assert info.value.code is ErrorCode.NETINKAMAS_SVORIS
+    assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
 def test_tuscias_svoriu_sarasas_kelia_netinkamas_svoris():
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         parse_weights(",,")
-    assert info.value.code is ErrorCode.NETINKAMAS_SVORIS
+    assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
 def test_song_id_ir_tenant_yra_privalomi():

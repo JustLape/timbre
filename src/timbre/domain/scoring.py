@@ -223,17 +223,17 @@ def validate_weights(
         if name not in strategies:
             known = ", ".join(sorted(strategies))
             raise TimbreError(
-                ErrorCode.NETINKAMAS_SVORIS,
+                ErrorCode.INVALID_WEIGHT,
                 f"nežinomas kriterijus {name!r}; galimi: {known}",
             )
         if not 0.0 <= weight <= 1.0:
             raise TimbreError(
-                ErrorCode.NETINKAMAS_SVORIS,
+                ErrorCode.INVALID_WEIGHT,
                 f"svoris {name!r} = {weight}, leistina tik [0; 1]",
             )
     if sum(weights.values()) == 0.0:
         raise TimbreError(
-            ErrorCode.NULINIAI_SVORIAI,
+            ErrorCode.ZERO_WEIGHTS,
             "svorių suma lygi nuliui, eilė būtų atsitiktinė",
         )
 

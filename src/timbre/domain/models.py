@@ -85,6 +85,6 @@ class ResultItem:
 @dataclass(frozen=True)
 class SearchResult:
     items: list[ResultItem]
-    dalinis_rezultatas: bool
-    labiausiai_ribojes_filtras: str | None = None
+    is_partial: bool
+    most_restricting_filter: str | None = None
     removal_counts: dict[str, int] = field(default_factory=dict)

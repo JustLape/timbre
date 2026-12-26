@@ -236,7 +236,7 @@ def test_svoris_uz_intervalo_kelia_netinkamas_svoris():
     for weights in (too_low, too_high):
         with pytest.raises(TimbreError) as info:
             validate_weights(weights, DEFAULT_STRATEGIES)
-        assert info.value.code is ErrorCode.NETINKAMAS_SVORIS
+        assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
 def test_nezinomas_kriterijaus_vardas_kelia_netinkamas_svoris():
@@ -246,7 +246,7 @@ def test_nezinomas_kriterijaus_vardas_kelia_netinkamas_svoris():
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         validate_weights(weights, DEFAULT_STRATEGIES)
-    assert info.value.code is ErrorCode.NETINKAMAS_SVORIS
+    assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
 def test_nuliniu_svoriu_suma_kelia_nuliniai_svoriai():
@@ -256,7 +256,7 @@ def test_nuliniu_svoriu_suma_kelia_nuliniai_svoriai():
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         validate_weights(weights, DEFAULT_STRATEGIES)
-    assert info.value.code is ErrorCode.NULINIAI_SVORIAI
+    assert info.value.code is ErrorCode.ZERO_WEIGHTS
 
 
 def test_visi_kriteriju_balai_intervale_nuo_nulio_iki_vieno():

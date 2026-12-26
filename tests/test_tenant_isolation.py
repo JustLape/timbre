@@ -84,7 +84,7 @@ def test_kito_kliento_daina_nerandama_pagal_song_id(catalog_with_two_accounts):
     # Act & Assert — t-77 žino svetimą id, bet jam tos dainos nėra
     with pytest.raises(TimbreError) as info:
         service.search(tenant_id="t-77", song_id="s-999", filters=FilterSpec(), limit=10)
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 def test_tenant_id_yra_privalomas_argumentas(catalog_with_two_accounts):
@@ -104,7 +104,7 @@ def test_kito_kliento_dainos_negalima_pasalinti(catalog_with_two_accounts):
     # Act & Assert — t-77 bando pašalinti svetimą dainą
     with pytest.raises(TimbreError) as info:
         service.remove(tenant_id="t-77", song_id="s-999")
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
     # Ir svarbiausia: t-88 daina tikrai liko kataloge
     assert catalog.get_track("t-88", "s-999") is not None
@@ -118,7 +118,7 @@ def test_bendro_katalogo_dainos_negalima_pasalinti(catalog_with_two_accounts):
     # Act & Assert — matyti ir keisti yra du skirtingi dalykai
     with pytest.raises(TimbreError) as info:
         service.remove(tenant_id="t-77", song_id="s-900")
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
     assert catalog.get_track("t-77", "s-900") is not None
 
 
@@ -130,7 +130,7 @@ def test_bendro_katalogo_nepasalina_net_neprisijunges(catalog_with_two_accounts)
     # Act & Assert
     with pytest.raises(TimbreError) as info:
         service.remove(tenant_id=SHARED_CATALOG, song_id="s-900")
-    assert info.value.code is ErrorCode.DAINA_NERASTA
+    assert info.value.code is ErrorCode.TRACK_NOT_FOUND
     assert catalog.get_track(SHARED_CATALOG, "s-900") is not None
 
 
