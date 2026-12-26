@@ -45,13 +45,14 @@ def parse_weights(text: str) -> dict[str, float]:
                 ErrorCode.INVALID_WEIGHT,
                 f"netinkamas svorio įrašas {part!r}; formatas: vardas=skaičius",
             )
-        name, _, value = part.partition("=")
+        name, value = (side.strip() for side in part.split("=", 1))
+        if name in weights:
+            raise TimbreError(ErrorCode.INVALID_WEIGHT, f"svoris {name!r} nurodytas du kartus")
         try:
-            weights[name.strip()] = float(value.strip())
+            weights[name] = float(value)
         except ValueError:
             raise TimbreError(
-                ErrorCode.INVALID_WEIGHT,
-                f"svoris {name.strip()!r} nėra skaičius: {value.strip()!r}",
+                ErrorCode.INVALID_WEIGHT, f"svoris {name!r} nėra skaičius: {value!r}"
             ) from None
     if not weights:
         raise TimbreError(ErrorCode.INVALID_WEIGHT, "svorių sąrašas tuščias")

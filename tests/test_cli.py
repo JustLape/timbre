@@ -66,6 +66,7 @@ def test_empty_list_of_weights_is_an_invalid_weight():
     [
         ("vector", "netinkamas svorio įrašas 'vector'; formatas: vardas=skaičius"),
         ("vector=0.7,tempo=many", "svoris 'tempo' nėra skaičius: 'many'"),
+        ("vector=0.7,vector=0.1", "svoris 'vector' nurodytas du kartus"),
         (",,", "svorių sąrašas tuščias"),
     ],
 )

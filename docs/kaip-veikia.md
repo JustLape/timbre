@@ -436,7 +436,7 @@ Išėjimo kodas 0 reiškia, kad pavyko, 1 – kad užklausos įvykdyti nepavyko,
 Taisyklė viena: ko programa negali įvykdyti, to nenutyli.
 
 - `--artist-limit 0` yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
-- `--weights ""` yra klaida, o ne numatytieji svoriai.
+- `--weights ""` yra klaida, o ne numatytieji svoriai. Du kartus nurodytas svoris – taip pat: nežinia, kurio norėta.
 - `--artist` be `--title` ir `--json` su `--remove` nieko nedarytų, todėl atmetami.
 - Argumentą reikia parašyti visą. Anksčiau `--r` būdavo suprantamas kaip `--remove`, ir viena raidė galėjo ištrinti dainą.
 
@@ -585,7 +585,7 @@ pasikeitė kode, rašoma tik čia.
 |---|---|---|
 | Kai pavadinimas tinka kelioms dainoms, žinutė prasideda kodu `KELIOS_DAINOS` | tai buvo vienintelė klaida be kodo | `test_songs_with_the_same_title_are_listed_to_choose_from` faile `tests/test_cli.py` |
 | Šalinant bendrą dainą pasakoma, kad bendras katalogas tik skaitomas | programa sakydavo, kad tokios dainos nėra, nors ką tik ją rodė | `--song-id t-0000 --tenant bendras --remove` |
-| Argumentas, kuris nieko nedarytų, atmetamas: `--bpm-min nan`, `--weights ""`, `--artist` be `--title`, `--json` su `--remove`, sutrumpintas `--r` | programa juos tyliai priimdavo ir darydavo ne tai, ko prašyta | paleisk `python -m timbre --song-id t-0000 --tenant bendras --bpm-min nan` |
+| Argumentas, kuris nieko nedarytų, atmetamas: `--bpm-min nan`, `--weights ""`, tas pats svoris du kartus, `--artist` be `--title`, `--json` su `--remove`, sutrumpintas `--r` | programa juos tyliai priimdavo ir darydavo ne tai, ko prašyta | paleisk `python -m timbre --song-id t-0000 --tenant bendras --bpm-min nan` |
 | Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 
 ### Dainų katalogas
