@@ -358,10 +358,10 @@ dainų sąrašą. Atsakyme jos nemato net savininkas.
 ### Dainą nusako ne vien id
 
 **Kas daroma.** Daina atpažįstama iš poros: kieno ji ir koks jos id. Jei įkėlei dainą su tokiu pačiu id, kokį turi bendro katalogo daina,
-`--song-id` ras tavąją, o bendroji galės būti atsakyme.
+ir `--song-id`, ir `--title` ras tik tavąją, o bendroji galės būti atsakyme.
 
 **Kodėl.** Klientas nežino, kokie id kitur jau užimti. Lyginant vien id, būdavo imama ta daina, kuri faile įrašyta pirma, o kita dingdavo
-ir iš atsakymo.
+ir iš atsakymo. O jei `--title` rastų paslėptą bendrą dainą, jos id nuvestų į tavąją, ir `--remove` ištrintų ne tą.
 
 **Ribinis atvejis.** Jei tas pats savininkas turi dvi dainas vienodu id, antroji praleidžiama ir parašoma kodėl.
 

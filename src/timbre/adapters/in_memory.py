@@ -51,8 +51,17 @@ class InMemoryCatalog:
         self._tracks: list[Track] = list(tracks)
 
     def _readable(self, tenant_id: str) -> list[Track]:
-        """Songs to search by: the shared ones and the tenant's own."""
-        return [track for track in self._tracks if is_readable(track.tenant_id, tenant_id)]
+        """Songs to search by: the shared ones and the tenant's own.
+
+        If two have the same id, the own one hides the shared one, so an id always means one song.
+        """
+        own = {track.song_id for track in self._tracks if track.tenant_id == tenant_id}
+        return [
+            track
+            for track in self._tracks
+            if is_readable(track.tenant_id, tenant_id)
+            and (track.tenant_id == tenant_id or track.song_id not in own)
+        ]
 
     def _searchable(self) -> list[Track]:
         """Songs that can be results: only the shared ones.
@@ -71,9 +80,8 @@ class InMemoryCatalog:
         return [track for track in self._tracks if track.tenant_id == tenant_id]
 
     def get_track(self, tenant_id: str, song_id: str) -> Track | None:
-        found = [track for track in self._readable(tenant_id) if track.song_id == song_id]
-        # False comes before True, so the tenant's own song wins over a shared one.
-        return min(found, key=lambda track: track.tenant_id == SHARED_CATALOG, default=None)
+        found = (track for track in self._readable(tenant_id) if track.song_id == song_id)
+        return next(found, None)
 
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
