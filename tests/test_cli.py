@@ -158,6 +158,24 @@ def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
     ]
 
 
+@pytest.mark.parametrize(
+    ("skipped", "lines", "last_line"), [(10, 11, "  s-09 – "), (12, 12, "  … ir dar 2")]
+)
+def test_long_list_of_skipped_songs_is_cut(tmp_path, capsys, skipped, lines, last_line):
+    # Arrange: for example, the whole file was made by a model that the program does not know
+    entries = [make_entry(f"s-{i:02}", vector=[1.0]) for i in range(skipped)]
+    path = write_catalog(tmp_path, [make_entry("q"), *entries])
+
+    # Act
+    main(["--song-id", "q", "--tenant", "t-77", "--catalog", str(path)])
+
+    # Assert: the number of songs, then ten of them, then how many are not shown
+    printed = capsys.readouterr().err.splitlines()
+    assert printed[0].endswith(f": {skipped}")
+    assert len(printed) == lines
+    assert printed[-1].startswith(last_line)
+
+
 def test_filters_reach_the_search(tmp_path, capsys):
     # Arrange: every song but the last one fails exactly one filter
     changes = {

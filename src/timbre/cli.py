@@ -22,6 +22,8 @@ from .domain.scoring import DEFAULT_WEIGHTS
 # Names of the filters as the user sees them.
 FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės", "key": "tonacija"}
 
+SHOWN_SKIPPED_SONGS = 10  # a longer list would push the results off the screen
+
 
 def _use_utf8_output() -> None:
     """Without this, printing a Lithuanian letter crashes in many Windows consoles."""
@@ -177,8 +179,10 @@ def _print_skipped(repo: JsonCatalogRepository, tenant_id: str) -> None:
     songs = repo.skipped_for(tenant_id)
     if songs:
         print(f"Pastaba: praleista dainų, kurių duomenys netinkami: {len(songs)}", file=sys.stderr)
-        for song in songs:
+        for song in songs[:SHOWN_SKIPPED_SONGS]:
             print(f"  {song.song_id} – {song.reason}", file=sys.stderr)
+        if len(songs) > SHOWN_SKIPPED_SONGS:
+            print(f"  … ir dar {len(songs) - SHOWN_SKIPPED_SONGS}", file=sys.stderr)
     if repo.skipped_without_owner:
         print(
             f"Pastaba: praleista dainų, kurių savininkas nenurodytas: {repo.skipped_without_owner}",

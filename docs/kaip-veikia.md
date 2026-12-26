@@ -499,7 +499,7 @@ liktų sveikas.
 ### Bloga daina praleidžiama, o ne sustabdo programą
 
 **Kas daroma.** Skaitant dainą tikrinama, ar yra visi privalomi laukai ir ar tinka jos skaičiai. Netinkama daina į paiešką nepatenka, o
-programa parašo jos id ir priežastį.
+programa parašo jos id ir priežastį. Jei tokių daugiau nei dešimt, parodo pirmas dešimt ir kiek dar liko.
 
 | Skaičius | Kada tinka |
 |---|---|
