@@ -35,7 +35,7 @@ Balas yra skaičius nuo 0 iki 1. Jį sudaro penki palyginimai, **kriterijai**, i
 | Kas | Kur gimsta | Kur guli | Kas skaito | Kas keičia |
 |---|---|---|---|---|
 | Dainos ir jų skaičiai | `scripts/seed_catalog.py` (sugalvoti, ne iš garso) | `data/catalog.json` | `adapters/json_catalog.py` | generatorius ir `--remove` |
-| Numatytieji svoriai | I etapo dokumentas | `domain/constants.py` | 1 ir 6 žingsniai | `--weights`, tik tai paieškai |
+| Numatytieji svoriai | I etapo dokumentas | `domain/scoring.py`, lentelė `DEFAULT_CRITERIA` | 1 ir 6 žingsniai | `--weights`, tik tai paieškai |
 | Kandidatų tarpusavio panašumai | 5 žingsnis | atmintyje, kol vyksta paieška | 7 žingsnis | niekas |
 | Balai ir paaiškinimai | 6 ir 8 žingsniai | atsakyme | `cli.py` | niekas |
 
@@ -50,7 +50,7 @@ dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisy
 | kriterijaus formulę | balai, eilė, dalis paaiškinimų, šešių dokumento balų testas | kandidatai, katalogas |
 | dublių, atlikėjo ar įvairovės taisyklę | kurios dainos lieka ir kokia jų eilė | balai, kandidatai |
 | kandidatų kiekį (200) | kandidatai, todėl ir sąrašas | kiekvienos dainos balas |
-| pridedi kriterijų | `domain/scoring.py`: klasė ir įrašas sąraše; `domain/constants.py`: svoris; `domain/messages.py`: pavadinimas | bendro balo formulė, atranka, `cli.py` |
+| pridedi kriterijų | `domain/scoring.py`: klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; balai, eilė | kiti kriterijai, bendro balo formulė, atranka, `cli.py` |
 | pridedi filtrą | `domain/models.py:FilterSpec`, `adapters/in_memory.py`, `cli.py` | balai, atranka |
 | katalogo formą | generatorius, `adapters/json_catalog.py`, [data/CONTEXT.md](data/CONTEXT.md) | `domain/`, `app/` |
 | saugyklą (JSON į duomenų bazę) | naujas failas aplanke `adapters/`, viena eilutė `cli.py` | `domain/`, `app/` |

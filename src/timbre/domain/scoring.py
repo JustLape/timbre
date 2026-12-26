@@ -137,16 +137,16 @@ class MoodCriterion:
         return 1.0 - total / len(shared)
 
 
-DEFAULT_STRATEGIES: dict[str, CriterionStrategy] = {
-    strategy.name: strategy
-    for strategy in (
-        VectorCriterion(),
-        TempoCriterion(),
-        KeyCriterion(),
-        LoudnessCriterion(),
-        MoodCriterion(),
-    )
-}
+# Every criterion and its default weight. A new criterion needs its class and one line here.
+DEFAULT_CRITERIA: tuple[tuple[CriterionStrategy, float], ...] = (
+    (VectorCriterion(), 0.70),
+    (TempoCriterion(), 0.10),
+    (KeyCriterion(), 0.05),
+    (LoudnessCriterion(), 0.05),
+    (MoodCriterion(), 0.10),
+)
+DEFAULT_STRATEGIES = {criterion.name: criterion for criterion, _ in DEFAULT_CRITERIA}
+DEFAULT_WEIGHTS = {criterion.name: weight for criterion, weight in DEFAULT_CRITERIA}
 
 
 def validate_weights(

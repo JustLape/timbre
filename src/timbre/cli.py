@@ -14,7 +14,7 @@ from collections.abc import Sequence
 
 from .adapters.json_catalog import JsonCatalogRepository
 from .app.search_service import SearchService
-from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, DEFAULT_WEIGHTS, POOL_SIZE
+from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, POOL_SIZE
 from .domain.errors import ErrorCode, TimbreError
 from .domain.models import FilterSpec, SearchResult, Track
 
@@ -200,7 +200,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--json tinka tik paieškai, o --remove šalina dainą")
 
     try:
-        weights = dict(DEFAULT_WEIGHTS) if args.weights is None else parse_weights(args.weights)
+        weights = None if args.weights is None else parse_weights(args.weights)
         repo = JsonCatalogRepository(args.catalog)
         service = SearchService(repo)
 

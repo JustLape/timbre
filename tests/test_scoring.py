@@ -14,6 +14,7 @@ from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL, VECTOR_DIM
 from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.models import Features, Track
 from timbre.domain.scoring import (
+    DEFAULT_CRITERIA,
     DEFAULT_STRATEGIES,
     KeyCriterion,
     MoodCriterion,
@@ -318,6 +319,38 @@ def test_total_is_divided_by_the_sum_of_weights():
 
     # Assert
     assert scored.total_score == pytest.approx(1.0, abs=0.001)
+
+
+def test_no_two_criteria_share_a_name():
+    # Arrange: a class copied from another one, with the name forgotten, would replace the first
+    names = [criterion.name for criterion, _ in DEFAULT_CRITERIA]
+
+    # Assert
+    assert len(names) == len(set(names))
+
+
+def test_new_criterion_counts_without_a_change_to_the_code_that_adds_up():
+    # Arrange: a sixth criterion that exists only here
+    class SameKeyLetterCriterion:
+        name = "key_letter"
+
+        def score(self, query: Features, candidate: Features) -> float:
+            return float(query.key[-1:] == candidate.key[-1:])
+
+    query = make_track("Q", "Query", "A", make_features(key="8A"))
+    candidate = make_track("C", "Candidate", "B", make_features(key="8B"))
+
+    # Act
+    scored = score_track(
+        query,
+        candidate,
+        {"tempo": 1.0, "key_letter": 1.0},
+        {**DEFAULT_STRATEGIES, "key_letter": SameKeyLetterCriterion()},
+    )
+
+    # Assert: the tempo gives 1, the new criterion 0
+    assert scored.criterion_scores["key_letter"] == 0.0
+    assert scored.total_score == pytest.approx(0.5)
 
 
 @pytest.mark.stage2

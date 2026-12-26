@@ -21,5 +21,3 @@ MOOD_DARK = "dark"
 # The owner of the public songs. Everyone sees them, and only they can be results. A visitor without
 # an account uses this same id, so no code has to handle "no tenant".
 SHARED_CATALOG = "bendras"
-
-DEFAULT_WEIGHTS = {"vector": 0.70, "tempo": 0.10, "key": 0.05, "loudness": 0.05, "mood": 0.10}

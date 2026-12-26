@@ -11,7 +11,6 @@ from ..domain import messages
 from ..domain.constants import (
     DEFAULT_ARTIST_LIMIT,
     DEFAULT_LIMIT,
-    DEFAULT_WEIGHTS,
     POOL_SIZE,
 )
 from ..domain.errors import ErrorCode, TimbreError
@@ -25,7 +24,7 @@ from ..domain.models import (
 )
 from ..domain.scoring import (
     DEFAULT_STRATEGIES,
-    CriterionStrategy,
+    DEFAULT_WEIGHTS,
     cosine,
     score_all,
     validate_weights,
@@ -40,13 +39,8 @@ from ..ports.repository import CatalogRepository
 
 
 class SearchService:
-    def __init__(
-        self,
-        repo: CatalogRepository,
-        strategies: Mapping[str, CriterionStrategy] | None = None,
-    ) -> None:
+    def __init__(self, repo: CatalogRepository) -> None:
         self._repo = repo
-        self._strategies = strategies if strategies is not None else DEFAULT_STRATEGIES
 
     def search(
         self,
@@ -62,10 +56,10 @@ class SearchService:
 
         The request is checked first: if it is wrong, there is no point in reading the catalog.
         """
-        effective_weights = dict(DEFAULT_WEIGHTS if weights is None else weights)
-
         # 1. Check the weights.
-        validate_weights(effective_weights, self._strategies)
+        if weights is None:
+            weights = DEFAULT_WEIGHTS
+        validate_weights(weights, DEFAULT_STRATEGIES)
 
         # 2. Check the filters and limits.
         self._validate_filters(filters, limit, artist_limit)
@@ -86,7 +80,7 @@ class SearchService:
         pairwise = self._compute_pairwise(pool.candidates)
 
         # 6. Score and sort. The id decides between equal scores, so the order never varies.
-        scored = score_all(query, pool.candidates, effective_weights, self._strategies)
+        scored = score_all(query, pool.candidates, weights, DEFAULT_STRATEGIES)
         scored.sort(key=lambda item: (-item.total_score, item.track.song_id))
 
         # 7. Choose: duplicates, artist limit, diversity.

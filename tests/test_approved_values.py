@@ -14,6 +14,7 @@ from timbre.cli import build_parser, format_json
 from timbre.domain import constants
 from timbre.domain.errors import ErrorCode
 from timbre.domain.models import ResultItem, SearchResult
+from timbre.domain.scoring import DEFAULT_WEIGHTS
 
 
 @pytest.mark.parametrize(
@@ -40,7 +41,7 @@ def test_constant_is_the_one_in_the_document(name, approved):
 @pytest.mark.parametrize(("criterion", "approved"), DOCUMENT_WEIGHTS.items())
 def test_default_weight_is_the_one_in_the_document(criterion, approved):
     # Assert: a new criterion may be added, these five keep their weights
-    assert constants.DEFAULT_WEIGHTS[criterion] == approved
+    assert DEFAULT_WEIGHTS[criterion] == approved
 
 
 @pytest.mark.parametrize(

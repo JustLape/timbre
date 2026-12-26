@@ -162,15 +162,21 @@ skirtumas 2, tempas duoda 0,895, o garsumas 0,717. Tempo formulė mažą skirtum
 
 ### Kodėl kiekvienas kriterijus yra atskira klasė
 
-**Kas daroma.** Kiekvienas kriterijus turi vardą ir vieną metodą `score`. Bendras balas tik eina per sąrašą `DEFAULT_STRATEGIES` ir
-nežino, kiek kriterijų yra ir ką jie skaičiuoja. Toks sprendimas vadinamas Strategy šablonu.
+**Kas daroma.** Kiekvienas kriterijus turi vardą ir vieną metodą `score`. Bendras balas tik eina per kriterijų sąrašą ir nežino, kiek jų
+yra ir ką jie skaičiuoja. Toks sprendimas vadinamas Strategy šablonu.
 
 **Kodėl.** Kriterijų dar teks pridėti, išmesti ir keisti. Pakeitus vieną, kitų liesti nereikia.
 
-**Ko dabar reikia šeštam kriterijui.** Klasės ir įrašo sąraše `DEFAULT_STRATEGIES`, svorio `domain/constants.py` ir pavadinimo
-`domain/messages.py`. Pamiršus svorį kriterijus suskaičiuojamas, bet eilės nekeičia.
+**Ko reikia šeštam kriterijui.** Jo klasės ir vienos eilutės lentelėje `DEFAULT_CRITERIA`. Toje pačioje eilutėje įrašomas ir svoris, tad jo
+pamiršti neįmanoma:
 
-**Kur kode.** `domain/scoring.py`, sąrašas `DEFAULT_STRATEGIES`.
+```python
+((TempoCriterion(), 0.10),)
+```
+
+Paaiškinimuose kriterijus rodomas savo vardu. Jei nori lietuviško, įrašyk jį į `domain/messages.py`.
+
+**Kur kode.** `domain/scoring.py`, lentelė `DEFAULT_CRITERIA`. Iš jos gaunami `DEFAULT_STRATEGIES` ir `DEFAULT_WEIGHTS`.
 
 ## 3. Atranka
 
@@ -541,6 +547,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Kriterijai ir jų numatytieji svoriai yra vienoje lentelėje, reikšmės tos pačios | svoris gulėjo kitame faile; jį pamiršus naujas kriterijus būdavo suskaičiuojamas, bet nieko nekeisdavo | `domain/scoring.py`, lentelė `DEFAULT_CRITERIA` |
 | Tempas pirma apvalinamas, tik tada rašomas: 123,96 yra „124“ | būdavo „124,0“, nors kitur rašoma „124“ | `test_tempo_has_at_most_one_decimal_and_no_useless_zero` faile `tests/test_explain.py` |
 | Kai pavadinimas tinka kelioms dainoms, žinutė prasideda kodu `KELIOS_DAINOS` | tai buvo vienintelė klaida be kodo | `test_songs_with_the_same_title_are_listed_to_choose_from` faile `tests/test_cli.py` |
 | Šalinant bendrą dainą pasakoma, kad bendras katalogas tik skaitomas | programa sakydavo, kad tokios dainos nėra, nors ką tik ją rodė | `--song-id t-0000 --tenant bendras --remove` |
@@ -568,8 +575,8 @@ pasikeitė kode, rašoma tik čia.
 
 **Klaidų kodų yra šeši, ne keturi** (docs/2, 1 skyrius). `KATALOGO_KLAIDA` programa rodė jau tada, `KELIOS_DAINOS` atsirado vėliau.
 
-**Naujam kriterijui neužtenka klasės ir vieno įrašo** (docs/2, 5 skyrius). Ko dabar reikia iš tikrųjų, parašyta
-[2 skyriuje](#kodėl-kiekvienas-kriterijus-yra-atskira-klasė).
+**Naujam kriterijui neužteko klasės ir vieno įrašo** (docs/2, 5 skyrius): dar reikėjo svorio kitame faile (vėliau pataisyta). Ko reikia
+dabar, parašyta [2 skyriuje](#kodėl-kiekvienas-kriterijus-yra-atskira-klasė).
 
 **Savą ašį turi tik šešios dokumento dainos** (docs/2, 9 skyriaus 3 punktas). Kitoms vektoriaus kryptis parenkama atsitiktinai
 ([8 skyrius](#kaip-sugalvoti-vektoriai)).
