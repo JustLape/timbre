@@ -12,7 +12,7 @@ __pycache__/
 .env
 
 # Privatus darbo kontekstas, ne projekto dalis
-CLAUDE.md
+CLAUDE.local.md
 KONTEKSTAS.md
 2-etapas-specifikacija.md
 

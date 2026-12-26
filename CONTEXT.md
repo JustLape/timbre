@@ -1,0 +1,58 @@
+# Visa sistema viename ekrane
+
+Paduodi vieną dainą, gauni panašiai skambančių sąrašą su paaiškinimais:
+
+```
+tavo daina → 200 panašiausių → balas kiekvienai → be kartojimų → 10 kuo įvairesnių → lentelė su „kodėl“
+```
+
+Toliau trys lentelės: kuo eina daina, kur guli duomenys ir kas pajuda, kai ką nors keiti. Keliai rašomi nuo `src/timbre/`.
+Į „kodėl taip?“ atsako [docs/kaip-veikia.md](docs/kaip-veikia.md).
+
+## 1. Dainos kelias
+
+Programa prasideda `cli.py:main`. Ji perskaito argumentus, atidaro katalogą (`adapters/json_catalog.py`) ir, jei nurodei ne id, o
+dainos pavadinimą, suranda jos id. Toliau `app/search_service.py:search` iš eilės kviečia devynis žingsnius.
+
+| Nr. | Kas vyksta | Kur |
+|---|---|---|
+| 1 | Patikrina **svorius** – kiek kuris kriterijus svarbus. Kiekvienas turi būti nuo 0 iki 1 | `domain/scoring.py:validate_weights` |
+| 2 | Patikrina filtrus ir prašomą kiekį | `app/search_service.py:_validate_filters` |
+| 3 | Randa tavo dainą bendrame kataloge arba tarp tavo įkeltų | `adapters/in_memory.py:get_track` |
+| 4 | Atmeta filtrams netinkančias dainas ir iš likusių paima 200 panašiausių. Tai **kandidatai** | `adapters/in_memory.py:fetch_candidates` |
+| 5 | Palygina kandidatus tarpusavyje. To reikės 7 žingsniui | `app/search_service.py:_compute_pairwise` |
+| 6 | Kiekvienam kandidatui suskaičiuoja **balą** ir surikiuoja nuo geriausio | `domain/scoring.py:score_all` |
+| 7 | Atrenka: išmeta **dublius** (tą pačią dainą kitu vardu), palieka po vieną atlikėjo dainą, renka kuo įvairesnes | `domain/selection.py` |
+| 8 | Parašo, kodėl daina pateko į sąrašą | `domain/explain.py:explain` |
+| 9 | Sudeda atsakymą. Jį lentele arba JSON atspausdina `cli.py` | `domain/models.py:SearchResult` |
+
+**Balas** yra skaičius nuo 0 iki 1. Jį sudaro penki palyginimai, **kriterijai**: vektorius (svoris 0,70), tempas (0,10), nuotaika
+(0,10), tonacija (0,05) ir garsumas (0,05). **Vektorius** yra 256 skaičiai, aprašantys dainos skambesį.
+
+## 2. Duomenys
+
+| Kas | Kur gimsta | Kur guli | Kas skaito | Kas keičia |
+|---|---|---|---|---|
+| Dainos ir jų skaičiai | `scripts/seed_catalog.py` (sugalvoti, ne iš garso) | `data/catalog.json` | `adapters/json_catalog.py` | generatorius ir `--remove` |
+| Numatytieji svoriai | I etapo dokumentas | `domain/constants.py` | 1 ir 6 žingsniai | `--weights`, tik tai paieškai |
+| Kandidatų tarpusavio panašumai | 5 žingsnis | atmintyje, kol vyksta paieška | 7 žingsnis | niekas |
+| Balai ir paaiškinimai | 6 ir 8 žingsniai | atsakyme | `cli.py` | niekas |
+
+Dainos priklauso **bendram katalogui** (`bendras`) arba **klientui**, t. y. paskyrai, pvz. `t-77`. Ieškoti gali pagal bendrą ir savo
+dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisykles laiko `adapters/in_memory.py`.
+
+## 3. Poveikis
+
+| Keiti | Pajuda | Nepajuda |
+|---|---|---|
+| svorius | balai, eilė | kandidatai, šešių dokumento balų testas (jis turi savo svorius) |
+| kriterijaus formulę | balai, eilė, dalis paaiškinimų, šešių dokumento balų testas | kandidatai, katalogas |
+| dublių, atlikėjo ar įvairovės taisyklę | kurios dainos lieka ir kokia jų eilė | balai, kandidatai |
+| kandidatų kiekį (200) | kandidatai, todėl ir sąrašas | kiekvienos dainos balas |
+| pridedi kriterijų | `domain/scoring.py`: klasė ir įrašas sąraše; `domain/constants.py`: svoris; `domain/messages.py`: pavadinimas | bendro balo formulė, atranka, `cli.py` |
+| pridedi filtrą | `domain/models.py:FilterSpec`, `adapters/in_memory.py`, `cli.py` | balai, atranka |
+| katalogo formą | generatorius, `adapters/json_catalog.py`, [data/CONTEXT.md](data/CONTEXT.md) | `domain/`, `app/` |
+| saugyklą (JSON į duomenų bazę) | naujas failas aplanke `adapters/`, viena eilutė `cli.py` | `domain/`, `app/` |
+| naudotojo tekstą | `domain/messages.py` arba `cli.py` ir jį tikrinantis testas | skaičiai |
+
+Pagal ICM šis failas tik rodytų kelią, o čia yra ir turinio. Taip padaryta tyčia: kodo failų vos keliolika, tad vieno ekrano pakanka.
