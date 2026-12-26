@@ -140,9 +140,7 @@ def criterion_score(name: str, score: float) -> str:
 
 def _tempo(value: float) -> str:
     """124.0 -> "124", 123.5 -> "123,5": Lithuanian writes decimals with a comma."""
-    if float(value).is_integer():
-        return str(int(value))
-    return f"{value:.1f}".replace(".", ",")
+    return f"{value:.1f}".removesuffix(".0").replace(".", ",")
 
 
 def _score(value: float) -> str:

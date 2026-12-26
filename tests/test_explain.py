@@ -3,6 +3,7 @@
 import pytest
 
 from tests.conftest import DOCUMENT_WEIGHTS, build_features, build_track
+from timbre.domain import messages
 from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL
 from timbre.domain.explain import explain
 from timbre.domain.scoring import DEFAULT_STRATEGIES, score_track
@@ -79,6 +80,14 @@ def test_close_tempo_is_not_called_doubled():
 
     # Assert
     assert "124 ir 126 BPM" in explanations
+
+
+@pytest.mark.parametrize(
+    ("bpm", "text"), [(124.0, "124"), (123.5, "123,5"), (123.96, "124"), (100.04, "100")]
+)
+def test_tempo_has_at_most_one_decimal_and_no_useless_zero(bpm, text):
+    # Act & Assert
+    assert messages.close_tempo(bpm, 126.0) == f"{text} ir 126 BPM"
 
 
 @pytest.mark.stage2

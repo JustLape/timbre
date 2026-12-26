@@ -106,7 +106,8 @@ kryptimi: 1 – ta pati kryptis, 0 – visai kita.
 
 **Ribiniai atvejai.**
 
-- Kosinusas gali būti ir neigiamas. Tada balas yra 0, nes visi balai turi likti tarp 0 ir 1.
+- Kosinusas gali būti ir neigiamas, o dėl apvalinimo – 1,0000000000000002. Balas tada yra 0 arba 1, nes visi balai turi likti tarp 0
+  ir 1.
 - Vektorius iš vienų nulių krypties neturi, todėl jo kosinusas yra 0. Tai sąžiningiau negu klaida dėl dalybos iš nulio.
 - Dubliams ir įvairovei imamas tas pats kosinusas, bet neapribotas: ten jis nėra balas.
 
@@ -540,6 +541,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Tempas pirma apvalinamas, tik tada rašomas: 123,96 yra „124“ | būdavo „124,0“, nors kitur rašoma „124“ | `test_tempo_has_at_most_one_decimal_and_no_useless_zero` faile `tests/test_explain.py` |
 | Kai pavadinimas tinka kelioms dainoms, žinutė prasideda kodu `KELIOS_DAINOS` | tai buvo vienintelė klaida be kodo | `test_songs_with_the_same_title_are_listed_to_choose_from` faile `tests/test_cli.py` |
 | Šalinant bendrą dainą pasakoma, kad bendras katalogas tik skaitomas | programa sakydavo, kad tokios dainos nėra, nors ką tik ją rodė | `--song-id t-0000 --tenant bendras --remove` |
 | Argumentas, kuris nieko nedarytų, atmetamas: `--bpm-min nan`, `--weights ""`, `--artist` be `--title`, `--json` su `--remove`, sutrumpintas `--r` | programa juos tyliai priimdavo ir darydavo ne tai, ko prašyta | paleisk `python -m timbre --song-id t-0000 --tenant bendras --bpm-min nan` |

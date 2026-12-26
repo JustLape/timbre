@@ -6,6 +6,7 @@ from `conftest.py`, so it can be read on its own.
 """
 
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -17,6 +18,8 @@ from timbre.domain.scoring import (
     KeyCriterion,
     MoodCriterion,
     TempoCriterion,
+    VectorCriterion,
+    cosine,
     score_all,
     score_track,
     validate_weights,
@@ -285,6 +288,19 @@ def test_every_criterion_scores_from_0_to_1():
         for name, strategy in DEFAULT_STRATEGIES.items():
             score = strategy.score(query, candidate)
             assert 0.0 <= score <= 1.0, f"{name} = {score}"
+
+
+def test_vector_score_does_not_exceed_1_because_of_rounding():
+    # Arrange: this vector has length 1, but its cosine with itself comes out as 1.0000000000000002
+    vector = (1 / math.sqrt(3),) * 3 + (0.0,) * (VECTOR_DIM - 3)
+    features = replace(make_features(), vector=vector)
+
+    # Act
+    score = VectorCriterion().score(features, features)
+
+    # Assert
+    assert cosine(vector, vector) > 1.0
+    assert score == 1.0
 
 
 @pytest.mark.stage2

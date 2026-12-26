@@ -77,8 +77,8 @@ class VectorCriterion:
     name = "vector"
 
     def score(self, query: Features, candidate: Features) -> float:
-        # A cosine can be negative, a score cannot.
-        return max(0.0, cosine(query.vector, candidate.vector))
+        # A cosine can be negative, and rounding can put it just above 1. A score can be neither.
+        return min(1.0, max(0.0, cosine(query.vector, candidate.vector)))
 
 
 class TempoCriterion:
