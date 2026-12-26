@@ -1,38 +1,15 @@
-"""Determinuotas katalogo generatorius. Specifikacijos 4 skyrius.
+"""Create `data/catalog.json` with invented songs: `python scripts/seed_catalog.py`.
 
-Paleidimas iš projekto šaknies:
+The numbers come from a fixed seed, so every run writes the same file. They are not measured from
+sound; only the formulas that compare them are real.
 
-    python scripts/seed_catalog.py
+The query points along the first axis. The vector of every other song has two parts, which gives it
+exactly the similarity to the query that it needs:
 
-Determinuotas: naudojamas `random.Random(SEED)`, o ne globalus `random.seed()`;
-jokio laiko, aplinkos ar tinklo. Tas pats paleidimas visada duoda tą patį failą,
-todėl `data/catalog.json` galima commitinti ir dėstytojas, nuklonavęs
-repozitoriją, iš karto turi duomenis.
+    vector = cos * first axis + sin * a direction perpendicular to it
 
-Požymiai čia SUGENERUOTI, o ne išvesti iš tikro garso. Tai sąmoningas II etapo
-supaprastinimas: formulės ir balų skaičiavimas yra tikri ir vykdomi užklausos
-metu, bet vektoriai nėra neuroninio tinklo išvestis. Laukas `feature_set`
-tam ir yra — III etape kataloge galės būti abu rinkiniai.
-
-Šis failas yra vienintelė vieta, kurią reikės pakeisti, kad kataloge atsirastų tikri
-duomenys: `domain/` vektorių negamina, o tik gauna. Patikrinta, kad 256 skaičių
-vektorius susideda iš AcousticBrainz CC0 iškrovų be jokio garso apdorojimo
-(13 `mfcc.mean` + 91 kovariacijos viršutinis trikampis + tie patys 13 ir 91 iš `gfcc`
-= 208, plius 48 spektriniai skaliarai). Užrašyta čia, kad nereikėtų ieškoti iš naujo.
-
-Vektorių konstrukcija ir kodėl būtent tokia
--------------------------------------------
-Užklausos vektorius yra pirmoji bazės ašis q = e0. Kiekvienai kitai dainai
-imama SAVA statmena ašis e_i ir vektorius sudaromas kaip
-
-    c_i = cos_i * q + sin_i * e_i,   sin_i = sqrt(1 - cos_i^2)
-
-Tada cos(q, c_i) = cos_i tiksliai, o cos(c_i, c_j) = cos_i * cos_j.
-
-Sava ašis kiekvienai dainai yra būtina, ne kosmetika. Jei visos dainos
-naudotų tą pačią statmeną ašį, jos gulėtų vienoje plokštumoje ir jų tarpusavio
-kosinusai būtų ~0,99 — tada dublikatų taisyklė (> 0,98) išmestų beveik visus
-kandidatus ir paieška grąžintų tuščią sąrašą.
+Every song has its own perpendicular direction. With a common one, the songs would be almost equal
+to each other and the duplicate rule would remove them all.
 """
 
 import json
@@ -57,9 +34,8 @@ OUTPUT_PATH = PROJECT_ROOT / "data" / "catalog.json"
 
 CAMELOT_KEYS = [f"{number}{letter}" for letter in ("A", "B") for number in range(1, 13)]
 
-# Patvirtinto I etapo dokumento 3 skyriaus rinkinys.
-# song_id, pavadinimas, atlikėjas, kosinusas, bpm, tonacija, pasitikėjimas,
-# LUFS, instrumentinė, tamsi
+# The example of the stage I document: id, title, artist, cosine to the query, bpm, key, key
+# confidence, loudness, instrumental, dark.
 DOCUMENT_TRACKS = (
     ("t-0001", "Nightfield", "Kepler Grove", 0.91, 126.0, "8A", 0.88, -7.5, 0.88, 0.69),
     ("t-0002", "Nightfield (Remix)", "Kepler Grove", 0.90, 126.0, "8A", 0.86, -7.4, 0.87, 0.70),
@@ -72,32 +48,12 @@ DOCUMENT_TRACKS = (
 TENANT_A = "t-77"
 TENANT_B = "t-88"
 
-# Kiek dainų sugeneruoti BENDRAME kataloge. Bendras katalogas yra produkto
-# esmė, todėl jis sąmoningai didelis, o klientų katalogai lieka maži: jie
-# vaizduoja žmogaus įkeltas dainas, o ne biblioteką.
+# Invented songs in the shared catalog. It is large on purpose; the tenants have only a few uploads.
 SHARED_FILLER = 600
 SONGS_PER_ARTIST = 4
 
-# Užpildo kosinusas su užklausa niekada neviršija šios ribos.
-#
-# KĄ ŠI RIBA GARANTUOJA. Dokumento pavyzdyje tie šeši kandidatai yra patys
-# panašiausi kataloge — toks ir buvo pavyzdžio teiginys. Prie 0,55 geriausio
-# užpildo bendras balas yra ~0,61, t. y. žemiau prasčiausio dokumento
-# kandidato K5 „Copper Dust" (0,720). Todėl visi šeši dokumento balai lieka
-# kataloge aukščiausi ir atsikuria tiksliai: 0,945 · 0,908 · 0,900 · 0,883 ·
-# 0,877 · 0,720.
-#
-# KO JI NEGARANTUOJA. Galutinės dokumento EILĖS K1 -> K5 -> K4 didelis
-# katalogas nebeatkuria, ir tai ne klaida, o įvairovės taisyklė, dirbanti taip,
-# kaip aprašyta. Po K1 ir K4 atrinkimo K5 pataisyta vertė yra
-#     0,7 x 0,720 - 0,3 x 0,801 = 0,264,
-# nes K5 yra 0,80 panašus į jau atrinktą K1. Užpildo daina, kurios vektoriaus
-# panašumas mažas, bet tempas ir nuotaika sutampa, gauna panašų balą ir
-# KUR KAS mažesnę baudą, tad aplenkia K5. Su 59 dainomis tokių alternatyvų
-# tiesiog nebuvo, todėl anksčiau K5 patekdavo.
-#
-# Tai geras, o ne blogas rezultatas: būtent taip matyti, kad įvairovės
-# žingsnis realiai ką nors daro.
+# Invented songs are never closer to the query than this. The best of them scores about 0.61, so the
+# six songs of the document (0.72 and more) keep the highest scores.
 FILLER_MAX_COSINE = 0.55
 
 # fmt: off
@@ -108,7 +64,7 @@ ARTISTS_A = (
 )
 ARTISTS_B = ("Studio B Collective", "Ember Rota", "Null Coast", "Saltwire", "Dim Atlas")
 
-# Bendro katalogo atlikėjai sudaromi iš dalių, nes jų reikia pusantro šimto.
+# Two-word names for the 150 artists of the shared catalog.
 ARTIST_FIRST = (
     "Northern", "Paper", "Velvet", "Granite", "Hollow", "Saffron", "Cedar",
     "Lunar", "Harbor", "Ashen", "Tundra", "Opal", "Cinder", "Willow", "Basalt",
@@ -138,9 +94,9 @@ TITLE_PARTS_SECOND = (
 
 
 def unit_vector(cosine_to_query: float, axis: int) -> list[float]:
-    """Vienetinis vektorius, kurio kosinusas su e0 yra cosine_to_query."""
+    """Return a vector of length 1 whose perpendicular part lies on one axis, for exact numbers."""
     if axis <= 0 or axis >= VECTOR_DIM:
-        raise ValueError(f"statmena ašis {axis} netelpa į {VECTOR_DIM} matavimų")
+        raise ValueError(f"axis {axis} does not exist in {VECTOR_DIM} dimensions")
     values = [0.0] * VECTOR_DIM
     values[0] = cosine_to_query
     values[axis] = math.sqrt(max(0.0, 1.0 - cosine_to_query * cosine_to_query))
@@ -148,19 +104,10 @@ def unit_vector(cosine_to_query: float, axis: int) -> list[float]:
 
 
 def random_vector(rng: random.Random, cosine_to_query: float) -> list[float]:
-    """Vienetinis vektorius, kurio kosinusas su e0 yra tiksliai nurodytas.
+    """Return a vector of length 1 whose perpendicular part has a random direction.
 
-    Skiriasi nuo `unit_vector` tuo, kad statmenoji dalis yra ATSITIKTINĖ
-    kryptis, o ne atskira bazės ašis. Tai būtina: ašių yra tik 255, tad ašių
-    būdu daugiau nei 255 dainų sugeneruoti fiziškai neįmanoma, o bendrame
-    kataloge jų reikia šimtų.
-
-    Ar tai saugu dublikatų taisyklei (> 0,98)? Taip. Dviejų tokių dainų
-    tarpusavio kosinusas yra cos_i*cos_j + sin_i*sin_j*r, kur r yra dviejų
-    atsitiktinių krypčių sandauga — jos vidurkis 0, o standartinis nuokrypis
-    1/sqrt(255) = 0,063. Blogiausiu atveju (abu kosinusai lygūs 0,85 ribai,
-    r nukrypęs per keturis nuokrypius) gaunama 0,72 + 0,07 = 0,79, t. y. gerai
-    po riba. Dokumento kandidatai lieka ant ašių, tad jų skaičiai nesikeičia.
+    There are only 255 axes and hundreds of songs. Two random directions are almost perpendicular to
+    each other, so no duplicates appear by chance.
     """
     rest = [rng.gauss(0.0, 1.0) for _ in range(VECTOR_DIM - 1)]
     norm = math.sqrt(sum(value * value for value in rest))
@@ -169,28 +116,25 @@ def random_vector(rng: random.Random, cosine_to_query: float) -> list[float]:
 
 
 def shared_artists(count: int) -> list[str]:
-    """Determinuotas bendro katalogo atlikėjų sąrašas."""
+    """Return the first `count` two-word artist names."""
     names = [f"{first} {second}" for second in ARTIST_SECOND for first in ARTIST_FIRST]
     if count > len(names):
-        raise RuntimeError(f"reikia {count} atlikėjų, o sudaromi tik {len(names)}")
+        raise RuntimeError(f"{count} artists needed, only {len(names)} names available")
     return names[:count]
 
 
 def unique_title(rng: random.Random, used: set[str]) -> str:
-    """Sugeneruoja dar nenaudotą pavadinimą.
+    """Return a title that is not used yet.
 
-    Be unikalumo patikros iš 15x15 dalių traukiant penkias dešimtis kartų
-    atsitiktiniai sutapimai yra beveik neišvengiami, ir tada dublikatų
-    taisyklė išmeta dainas, kurių niekas sąmoningai nepadarė dublikatais —
-    demonstracijoje tai atrodo kaip klaida. Vienintelis sąmoningas dublikatas
-    turi likti „Nightfield (Remix)".
+    Equal titles would be removed as duplicates. The only duplicate made on purpose is "Nightfield
+    (Remix)".
     """
     for _ in range(500):
         title = f"{rng.choice(TITLE_PARTS_FIRST)} {rng.choice(TITLE_PARTS_SECOND)}"
         if title not in used:
             used.add(title)
             return title
-    raise RuntimeError("nepavyko sugeneruoti unikalaus pavadinimo")
+    raise RuntimeError("no unused title found")
 
 
 def make_entry(
@@ -234,11 +178,10 @@ def make_filler(
     used_titles: set[str],
     in_demo_window: bool,
 ) -> dict:
-    """Viena užpildo daina su atsitiktine, bet determinuota kryptimi.
+    """Return one invented song.
 
-    `in_demo_window` dainą sąmoningai įstato į demonstracijos langą (tempas
-    118–130, instrumentinė), kad po atlikėjo limito 1 tikrai susidarytų pilnas
-    dešimtukas iš skirtingų atlikėjų.
+    A song `in_demo_window` is instrumental and has a tempo from 118 to 130. Every artist has one,
+    so a search with these filters finds ten songs by different artists.
     """
     bpm = rng.uniform(118.0, 130.0) if in_demo_window else rng.uniform(60.0, 180.0)
     instrumental = rng.uniform(0.6, 1.0) if in_demo_window else rng.uniform(0.0, 1.0)
@@ -262,27 +205,16 @@ def make_filler(
 
 
 def build_catalog() -> dict:
-    """Sudaro katalogą iš trijų dalių: bendro katalogo ir dviejų paskyrų.
+    """Return the shared catalog and the uploads of two tenants.
 
-    Dalijimas atitinka matomumo taisyklę (`adapters/in_memory.py`):
-
-        bendras   atsakymų šaltinis, matomas visiems
-        t-77      paskyros įkeltos dainos, matomos tik jai
-        t-88      kitos paskyros įkeltos dainos
-
-    Dokumento pavyzdys gyvena BENDRAME kataloge, nes atsakymai imami tik iš
-    jo. Būtent todėl `--tenant bendras --song-id t-0000` atkuria patvirtinto
-    I etapo dokumento eilę.
+    The example of the document is in the shared catalog, because only shared songs can be results.
     """
     rng = random.Random(SEED)
     tracks: list[dict] = []
-    # Dokumento pavadinimai užimami iš anksto, kad užpildas su jais nesutaptų
-    # ir nepadarytų atsitiktinio dublikato.
+    # Invented songs must not repeat the titles of the document.
     used_titles: set[str] = {row[1] for row in DOCUMENT_TRACKS}
 
-    # --- Bendras katalogas: dokumento užklausa ---
-    # Užklausos vektorius yra pati ašis e0, todėl kosinusas su kandidatu
-    # lygus to kandidato cos reikšmei.
+    # --- Shared catalog: the query of the document. Its vector is the first axis itself. ---
     query = make_entry(
         "t-0000",
         SHARED_CATALOG,
@@ -300,8 +232,7 @@ def build_catalog() -> dict:
     query["features"]["vector"] = [1.0] + [0.0] * (VECTOR_DIM - 1)
     tracks.append(query)
 
-    # --- Bendras katalogas: dokumento kandidatai ---
-    # Šie lieka ant atskirų ašių, kad dokumento skaičiai atsikurtų tiksliai.
+    # --- Shared catalog: the six candidates of the document, one axis each ---
     axis = 1
     for row in DOCUMENT_TRACKS:
         (
@@ -334,7 +265,7 @@ def build_catalog() -> dict:
         )
         axis += 1
 
-    # --- Bendras katalogas: užpildas ---
+    # --- Shared catalog: invented songs ---
     song_number = 7
     for artist in shared_artists(SHARED_FILLER // SONGS_PER_ARTIST):
         for position in range(SONGS_PER_ARTIST):
@@ -350,9 +281,7 @@ def build_catalog() -> dict:
             )
             song_number += 1
 
-    # --- Paskyra t-77: jos pačios įkeltos dainos ---
-    # Jos NIEKADA nebūna atsakyme, net savininkui: jos skirtos tik tam, kad
-    # žmogus galėtų ieškoti panašių į savo dainą.
+    # --- Uploads of tenant t-77. They are never results, only songs to search by. ---
     song_number = 2000
     for artist in ARTISTS_A:
         for position in range(SONGS_PER_ARTIST):
@@ -368,7 +297,7 @@ def build_catalog() -> dict:
             )
             song_number += 1
 
-    # --- Paskyra t-88: kitos paskyros įkeltos dainos ---
+    # --- Uploads of tenant t-88 ---
     song_number = 3000
     for artist in ARTISTS_B:
         for position in range(SONGS_PER_ARTIST):
@@ -403,10 +332,10 @@ def main() -> int:
         by_tenant[track["tenant_id"]] = by_tenant.get(track["tenant_id"], 0) + 1
     size_kb = OUTPUT_PATH.stat().st_size / 1024
 
-    print(f"Irasyta: {OUTPUT_PATH}")
-    print(f"Dainu: {len(catalog['tracks'])} ({size_kb:.0f} KB), seed {SEED}")
+    print(f"Written: {OUTPUT_PATH}")
+    print(f"Songs: {len(catalog['tracks'])} ({size_kb:.0f} KB), seed {SEED}")
     for tenant, count in sorted(by_tenant.items()):
-        print(f"  klientas {tenant}: {count}")
+        print(f"  tenant {tenant}: {count}")
     return 0
 
 
