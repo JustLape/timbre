@@ -1,12 +1,8 @@
-"""Balų skaičiavimo testai. Specifikacijos 12 skyrius.
+"""How two songs are scored.
 
-Visi testai tik atmintyje: jokio tinklo, failų sistemos ar duomenų bazės.
-Arrange–Act–Assert, vienas tikrinamas dalykas viename teste.
-
-Svarbiausias čia yra `test_dokumento_pavyzdys_atkuria_visus_sesis_balus` —
-jis tiesiogiai įrodo, kad kodas atitinka dėstytojo patvirtintą I etapo
-dokumentą. Jo skaičių niekada nekeisti „kad praeitų": jei nepraeina, klysta
-kodas, o ne testas.
+`test_document_example_gives_all_six_scores` proves that the code matches the approved stage I
+document. Never change its numbers to make it pass: if it fails, the code is wrong. It uses nothing
+from `conftest.py`, so it can be read on its own.
 """
 
 import math
@@ -26,9 +22,7 @@ from timbre.domain.scoring import (
     validate_weights,
 )
 
-# Svoriai paimti tiesiai iš patvirtinto dokumento 3 skyriaus, o ne iš
-# DEFAULT_WEIGHTS: atraminis testas turi būti nepriklausomas nuo konstantų
-# failo, kad įrodytų sutapimą būtent su dokumentu.
+# Copied from the document, not from the code: the test compares the code with the document.
 DOCUMENT_WEIGHTS = {
     "vector": 0.70,
     "tempo": 0.10,
@@ -37,15 +31,13 @@ DOCUMENT_WEIGHTS = {
     "mood": 0.10,
 }
 
-# Užklausos vektorius — pirmoji bazės ašis. Bet kurio kandidato vektorius
-# sudaromas kaip c = cos*q + sin*p, kur p statmenas q ir sin = sqrt(1-cos^2),
-# todėl kosinusas su užklausa yra lygiai toks, kokio prašoma. Tą pačią
-# konstrukciją naudoja ir scripts/seed_catalog.py (specifikacijos 4 skyrius).
+# The query points along the first axis. Another song gets the cosine it needs on that axis and the
+# rest of its length on the second one.
 QUERY_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
 
 
 def unit_vector_with_cosine(target: float) -> tuple[float, ...]:
-    """Vienetinis VECTOR_DIM vektorius, kurio kosinusas su QUERY_VECTOR = target."""
+    """Return a vector of length 1 whose cosine with QUERY_VECTOR is `target`."""
     values = [0.0] * VECTOR_DIM
     values[0] = target
     values[1] = math.sqrt(1.0 - target * target)
@@ -61,7 +53,7 @@ def make_features(
     loudness_lufs: float = -8.2,
     moods: dict[str, float] | None = None,
 ) -> Features:
-    """Features su dokumento užklausos reikšmėmis kaip numatytosiomis."""
+    """The features of the document's query, except the ones that are given."""
     return Features(
         vector=unit_vector_with_cosine(cosine_to_query),
         bpm=bpm,
@@ -89,15 +81,14 @@ def make_track(
 
 
 def document_query() -> Track:
-    """Dokumento užklausa: 124 BPM, 8A (0,81), −8,2 LUFS, atlikėjas A-1021."""
-    return make_track("Q", "Uzklausa", "A-1021", make_features())
+    """The query of the document: 124 BPM, 8A (0.81), -8.2 LUFS, artist A-1021."""
+    return make_track("Q", "Query", "A-1021", make_features())
 
 
 def document_candidates() -> list[Track]:
-    """Šeši dokumento 3 skyriaus kandidatai su visais jų požymiais."""
+    """The six candidates of the document."""
     rows = [
-        # song_id, pavadinimas, atlikėjas, kosinusas, bpm, key, pasitikėjimas,
-        # LUFS, instrumentinė, tamsi
+        # id, title, artist, cosine, bpm, key, key confidence, loudness, instrumental, dark
         ("K1", "Nightfield", "Kepler Grove", 0.91, 126.0, "8A", 0.88, -7.5, 0.88, 0.69),
         ("K2", "Nightfield (Remix)", "Kepler Grove", 0.90, 126.0, "8A", 0.86, -7.4, 0.87, 0.70),
         ("K3", "Drift Layer", "Kepler Grove", 0.89, 122.0, "9A", 0.77, -8.8, 0.90, 0.66),
@@ -134,7 +125,8 @@ def document_candidates() -> list[Track]:
     ]
 
 
-def test_dokumento_pavyzdys_atkuria_visus_sesis_balus():
+@pytest.mark.stage2
+def test_document_example_gives_all_six_scores():
     # Arrange
     query = document_query()
     candidates = document_candidates()
@@ -155,7 +147,8 @@ def test_dokumento_pavyzdys_atkuria_visus_sesis_balus():
     assert actual == pytest.approx(expected, abs=0.001)
 
 
-def test_tempo_dvigubinimas_124_ir_62_duoda_viena():
+@pytest.mark.stage2
+def test_half_tempo_counts_as_the_same_tempo():
     # Arrange
     query = make_features(bpm=124.0)
     candidate = make_features(bpm=62.0)
@@ -167,7 +160,8 @@ def test_tempo_dvigubinimas_124_ir_62_duoda_viena():
     assert score == pytest.approx(1.0, abs=0.001)
 
 
-def test_tempo_14_bpm_skirtumas_beveik_nulis():
+@pytest.mark.stage2
+def test_tempo_difference_of_14_bpm_scores_almost_zero():
     # Arrange
     query = make_features(bpm=124.0)
     candidate = make_features(bpm=138.0)
@@ -179,7 +173,8 @@ def test_tempo_14_bpm_skirtumas_beveik_nulis():
     assert score == pytest.approx(0.0043, abs=0.0001)
 
 
-def test_tonacijos_balas_mazinamas_mazesniu_pasitikejimu():
+@pytest.mark.stage2
+def test_key_score_is_lowered_by_the_smaller_confidence():
     # Arrange
     query = make_features(key="8A", key_confidence=0.81)
     candidate = make_features(key="8A", key_confidence=0.88)
@@ -191,7 +186,8 @@ def test_tonacijos_balas_mazinamas_mazesniu_pasitikejimu():
     assert score == pytest.approx(0.81, abs=0.001)
 
 
-def test_tonacijos_8a_ir_3b_duoda_nuli():
+@pytest.mark.stage2
+def test_keys_8a_and_3b_score_zero():
     # Arrange
     query = make_features(key="8A", key_confidence=1.0)
     candidate = make_features(key="3B", key_confidence=1.0)
@@ -203,7 +199,8 @@ def test_tonacijos_8a_ir_3b_duoda_nuli():
     assert score == 0.0
 
 
-def test_nezinoma_tonacija_duoda_nuli():
+@pytest.mark.stage2
+def test_unknown_key_scores_zero():
     # Arrange
     query = make_features(key="", key_confidence=1.0)
     candidate = make_features(key="8A", key_confidence=1.0)
@@ -215,7 +212,8 @@ def test_nezinoma_tonacija_duoda_nuli():
     assert score == 0.0
 
 
-def test_nuotaikos_balas_be_bendru_raktu_yra_nulis():
+@pytest.mark.stage2
+def test_mood_score_without_common_moods_is_zero():
     # Arrange
     query = make_features(moods={MOOD_INSTRUMENTAL: 0.93})
     candidate = make_features(moods={"energetic": 0.93})
@@ -227,7 +225,8 @@ def test_nuotaikos_balas_be_bendru_raktu_yra_nulis():
     assert score == 0.0
 
 
-def test_svoris_uz_intervalo_kelia_netinkamas_svoris():
+@pytest.mark.stage2
+def test_weight_outside_0_to_1_is_an_invalid_weight():
     # Arrange
     too_low = {"vector": -0.1, "tempo": 0.5}
     too_high = {"vector": 1.5, "tempo": 0.5}
@@ -239,7 +238,8 @@ def test_svoris_uz_intervalo_kelia_netinkamas_svoris():
         assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
-def test_nezinomas_kriterijaus_vardas_kelia_netinkamas_svoris():
+@pytest.mark.stage2
+def test_unknown_criterion_name_is_an_invalid_weight():
     # Arrange
     weights = {"foo": 1.0}
 
@@ -249,7 +249,8 @@ def test_nezinomas_kriterijaus_vardas_kelia_netinkamas_svoris():
     assert info.value.code is ErrorCode.INVALID_WEIGHT
 
 
-def test_nuliniu_svoriu_suma_kelia_nuliniai_svoriai():
+@pytest.mark.stage2
+def test_weights_that_sum_to_zero_are_rejected():
     # Arrange
     weights = {"vector": 0.0, "tempo": 0.0, "key": 0.0, "loudness": 0.0, "mood": 0.0}
 
@@ -259,10 +260,9 @@ def test_nuliniu_svoriu_suma_kelia_nuliniai_svoriai():
     assert info.value.code is ErrorCode.ZERO_WEIGHTS
 
 
-def test_visi_kriteriju_balai_intervale_nuo_nulio_iki_vieno():
-    # Arrange — kelios atsitiktinai parinktos, bet fiksuotos poros: ribiniai
-    # kosinusai (įskaitant negatyvų), dvigubinimo tempai, nežinoma tonacija,
-    # nuliniai pasitikėjimai, nesutampantys nuotaikų raktai.
+@pytest.mark.stage2
+def test_every_criterion_scores_from_0_to_1():
+    # Arrange: a negative cosine, half tempo, unknown key, zero confidence, different moods
     pairs = [
         (make_features(), make_features(cosine_to_query=1.0)),
         (make_features(), make_features(cosine_to_query=0.0, bpm=180.0, key="1A")),
@@ -287,20 +287,13 @@ def test_visi_kriteriju_balai_intervale_nuo_nulio_iki_vieno():
             assert 0.0 <= score <= 1.0, f"{name} = {score}"
 
 
-# --- Testai, pridėti po mutacijų audito -------------------------------------
-# Mutacijų patikra parodė, kad šias elgsenas galima sulaužyti, o visi testai
-# lieka žali. Kiekvienas testas žemiau atitinka vieną tokią spragą.
-
-
-def test_svorine_suma_dalijama_is_svoriu_sumos():
-    """Visuose ankstesniuose testuose svorių suma buvo lygiai 1,0, todėl
-    dalyba iš sumos neturėjo jokio efekto ir jos pašalinimo niekas nepagavo.
-    Čia suma sąmoningai 2,0."""
-    # Arrange — abu kriterijai duoda 1,0, tad balas turi būti 1,0, ne 2,0
+@pytest.mark.stage2
+def test_total_is_divided_by_the_sum_of_weights():
+    # Arrange: the weights sum to 2. If they summed to 1, the division would change nothing.
     query = make_features(bpm=124.0, key="8A", key_confidence=1.0)
     candidate = make_features(cosine_to_query=1.0, bpm=124.0, key="8A", key_confidence=1.0)
-    query_track = make_track("Q", "Uzklausa", "A", query)
-    candidate_track = make_track("C", "Kandidatas", "B", candidate)
+    query_track = make_track("Q", "Query", "A", query)
+    candidate_track = make_track("C", "Candidate", "B", candidate)
 
     # Act
     scored = score_track(
@@ -311,8 +304,8 @@ def test_svorine_suma_dalijama_is_svoriu_sumos():
     assert scored.total_score == pytest.approx(1.0, abs=0.001)
 
 
-def test_tonacijos_raide_prideda_viena_zingsni():
-    """8A ir 8B yra tas pats skaičius, bet skirtinga raidė: 1 žingsnis."""
+@pytest.mark.stage2
+def test_different_key_letter_adds_one_step():
     # Arrange
     query = make_features(key="8A", key_confidence=1.0)
     candidate = make_features(key="8B", key_confidence=1.0)
@@ -320,12 +313,12 @@ def test_tonacijos_raide_prideda_viena_zingsni():
     # Act
     score = KeyCriterion().score(query, candidate)
 
-    # Assert — max(0, 1 - 1/4) = 0,75
+    # Assert: max(0, 1 - 1/4)
     assert score == pytest.approx(0.75, abs=0.001)
 
 
-def test_camelot_ratas_apsisuka_per_dvylika():
-    """1A ir 12A yra kaimynai rate, nors skaičiai skiriasi vienuolika."""
+@pytest.mark.stage2
+def test_camelot_wheel_wraps_around_after_12():
     # Arrange
     query = make_features(key="1A", key_confidence=1.0)
     candidate = make_features(key="12A", key_confidence=1.0)
@@ -333,19 +326,18 @@ def test_camelot_ratas_apsisuka_per_dvylika():
     # Act
     score = KeyCriterion().score(query, candidate)
 
-    # Assert — min(11, 12-11) = 1 žingsnis, ne 11
+    # Assert: 1 step, not 11
     assert score == pytest.approx(0.75, abs=0.001)
 
 
-def test_nuotaikos_vidurkis_imamas_tik_per_bendrus_raktus():
-    """Jei vidurkis būtų imamas per visus raktus, nesutampantys raktai
-    tyliai mažintų balą, o taisyklė sako aiškiai: tik per bendrus."""
-    # Arrange — bendras tik vienas raktas, ir jo reikšmės sutampa
+@pytest.mark.stage2
+def test_mood_average_uses_only_common_moods():
+    # Arrange: one common mood with equal values, one different mood on each side
     query = make_features(moods={MOOD_INSTRUMENTAL: 0.9, MOOD_DARK: 0.1})
     candidate = make_features(moods={MOOD_INSTRUMENTAL: 0.9, "energetic": 0.9})
 
     # Act
     score = MoodCriterion().score(query, candidate)
 
-    # Assert — vidurkis per vieną bendrą raktą: 1 - 0 = 1,0
+    # Assert
     assert score == pytest.approx(1.0, abs=0.001)

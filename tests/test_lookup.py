@@ -1,16 +1,7 @@
-"""Dainos radimo pagal pavadinimą testai.
+"""Finding a song by its title, for someone who does not know its id.
 
-Tai „nuorodos" eiga be tinklo: žmogus be paskyros nežino `song_id`, bet iš
-nuorodos gaunamas atlikėjas ir pavadinimas. Čia tikrinama, kad jie virsta
-kataloge esančia daina.
-
-Du dalykai čia svarbesni už patį radimą:
-
-1. Radus kelias dainas grąžinamos VISOS. Pavadinimas nėra unikalus raktas, ir
-   tyliai paėmus pirmą būtų ieškoma panašių į visai kitą kūrinį.
-2. Paieška pagal pavadinimą paklūsta tam pačiam matomumui kaip ir paieška
-   pagal id. Kitaip ji būtų skylė atskyrime: svetimos dainos id atspėti sunku,
-   o pavadinimą — lengva.
+The rules about tenants are the same as for ids. Otherwise a title, which is easy to guess, would
+be a way around them.
 """
 
 import pytest
@@ -22,70 +13,75 @@ from timbre.domain.constants import SHARED_CATALOG
 from timbre.domain.errors import ErrorCode, TimbreError
 
 
-def test_daina_randama_pagal_pavadinima_ir_atlikeja(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_song_is_found_by_title_and_artist(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
     found = service.find_song(
         tenant_id=SHARED_CATALOG,
-        title="Bendra daina 0",
-        artist="Bendras atlikejas 0",
+        title="Shared song 0",
+        artist="Shared artist 0",
     )
 
     # Assert
     assert [track.song_id for track in found] == ["s-900"]
 
 
-def test_pavadinimo_paieska_nejautri_raidziu_dydziui(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_letter_case_and_outer_spaces_do_not_matter(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
-    # Act — kitas raidžių dydis ir tarpai kraštuose
-    found = service.find_song(tenant_id=SHARED_CATALOG, title="  BENDRA DAINA 0  ")
+    # Act
+    found = service.find_song(tenant_id=SHARED_CATALOG, title="  SHARED SONG 0  ")
 
     # Assert
     assert [track.song_id for track in found] == ["s-900"]
 
 
-def test_atlikejas_nebutinas(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_artist_is_optional(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
-    # Act — tik pavadinimas, be atlikėjo
-    found = service.find_song(tenant_id=SHARED_CATALOG, title="Bendra daina 1")
+    # Act
+    found = service.find_song(tenant_id=SHARED_CATALOG, title="Shared song 1")
 
     # Assert
     assert [track.song_id for track in found] == ["s-901"]
 
 
-def test_netinkamas_atlikejas_dainos_neranda(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_wrong_artist_finds_nothing(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
-    # Act & Assert — pavadinimas sutampa, atlikėjas ne
+    # Act & Assert: the title is right, the artist is not
     with pytest.raises(TimbreError) as info:
         service.find_song(
             tenant_id=SHARED_CATALOG,
-            title="Bendra daina 0",
-            artist="Kazkas Kitas",
+            title="Shared song 0",
+            artist="Someone Else",
         )
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
-def test_nerastas_pavadinimas_kelia_daina_nerasta(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_unknown_title_is_not_found(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act & Assert
     with pytest.raises(TimbreError) as info:
-        service.find_song(tenant_id=SHARED_CATALOG, title="Tokios dainos nera")
+        service.find_song(tenant_id=SHARED_CATALOG, title="No Such Song")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
-def test_vienodi_pavadinimai_grazinami_visi():
-    # Arrange — du skirtingi to paties atlikėjo įrašai tuo pačiu pavadinimu.
-    # Realiose bazėse tai norma, ne retenybė.
+@pytest.mark.stage2
+def test_all_songs_with_the_same_title_are_returned():
+    # Arrange: two recordings with the same title and artist, as in most real catalogs
     tracks = [
         build_track("s-1", title="Billie Jean", artist="Michael Jackson", axis=1),
         build_track("s-2", title="Billie Jean", artist="Michael Jackson", axis=2),
@@ -97,27 +93,28 @@ def test_vienodi_pavadinimai_grazinami_visi():
         tenant_id=SHARED_CATALOG, title="Billie Jean", artist="Michael Jackson"
     )
 
-    # Assert — abu grąžinami, pasirinkimas paliekamas naudotojui
+    # Assert: the user chooses
     assert [track.song_id for track in found] == ["s-1", "s-2"]
 
 
-def test_svetimos_paskyros_daina_nerandama_pagal_pavadinima(catalog_with_two_accounts):
-    # Arrange — „Tik t-88 daina" priklauso tik paskyrai t-88
+@pytest.mark.stage2
+def test_song_of_another_tenant_is_not_found_by_title(catalog_with_two_accounts):
+    # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
-    # Act & Assert — t-77 žino pavadinimą, bet jam tos dainos nėra
+    # Act & Assert: t-77 knows the title and still finds nothing
     with pytest.raises(TimbreError) as info:
-        service.find_song(tenant_id="t-77", title="Tik t-88 daina")
+        service.find_song(tenant_id="t-77", title="Only t-88 has this")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
-def test_savo_ikelta_daina_randama_pagal_pavadinima(catalog_with_two_accounts):
-    # Arrange — teigiama kontrolė ankstesniam testui: be jos jis praeitų ir
-    # tuomet, jei paieška pagal pavadinimą apskritai nieko nerastų.
+@pytest.mark.stage2
+def test_own_upload_is_found_by_title(catalog_with_two_accounts):
+    # Arrange: without this test, the one above would also pass if nothing were ever found
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
-    found = service.find_song(tenant_id="t-88", title="Tik t-88 daina")
+    found = service.find_song(tenant_id="t-88", title="Only t-88 has this")
 
     # Assert
     assert [track.song_id for track in found] == ["s-999"]

@@ -1,11 +1,6 @@
-"""Paaiškinimų testai.
+"""Why a song is in the results, in words."""
 
-Šio failo specifikacijos 12 skyriaus plane nebuvo, ir dėl to `explain.py`
-iki audito neturėjo nė vieno testo: mutacijų patikra parodė, kad visą modulį
-galima sulaužyti, o testai lieka žali. Dokumento išvesties kontraktas
-garantuoja bent du paaiškinimus kiekvienam rezultatui, tad garantija turi būti
-tikrinama, o ne tik pažadėta.
-"""
+import pytest
 
 from tests.conftest import DOCUMENT_WEIGHTS, build_features, build_track
 from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL
@@ -17,9 +12,9 @@ def score(query, candidate):
     return score_track(query, candidate, DOCUMENT_WEIGHTS, DEFAULT_STRATEGIES)
 
 
-def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus():
-    # Arrange — kandidatas, kuris nepanašus niekuo: nulinis vektorius,
-    # nežinoma tonacija, nesutampantys nuotaikos raktai, tolimas tempas
+@pytest.mark.stage2
+def test_unrelated_songs_still_get_two_explanations():
+    # Arrange: nothing is similar, neither sound, tempo, key nor mood
     query = build_track("Q", artist="A")
     candidate = build_track(
         "C",
@@ -36,7 +31,8 @@ def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus():
     assert len(explanations) >= 2
 
 
-def test_garantija_laikosi_ir_kai_prasoma_daugiau_nei_dvieju():
+@pytest.mark.stage2
+def test_more_explanations_are_given_when_asked():
     # Arrange
     query = build_track("Q", artist="A")
     candidate = build_track(
@@ -54,8 +50,9 @@ def test_garantija_laikosi_ir_kai_prasoma_daugiau_nei_dvieju():
     assert len(explanations) >= 5
 
 
-def test_tempo_dvigubinimas_paaiskinamas_atskiru_tekstu():
-    # Arrange — dokumento K4 atvejis: 124 ir 62 BPM
+@pytest.mark.stage2
+def test_doubled_tempo_has_its_own_text():
+    # Arrange: K4 of the document, 124 and 62 BPM
     query = build_track("Q", artist="A", bpm=124.0)
     candidate = build_track(
         "C", artist="B", features=build_features(cosine_to_query=0.86, axis=4, bpm=62.0)
@@ -69,8 +66,9 @@ def test_tempo_dvigubinimas_paaiskinamas_atskiru_tekstu():
     assert any("124 ir 62 BPM" in text for text in explanations)
 
 
-def test_artimas_tempas_paaiskinamas_be_dvigubinimo_zymes():
-    # Arrange — dokumento K1 atvejis: 124 ir 126 BPM
+@pytest.mark.stage2
+def test_close_tempo_is_not_called_doubled():
+    # Arrange: K1 of the document, 124 and 126 BPM
     query = build_track("Q", artist="A", bpm=124.0)
     candidate = build_track(
         "C", artist="B", features=build_features(cosine_to_query=0.91, axis=4, bpm=126.0)
@@ -83,7 +81,8 @@ def test_artimas_tempas_paaiskinamas_be_dvigubinimo_zymes():
     assert "124 ir 126 BPM" in explanations
 
 
-def test_abi_instrumentines_paaiskinamos():
+@pytest.mark.stage2
+def test_two_instrumental_songs_are_explained():
     # Arrange
     query = build_track("Q", artist="A", moods={MOOD_INSTRUMENTAL: 0.93, MOOD_DARK: 0.7})
     candidate = build_track(
@@ -103,8 +102,9 @@ def test_abi_instrumentines_paaiskinamos():
     assert "abi instrumentinės" in explanations
 
 
-def test_nederanti_tonacija_neduoda_tonaciju_dera():
-    # Arrange — 8A ir 3B yra 6 žingsniai, balas 0
+@pytest.mark.stage2
+def test_keys_that_clash_are_not_called_matching():
+    # Arrange: 8A and 3B are 6 steps apart
     query = build_track("Q", artist="A", key="8A", key_confidence=1.0)
     candidate = build_track(
         "C",

@@ -1,10 +1,4 @@
-"""Duomenų tipų patikrų testai. Specifikacijos 11 skyrius.
-
-Šių testų plane nebuvo, ir mutacijų patikra parodė, kad visą
-`Features.__post_init__` galima ištrinti, o testai lieka žali. Patikros yra
-dokumento 3 skyriaus „atsakymo tikrinimo" dalis — vektorius su tuščiomis
-reikšmėmis paieškai grąžintų šiukšles — todėl jos turi būti testuojamos.
-"""
+"""Which numbers a song may have."""
 
 import math
 
@@ -29,7 +23,8 @@ def make(**changes):
     return Features(**fields)
 
 
-def test_teisingi_pozymiai_sukuriami():
+@pytest.mark.stage2
+def test_correct_features_are_accepted():
     # Act
     features = make()
 
@@ -38,46 +33,52 @@ def test_teisingi_pozymiai_sukuriami():
     assert features.feature_set == "synthetic-v1"
 
 
-def test_per_trumpas_vektorius_kelia_value_error():
+@pytest.mark.stage2
+def test_short_vector_is_rejected():
     # Act & Assert
     with pytest.raises(ValueError, match="ilgis"):
         make(vector=(1.0, 0.0))
 
 
-def test_nan_vektoriuje_kelia_value_error():
+@pytest.mark.stage2
+def test_nan_in_the_vector_is_rejected():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
         make(vector=(float("nan"), *VALID_VECTOR[1:]))
 
 
-def test_begalybe_vektoriuje_kelia_value_error():
+@pytest.mark.stage2
+def test_infinity_in_the_vector_is_rejected():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
         make(vector=(float("inf"), *VALID_VECTOR[1:]))
 
 
+@pytest.mark.stage2
 @pytest.mark.parametrize("bad_value", [-0.1, 1.5])
-def test_pasitikejimas_uz_intervalo_kelia_value_error(bad_value):
+def test_key_confidence_outside_0_to_1_is_rejected(bad_value):
     # Act & Assert
     with pytest.raises(ValueError, match="key_confidence"):
         make(key_confidence=bad_value)
 
 
-def test_pasitikejimo_kraštines_reiksmes_leidziamos():
-    # Act & Assert — 0 ir 1 yra intervale [0; 1] imtinai
+@pytest.mark.stage2
+def test_key_confidence_of_0_and_1_is_accepted():
+    # Act & Assert
     assert make(key_confidence=0.0).key_confidence == 0.0
     assert make(key_confidence=1.0).key_confidence == 1.0
 
 
-def test_vektoriaus_ilgis_tikrinamas_pries_reiksmes():
-    # Arrange — trumpas vektorius su nan: turi suveikti ilgio patikra
-    # Act & Assert
+@pytest.mark.stage2
+def test_vector_length_is_checked_before_its_values():
+    # Act & Assert: the vector is too short and has a NaN, the message is about the length
     with pytest.raises(ValueError, match="ilgis"):
         make(vector=(float("nan"), 1.0))
 
 
-def test_begalybes_patikra_apima_visas_pozicijas():
-    # Arrange — bloga reikšmė ne pirmoje vietoje
+@pytest.mark.stage2
+def test_every_position_of_the_vector_is_checked():
+    # Arrange: the bad number is not in the first place
     bad = list(VALID_VECTOR)
     bad[200] = math.inf
 

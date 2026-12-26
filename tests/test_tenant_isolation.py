@@ -1,21 +1,8 @@
-"""Klientų duomenų atskyrimo testai. II etapo 4 reikalavimas.
+"""A tenant can neither read nor change the songs of another tenant.
 
-Reikalavimas sako, kad vieno kliento kontekste negalima nei PERSKAITYTI, nei
-PAKEISTI kito kliento duomenų, ir kad atskyrimą turi užtikrinti sistemos
-logika, o ne paslėpti įrašai sąsajoje. Todėl čia yra abu keliai: skaitymo ir
-keitimo.
-
-Sistema turi TRIS matomumo sritis, ir kiekvienai čia yra testas:
-
-    UŽKLAUSAI   bendras katalogas + paties kliento įkeltos dainos
-    ATSAKYMUI   tik bendras katalogas
-    KEITIMUI    tik paties kliento įkeltos dainos
-
-Svarbiausias iš jų yra antrasis. Jis reiškia, kad paskyros įkelta daina negali
-nutekėti kitam klientui net netiesiogiai — per panašumo rezultatą.
-
-Katalogas sąmoningai sudarytas taip, kad abi paskyros turėtų tuos pačius
-`song_id` — kitaip testas praeitų net ir visiškai neveikiant atskyrimui.
+There is a test for each of the three questions: what a tenant can search by, get as a result and
+remove. Both tenants have songs with the same ids. If the ids differed, the tests would pass even
+without any protection.
 """
 
 import pytest
@@ -27,7 +14,8 @@ from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.models import FilterSpec
 
 
-def test_kliento_a_uzklausa_negrazina_kliento_b_dainu(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_search_never_returns_songs_of_another_tenant(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
@@ -40,29 +28,32 @@ def test_kliento_a_uzklausa_negrazina_kliento_b_dainu(catalog_with_two_accounts)
     assert not any(item.track.tenant_id == "t-88" for item in result.items)
 
 
-def test_savo_ikelta_daina_negrizta_atsakyme(catalog_with_two_accounts):
-    # Arrange — t-77 turi savo įkeltų dainų, artimų užklausai
+@pytest.mark.stage2
+def test_own_uploads_are_never_results(catalog_with_two_accounts):
+    # Arrange: t-77 has uploads that are close to the query
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
     result = service.search(tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10)
 
-    # Assert — net savininkui jos negrįžta: atsakymų šaltinis tik vienas
+    # Assert: even their owner does not get them
     assert not any(item.track.tenant_id == "t-77" for item in result.items)
 
 
-def test_bendro_katalogo_daina_matoma_abiem_paskyroms(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_shared_song_is_visible_to_everyone(catalog_with_two_accounts):
     # Arrange
     catalog = InMemoryCatalog(catalog_with_two_accounts)
 
-    # Act & Assert — ta pati daina pasiekiama iš abiejų paskyrų ir be paskyros
+    # Act & Assert
     assert catalog.get_track("t-77", "s-900") is not None
     assert catalog.get_track("t-88", "s-900") is not None
     assert catalog.get_track(SHARED_CATALOG, "s-900") is not None
 
 
-def test_be_paskyros_ieskoma_tik_bendrame_kataloge(catalog_with_two_accounts):
-    # Arrange — neprisijungęs naudotojas paduoda patį `bendras`
+@pytest.mark.stage2
+def test_visitor_searches_only_the_shared_catalog(catalog_with_two_accounts):
+    # Arrange: a visitor uses the id of the shared catalog
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
     # Act
@@ -75,55 +66,60 @@ def test_be_paskyros_ieskoma_tik_bendrame_kataloge(catalog_with_two_accounts):
     assert all(item.track.tenant_id == SHARED_CATALOG for item in result.items)
 
 
-def test_kito_kliento_daina_nerandama_pagal_song_id(catalog_with_two_accounts):
-    # Arrange — s-999 egzistuoja, bet tik paskyrai t-88
+@pytest.mark.stage2
+def test_song_of_another_tenant_is_not_found_by_id(catalog_with_two_accounts):
+    # Arrange: s-999 exists, but only for t-88
     catalog = InMemoryCatalog(catalog_with_two_accounts)
     assert catalog.get_track("t-88", "s-999") is not None
     service = SearchService(catalog)
 
-    # Act & Assert — t-77 žino svetimą id, bet jam tos dainos nėra
+    # Act & Assert: t-77 knows the id and still finds nothing
     with pytest.raises(TimbreError) as info:
         service.search(tenant_id="t-77", song_id="s-999", filters=FilterSpec(), limit=10)
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
-def test_tenant_id_yra_privalomas_argumentas(catalog_with_two_accounts):
+@pytest.mark.stage2
+def test_tenant_id_is_required(catalog_with_two_accounts):
     # Arrange
     service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
 
-    # Act & Assert — be tenant_id kvietimas tiesiog nesuveikia
+    # Act & Assert
     with pytest.raises(TypeError):
         service.search(song_id="s-100", filters=FilterSpec(), limit=10)
 
 
-def test_kito_kliento_dainos_negalima_pasalinti(catalog_with_two_accounts):
-    # Arrange — s-999 priklauso tik t-88
+@pytest.mark.stage2
+def test_song_of_another_tenant_cannot_be_removed(catalog_with_two_accounts):
+    # Arrange: s-999 belongs to t-88
     catalog = InMemoryCatalog(catalog_with_two_accounts)
     service = SearchService(catalog)
 
-    # Act & Assert — t-77 bando pašalinti svetimą dainą
+    # Act & Assert
     with pytest.raises(TimbreError) as info:
         service.remove(tenant_id="t-77", song_id="s-999")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
-    # Ir svarbiausia: t-88 daina tikrai liko kataloge
+    # The song is still there for its owner
     assert catalog.get_track("t-88", "s-999") is not None
 
 
-def test_bendro_katalogo_dainos_negalima_pasalinti(catalog_with_two_accounts):
-    # Arrange — s-900 puikiai matoma visiems, bet ji ne paskyros
+@pytest.mark.stage2
+def test_shared_song_cannot_be_removed(catalog_with_two_accounts):
+    # Arrange: everyone sees s-900, but no tenant owns it
     catalog = InMemoryCatalog(catalog_with_two_accounts)
     service = SearchService(catalog)
 
-    # Act & Assert — matyti ir keisti yra du skirtingi dalykai
+    # Act & Assert
     with pytest.raises(TimbreError) as info:
         service.remove(tenant_id="t-77", song_id="s-900")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
     assert catalog.get_track("t-77", "s-900") is not None
 
 
-def test_bendro_katalogo_nepasalina_net_neprisijunges(catalog_with_two_accounts):
-    # Arrange — `bendras` kaip tenant_id neduoda teisės trinti bendro katalogo
+@pytest.mark.stage2
+def test_visitor_cannot_remove_a_shared_song(catalog_with_two_accounts):
+    # Arrange: using the id of the shared catalog does not make a visitor its owner
     catalog = InMemoryCatalog(catalog_with_two_accounts)
     service = SearchService(catalog)
 
@@ -134,15 +130,16 @@ def test_bendro_katalogo_nepasalina_net_neprisijunges(catalog_with_two_accounts)
     assert catalog.get_track(SHARED_CATALOG, "s-900") is not None
 
 
-def test_savo_daina_pasalinama_nepaliecius_kito_kliento(catalog_with_two_accounts):
-    # Arrange — teigiama kontrolė: be jos ankstesni testai praeitų ir tuomet,
-    # jei `remove` apskritai nieko nešalintų. s-201 turi ABI paskyros.
+@pytest.mark.stage2
+def test_own_song_is_removed_and_the_same_id_elsewhere_stays(catalog_with_two_accounts):
+    # Arrange: both tenants have s-201. Without this test, the ones above would also pass if
+    # `remove` did nothing at all.
     catalog = InMemoryCatalog(catalog_with_two_accounts)
     service = SearchService(catalog)
 
     # Act
     service.remove(tenant_id="t-77", song_id="s-201")
 
-    # Assert — pašalinta tik savoji, kitos paskyros to paties id daina liko
+    # Assert
     assert catalog.get_track("t-77", "s-201") is None
     assert catalog.get_track("t-88", "s-201") is not None

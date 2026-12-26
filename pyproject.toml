@@ -21,6 +21,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["stage2: tests handed in with stage II; what they expect does not change"]
 
 [tool.coverage.run]
 branch = true
