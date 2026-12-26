@@ -51,6 +51,7 @@ dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisy
 | dublių, atlikėjo ar įvairovės taisyklę | kurios dainos lieka ir kokia jų eilė | balai, kandidatai |
 | kandidatų kiekį (200) | kandidatai, todėl ir sąrašas | kiekvienos dainos balas |
 | pridedi kriterijų | `domain/scoring.py`: klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; balai, eilė | kiti kriterijai, bendro balo formulė, atranka, `cli.py` |
+| pridedi dainos skaičių, kurio reikia naujam kriterijui | katalogo laukas `extra` ir jį pildantis generatorius | visa programa: ji perduoda jį nežinodama, ką jis reiškia |
 | pridedi garso modelį | `domain/constants.py`: eilutė lentelėje `VECTOR_LENGTHS`. Ribas 0,98 (dublis) ir 0,85 („labai panašus skambėjimas“) teks išmatuoti iš naujo | formulės, atrankos eilė |
 | pridedi filtrą | `domain/models.py:FilterSpec`, `adapters/in_memory.py`: funkcija ir įrašas `FILTERS`, `cli.py`: argumentas ir pavadinimas | balai, atranka, kalto filtro paieška |
 | katalogo formą | generatorius, `adapters/json_catalog.py`, [data/CONTEXT.md](data/CONTEXT.md) | `domain/`, `app/` |

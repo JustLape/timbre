@@ -67,6 +67,24 @@ def test_song_can_name_another_model_than_the_file(tmp_path, second_model):
     assert repo.get_track("t-77", "s-2").features.feature_set == second_model
 
 
+def test_extra_measurements_are_read_whatever_their_names_are(tmp_path):
+    # Arrange
+    entries = [
+        make_entry("s-1", extra={"no such thing yet": 3}),
+        make_entry("s-2"),
+        make_entry("s-3", extra={"energy": "high"}),
+    ]
+
+    # Act
+    repo = JsonCatalogRepository(write_catalog(tmp_path, entries))
+
+    # Assert
+    assert repo.get_track("t-77", "s-1").features.extra == {"no such thing yet": 3.0}
+    assert repo.get_track("t-77", "s-2").features.extra == {}
+    (skipped,) = repo.skipped_for("t-77")
+    assert (skipped.song_id, "energy" in skipped.reason) == ("s-3", True)
+
+
 def test_invisible_mark_at_the_start_of_the_file_does_not_matter(tmp_path):
     # Arrange: some Windows editors put a mark (BOM) in front of the text
     path = tmp_path / "catalog.json"

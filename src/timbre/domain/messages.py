@@ -112,6 +112,10 @@ def mood_out_of_range(name: str, value: float) -> str:
     return f"nuotaika {name!r} = {value}, leistina tik [0; 1]"
 
 
+def extra_not_a_number(name: str, value: float) -> str:
+    return f"extra {name!r} = {value}, turi būti skaičius"
+
+
 # --- Why a song is in the results -----------------------------------------------------------------
 
 BOTH_INSTRUMENTAL = "abi instrumentinės"

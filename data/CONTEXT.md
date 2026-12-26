@@ -43,7 +43,9 @@ Vienas darbas: laikyti `catalog.json`, iš kurio programa ima visas dainas. Dain
 `feature_set` pasako, koks modelis sukūrė vektorius. Jei vienos dainos modelis kitas, tas pats laukas rašomas tarp jos `features`.
 `key_confidence` – kiek tikra dėl tonacijos, nuo 0 iki 1.
 
-Dainai privalomi visi laukai, išskyrus `key`, `key_confidence` ir `moods`: jų gali nežinoti. Be privalomo lauko arba su
+Prie `features` galima pridėti `extra` – papildomus skaičius naujiems kriterijams, pvz. `"extra": {"rhythm": 0.8}`. Vardai bet kokie.
+
+Dainai privalomi visi pavyzdžio laukai, išskyrus `key`, `key_confidence` ir `moods`: jų gali nežinoti. Be privalomo lauko arba su
 [netinkamu skaičiumi](../docs/kaip-veikia.md#bloga-daina-praleidžiama-o-ne-sustabdo-programą) daina praleidžiama, ir programa parašo
 kodėl. Vieno savininko `song_id` negali kartotis: antroji tokia daina praleidžiama. Kitų laukų programa nepaiso, bet ir neištrina.
 

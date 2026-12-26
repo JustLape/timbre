@@ -162,3 +162,12 @@ def test_vector_of_an_unknown_model_is_rejected():
     # Act & Assert
     with pytest.raises(ValueError, match="no-such-model"):
         make(feature_set="no-such-model")
+
+
+def test_extra_measurements_may_have_any_name_but_must_be_numbers():
+    # Act & Assert
+    assert make().extra == {}
+    assert make(extra={"no such thing yet": -3.5}).extra == {"no such thing yet": -3.5}
+    for wrong in (math.nan, math.inf):
+        with pytest.raises(ValueError, match="energy"):
+            make(extra={"energy": wrong})

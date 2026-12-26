@@ -45,6 +45,12 @@ def _field(data: Any, name: str, *kinds: type, default: Any = None) -> Any:
     return value
 
 
+def _numbers(data: Any, name: str) -> dict[str, float]:
+    """Return a field that holds numbers by name, for example the moods. The song may have none."""
+    numbers = _field(data, name, dict, default={})
+    return {key: float(_field(numbers, key, int, float)) for key in numbers}
+
+
 def _text_or_none(data: Any, name: str) -> str | None:
     """Return a text field of an entry that may be damaged. None if there is nothing usable."""
     value = data.get(name) if isinstance(data, dict) else None
@@ -85,7 +91,6 @@ class JsonCatalogRepository:
 
     def _build_track(self, entry: Any) -> Track:
         data = _field(entry, "features", dict)
-        moods = _field(data, "moods", dict, default={})
         features = Features(
             # What is not a number becomes NaN. `Features` refuses it and says where it is.
             vector=tuple(
@@ -96,8 +101,9 @@ class JsonCatalogRepository:
             key=_field(data, "key", str, default=""),
             key_confidence=float(_field(data, "key_confidence", int, float, default=0.0)),
             loudness_lufs=float(_field(data, "loudness_lufs", int, float)),
-            moods={name: float(_field(moods, name, int, float)) for name in moods},
+            moods=_numbers(data, "moods"),
             feature_set=_field(data, "feature_set", str, default=self.feature_set),
+            extra=_numbers(data, "extra"),
         )
         return Track(
             song_id=_field(entry, "song_id", str),

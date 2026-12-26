@@ -174,6 +174,10 @@ pamiršti neįmanoma:
 ((TempoCriterion(), 0.10),)
 ```
 
+Jei kriterijui reikia skaičiaus, kurio daina iki šiol neturėjo (pvz., kiek tolygus būgnų pulsas), jis kataloge rašomas į dainos `extra`:
+`"extra": {"rhythm": 0.8}`. Programa jį perskaito nežinodama, ką jis reiškia, o kriterijus pasiima pagal vardą. Ką daryti, kai dainoje
+tokio skaičiaus nėra, sprendžia pats kriterijus.
+
 Paaiškinimuose kriterijus rodomas savo vardu. Jei nori lietuviško, įrašyk jį į `domain/messages.py`.
 
 **Kur kode.** `domain/scoring.py`, lentelė `DEFAULT_CRITERIA`. Iš jos gaunami `DEFAULT_STRATEGIES` ir `DEFAULT_WEIGHTS`.
@@ -502,7 +506,7 @@ programa parašo jos id ir priežastį.
 | vektorius | jame tiek tikrų skaičių, kiek priklauso jo modeliui (dabar 256), o jų kvadratų suma lygi 1 (toks vektorius vadinamas normalizuotu) |
 | tempas | daugiau už 0 ir ne daugiau kaip 1000 |
 | nuotaikos ir pasitikėjimas tonacija | nuo 0 iki 1 |
-| garsumas | bet koks tikras skaičius |
+| garsumas ir papildomi skaičiai `extra` | bet koks tikras skaičius |
 
 **Kodėl.** Vienas blogas skaičius sugadina visą sąrašą: daina, kurios tempas „ne skaičius“ (`NaN`), atsidurdavo pirma, nes jos balo su
 kitais palyginti neįmanoma. O dėl vienos blogos dainos neturi dingti visos kitos.
@@ -570,6 +574,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Daina gali turėti papildomų skaičių `extra`, jų vardų programa netikrina | naujam kriterijui reikėjo keisti septynis failus, nors žadėta viena klasė ir vienas įrašas | `test_new_criterion_needs_no_change_to_the_rest_of_the_program` faile `tests/test_scoring.py` |
 | Yra tonacijos filtras `--key` | I etapas jį žadėjo funkcijų lentelėje ir antrame scenarijuje, bet jo nebuvo | `python -m timbre --song-id t-0000 --tenant bendras --key 8A` |
 | Ieškoti galima ir pagal dainą, kurios kataloge dar nėra: `search_similar` | `search` priima tik id, o ką tik įkelta daina jo neturi. To reikės III etapo svetainei | `test_query_does_not_have_to_be_in_the_catalog` faile `tests/test_search_service.py` |
 | Vektoriaus ilgis priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_length_depends_on_the_model` faile `tests/test_models.py` |
@@ -601,8 +606,8 @@ pasikeitė kode, rašoma tik čia.
 
 **Klaidų kodų yra šeši, ne keturi** (docs/2, 1 skyrius). `KATALOGO_KLAIDA` programa rodė jau tada, `KELIOS_DAINOS` atsirado vėliau.
 
-**Naujam kriterijui neužteko klasės ir vieno įrašo** (docs/2, 5 skyrius): dar reikėjo svorio kitame faile (vėliau pataisyta). Ko reikia
-dabar, parašyta [2 skyriuje](#kodėl-kiekvienas-kriterijus-yra-atskira-klasė).
+**Naujam kriterijui neužteko klasės ir vieno įrašo** (docs/2, 5 skyrius): dar reikėjo svorio kitame faile, o naujam dainos skaičiui –
+vietos (vėliau pataisyta). Ko reikia dabar, parašyta [2 skyriuje](#kodėl-kiekvienas-kriterijus-yra-atskira-klasė).
 
 **Savą ašį turi tik šešios dokumento dainos** (docs/2, 9 skyriaus 3 punktas). Kitoms vektoriaus kryptis parenkama atsitiktinai
 ([8 skyrius](#kaip-sugalvoti-vektoriai)).

@@ -329,28 +329,28 @@ def test_no_two_criteria_share_a_name():
     assert len(names) == len(set(names))
 
 
-def test_new_criterion_counts_without_a_change_to_the_code_that_adds_up():
-    # Arrange: a sixth criterion that exists only here
-    class SameKeyLetterCriterion:
-        name = "key_letter"
+def test_new_criterion_needs_no_change_to_the_rest_of_the_program():
+    # Arrange: a sixth criterion and a measurement that exist only in this test
+    class EnergyCriterion:
+        name = "energy"
 
         def score(self, query: Features, candidate: Features) -> float:
-            return float(query.key[-1:] == candidate.key[-1:])
+            return 1.0 - abs(query.extra["energy"] - candidate.extra["energy"])
 
-    query = make_track("Q", "Query", "A", make_features(key="8A"))
-    candidate = make_track("C", "Candidate", "B", make_features(key="8B"))
+    query = make_track("Q", "Query", "A", replace(make_features(), extra={"energy": 0.9}))
+    candidate = make_track("C", "Candidate", "B", replace(make_features(), extra={"energy": 0.5}))
 
     # Act
     scored = score_track(
         query,
         candidate,
-        {"tempo": 1.0, "key_letter": 1.0},
-        {**DEFAULT_STRATEGIES, "key_letter": SameKeyLetterCriterion()},
+        {"tempo": 1.0, "energy": 1.0},
+        {**DEFAULT_STRATEGIES, "energy": EnergyCriterion()},
     )
 
-    # Assert: the tempo gives 1, the new criterion 0
-    assert scored.criterion_scores["key_letter"] == 0.0
-    assert scored.total_score == pytest.approx(0.5)
+    # Assert: the tempo gives 1, the new criterion 0.6
+    assert scored.criterion_scores["energy"] == pytest.approx(0.6)
+    assert scored.total_score == pytest.approx(0.8)
 
 
 @pytest.mark.stage2

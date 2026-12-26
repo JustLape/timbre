@@ -22,6 +22,8 @@ class Features:
     loudness_lufs: float
     moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
     feature_set: str = "synthetic-v1"  # the model that made the vector, one of VECTOR_LENGTHS
+    # Any other measurements, by name. A new criterion can use one without a new field here.
+    extra: dict[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.feature_set not in VECTOR_LENGTHS:
@@ -46,6 +48,9 @@ class Features:
         for name, value in self.moods.items():
             if not 0.0 <= value <= 1.0:
                 raise ValueError(messages.mood_out_of_range(name, value))
+        for name, value in self.extra.items():
+            if not math.isfinite(value):
+                raise ValueError(messages.extra_not_a_number(name, value))
 
 
 @dataclass(frozen=True)
