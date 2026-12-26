@@ -61,6 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m timbre",
         description="Timbre — panašiai skambančių dainų paieška pagal dainos garsą.",
+        allow_abbrev=False,  # "--r" must not be guessed as "--remove"
     )
     # Exactly one of the two: the owner of a song knows its id, a visitor knows only the title.
     song = parser.add_mutually_exclusive_group(required=True)
@@ -184,10 +185,16 @@ def _print_skipped(repo: JsonCatalogRepository, tenant_id: str) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     _use_utf8_output()
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    # An argument that would do nothing is refused, so that nobody thinks it worked.
+    if args.artist is not None and args.title is None:
+        parser.error("--artist tinka tik kartu su --title")
+    if args.remove and args.json:
+        parser.error("--json tinka tik paieškai, o --remove šalina dainą")
 
     try:
-        weights = parse_weights(args.weights) if args.weights else dict(DEFAULT_WEIGHTS)
+        weights = dict(DEFAULT_WEIGHTS) if args.weights is None else parse_weights(args.weights)
         repo = JsonCatalogRepository(args.catalog)
         service = SearchService(repo)
 

@@ -4,6 +4,7 @@ Where the songs come from is not known here. The catalog is given to the constru
 injection): tests give one in memory, the program gives one in a file.
 """
 
+import math
 from collections.abc import Mapping
 
 from ..domain import messages
@@ -154,6 +155,12 @@ class SearchService:
                 ErrorCode.INVALID_FILTER,
                 messages.artist_limit_too_small(artist_limit),
             )
+        for tempo in (filters.bpm_min, filters.bpm_max):
+            if tempo is not None and not math.isfinite(tempo):
+                raise TimbreError(
+                    ErrorCode.INVALID_FILTER,
+                    messages.tempo_limit_not_a_number(tempo),
+                )
         if (
             filters.bpm_min is not None
             and filters.bpm_max is not None

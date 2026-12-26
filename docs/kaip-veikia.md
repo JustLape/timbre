@@ -404,10 +404,15 @@ Išėjimo kodas 0 reiškia, kad pavyko, 1 – kad užklausos įvykdyti nepavyko,
 | `DAINA_NERASTA` | tokios dainos nėra arba ji ne tavo |
 | `NETINKAMAS_SVORIS` | svoris už ribų, ne skaičius arba nežinomas kriterijus |
 | `NULINIAI_SVORIAI` | visi svoriai lygūs nuliui |
-| `NETINKAMAS_FILTRAS` | prašoma nulio dainų, tempo „nuo“ didesnis už „iki“ |
+| `NETINKAMAS_FILTRAS` | prašoma nulio dainų, tempo „nuo“ didesnis už „iki“, tempo riba – ne skaičius (`nan`) |
 | `KATALOGO_KLAIDA` | nėra katalogo failo arba jis sugadintas |
 
-`--artist-limit 0` irgi yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
+Taisyklė viena: ko programa negali įvykdyti, to nenutyli.
+
+- `--artist-limit 0` yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
+- `--weights ""` yra klaida, o ne numatytieji svoriai.
+- `--artist` be `--title` ir `--json` su `--remove` nieko nedarytų, todėl atmetami.
+- Argumentą reikia parašyti visą. Anksčiau `--r` būdavo suprantamas kaip `--remove`, ir viena raidė galėjo ištrinti dainą.
 
 **Kur kode.** `domain/errors.py`, tekstai `domain/messages.py`.
 
@@ -534,6 +539,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Argumentas, kuris nieko nedarytų, atmetamas: `--bpm-min nan`, `--weights ""`, `--artist` be `--title`, `--json` su `--remove`, sutrumpintas `--r` | programa juos tyliai priimdavo ir darydavo ne tai, ko prašyta | paleisk `python -m timbre --song-id t-0000 --tenant bendras --bpm-min nan` |
 | Filtras kaltinamas tik tada, kai jį atlaisvinus dainų būtų daugiau. Tą patį pasako ir `--json` | `--limit 150 --bpm-min 60.5` kaltino tempą, nors be jo rezultatas toks pat; JSON apie filtrą tylėjo | `--limit 150 --bpm-min 60.5` rašo „ne dėl filtrų“; `--bpm-min 900 --json` turi raktą `labiausiai_ribojes_filtras` |
 | Užklausos atlikėjo dainos nebeužima kandidatų vietų | jos vis tiek išmetamos vėliau, o kitų atlikėjų dainoms vietos neužtekdavo | „pagal atlikėjo limitą 83“ vietoj 82; `test_songs_by_the_query_artist_do_not_take_the_places_of_others` faile `tests/test_search_service.py` |
 | Pati užklausa kitu vardu nebegrįžta | kandidatai buvo lyginami tik tarpusavyje | `test_copy_of_the_query_under_another_name_is_a_duplicate` faile `tests/test_search_service.py` |

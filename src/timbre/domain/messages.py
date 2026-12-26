@@ -35,6 +35,10 @@ def artist_limit_too_small(artist_limit: int) -> str:
     return f"dainų iš to paties atlikėjo turi būti bent viena, gauta {artist_limit}"
 
 
+def tempo_limit_not_a_number(value: float) -> str:
+    return f"tempo riba turi būti skaičius, gauta {value}"
+
+
 def empty_tempo_range(bpm_min: float, bpm_max: float) -> str:
     return f"tempo intervalas tuščias: {bpm_min} > {bpm_max}"
 

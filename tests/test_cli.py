@@ -74,6 +74,33 @@ def test_filters_have_lithuanian_names():
     assert set(FILTER_NAMES) == {"bpm", "instrumental"}
 
 
+def test_empty_weights_are_not_the_default_ones(capsys):
+    # Act
+    exit_code = main(["--song-id", "s-1", "--tenant", "t-77", "--weights", ""])
+
+    # Assert
+    assert exit_code == 1
+    assert capsys.readouterr().err.startswith("[NETINKAMAS_SVORIS] ")
+
+
+@pytest.mark.parametrize(
+    ("arguments", "refused"),
+    [
+        (["--artist", "Kepler Grove"], "--artist"),  # only narrows a title
+        (["--remove", "--json"], "--json"),  # there are no results to print
+        (["--rem"], "--rem"),  # a shortened name could remove a song by accident
+    ],
+)
+def test_arguments_that_would_be_ignored_or_guessed_are_refused(arguments, refused, capsys):
+    # Act
+    with pytest.raises(SystemExit) as info:
+        main(["--song-id", "s-1", "--tenant", "t-77", *arguments])
+
+    # Assert: the last line is the reason, the lines above it are the usage
+    assert info.value.code == 2
+    assert refused in capsys.readouterr().err.splitlines()[-1]
+
+
 def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
     # Arrange: a damaged shared song, one of another tenant and one without an owner
     path = write_catalog(

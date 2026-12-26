@@ -1,5 +1,7 @@
 """The whole search, from a request to results, over a catalog in memory."""
 
+import math
+
 import pytest
 
 from tests.conftest import build_features, build_track
@@ -379,3 +381,15 @@ def test_filter_is_not_blamed_for_songs_that_could_not_be_results():
     # Assert
     assert [item.track.song_id for item in result.items] == ["other"]
     assert result.most_restricting_filter is None
+
+
+@pytest.mark.parametrize("side", ["bpm_min", "bpm_max"])
+@pytest.mark.parametrize("limit", [math.nan, math.inf, -math.inf])
+def test_tempo_limit_that_is_not_a_number_is_an_invalid_filter(side, limit):
+    # Arrange: nothing is smaller or larger than NaN, so such a filter would let every song through
+    service = make_service([build_track("Q", title="Query", artist="Me")])
+
+    # Act & Assert
+    with pytest.raises(TimbreError) as info:
+        service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(**{side: limit}))
+    assert info.value.code is ErrorCode.INVALID_FILTER
