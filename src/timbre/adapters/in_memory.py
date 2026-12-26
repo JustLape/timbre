@@ -24,9 +24,7 @@ def passes_bpm(track: Track, filters: FilterSpec) -> bool:
     bpm = track.features.bpm
     if filters.bpm_min is not None and bpm < filters.bpm_min:
         return False
-    if filters.bpm_max is not None and bpm > filters.bpm_max:
-        return False
-    return True
+    return not (filters.bpm_max is not None and bpm > filters.bpm_max)
 
 
 def passes_instrumental(track: Track, filters: FilterSpec) -> bool:

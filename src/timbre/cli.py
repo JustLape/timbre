@@ -10,6 +10,7 @@ Išėjimo kodai: 0 pavyko · 1 TimbreError arba katalogo failo klaida ·
 """
 
 import argparse
+import io
 import json
 import sys
 from collections.abc import Sequence
@@ -34,10 +35,8 @@ def _use_utf8_output() -> None:
     šioje mašinoje — tai ne teorinė rizika.
     """
     for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
-        except (AttributeError, OSError):
-            pass
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8")
 
 
 def parse_weights(text: str) -> dict[str, float]:

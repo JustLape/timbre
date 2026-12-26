@@ -15,12 +15,11 @@ Du dalykai čia svarbesni už patį radimą:
 
 import pytest
 
+from tests.conftest import build_track
 from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
 from timbre.domain.constants import SHARED_CATALOG
 from timbre.domain.errors import ErrorCode, TimbreError
-
-from tests.conftest import build_track
 
 
 def test_daina_randama_pagal_pavadinima_ir_atlikeja(catalog_with_two_accounts):

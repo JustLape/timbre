@@ -6,13 +6,12 @@ nepaveikia nei vienas kito, nei demonstracijos duomenų.
 
 import pytest
 
+from tests.conftest import build_features, build_track
 from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
-from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.constants import MOOD_INSTRUMENTAL
+from timbre.domain.errors import ErrorCode, TimbreError
 from timbre.domain.models import FilterSpec
-
-from tests.conftest import build_features, build_track
 
 
 def make_service(tracks) -> SearchService:
@@ -54,7 +53,7 @@ def test_dalinis_rezultatas_nurodo_labiausiai_ribojusi_filtra(filter_catalog_tra
 
 def test_dublikatu_salinimas_nenurodo_ribojusio_filtro(document_query, document_candidates):
     # Arrange — jokių filtrų; rezultatų mažiau vien dėl dublikatų ir atlikėjo limito
-    service = make_service([document_query] + document_candidates)
+    service = make_service([document_query, *document_candidates])
 
     # Act
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
@@ -66,7 +65,7 @@ def test_dublikatu_salinimas_nenurodo_ribojusio_filtro(document_query, document_
 
 def test_nerastos_dainos_uzklausa_kelia_daina_nerasta(document_query, document_candidates):
     # Arrange
-    service = make_service([document_query] + document_candidates)
+    service = make_service([document_query, *document_candidates])
 
     # Act & Assert
     with pytest.raises(TimbreError) as info:
@@ -76,7 +75,7 @@ def test_nerastos_dainos_uzklausa_kelia_daina_nerasta(document_query, document_c
 
 def test_kiekvienas_rezultatas_turi_bent_du_paaiskinimus(document_query, document_candidates):
     # Arrange
-    service = make_service([document_query] + document_candidates)
+    service = make_service([document_query, *document_candidates])
 
     # Act
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
@@ -203,7 +202,7 @@ def test_pasalinimo_skaitikliai_tikrai_skaiciuoja(document_query, document_candi
     """Mutacija, paverčianti visus `removal_counts` nuliais, nebuvo pagauta."""
     # Arrange — dokumento rinkinyje K2 yra dublikatas, o K6 ir K3 krenta
     # pagal atlikėjo limitą
-    service = make_service([document_query] + document_candidates)
+    service = make_service([document_query, *document_candidates])
 
     # Act
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)

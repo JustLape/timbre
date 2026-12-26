@@ -13,6 +13,7 @@ realizacija, nekeičiant pagrindinio modulio.
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 from ..domain.models import CandidatePool, Features, FilterSpec, Track
 from .in_memory import InMemoryCatalog
@@ -54,7 +55,7 @@ class JsonCatalogRepository:
         self.skipped: list[tuple[str, str]] = skipped
         self._catalog = InMemoryCatalog(tracks)
 
-    def _build_track(self, entry: dict) -> Track:
+    def _build_track(self, entry: dict[str, Any]) -> Track:
         features_raw = entry["features"]
         features = Features(
             vector=tuple(float(x) for x in features_raw["vector"]),

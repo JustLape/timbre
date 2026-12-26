@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ErrorCode(str, Enum):
+class ErrorCode(StrEnum):
     DAINA_NERASTA = "DAINA_NERASTA"
     NULINIAI_SVORIAI = "NULINIAI_SVORIAI"
     NETINKAMAS_SVORIS = "NETINKAMAS_SVORIS"

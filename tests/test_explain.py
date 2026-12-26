@@ -7,11 +7,10 @@ garantuoja bent du paaiškinimus kiekvienam rezultatui, tad garantija turi būti
 tikrinama, o ne tik pažadėta.
 """
 
+from tests.conftest import DOCUMENT_WEIGHTS, build_features, build_track
 from timbre.domain.constants import MOOD_DARK, MOOD_INSTRUMENTAL
 from timbre.domain.explain import explain
 from timbre.domain.scoring import DEFAULT_STRATEGIES, score_track
-
-from tests.conftest import DOCUMENT_WEIGHTS, build_features, build_track
 
 
 def score(query, candidate):

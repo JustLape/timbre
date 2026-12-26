@@ -22,7 +22,7 @@ def test_remix_atmetamas_kaip_dublikatas_pagal_pavadinima(scored_factory):
     ]
 
     # Act
-    kept, removed = remove_duplicates(scored, {})
+    kept, _removed = remove_duplicates(scored, {})
 
     # Assert
     assert [item.track.song_id for item in kept] == ["K1"]
@@ -37,7 +37,7 @@ def test_dublikatas_atmetamas_pagal_kosinusa_virs_098(scored_factory):
     pairwise = {("A", "B"): 0.99}
 
     # Act
-    kept, removed = remove_duplicates(scored, pairwise)
+    kept, _removed = remove_duplicates(scored, pairwise)
 
     # Assert
     assert [item.track.song_id for item in kept] == ["A"]
@@ -52,7 +52,7 @@ def test_panasus_bet_skirtingas_pavadinimas_nera_dublikatas(scored_factory):
     pairwise = {("A", "B"): 0.95}
 
     # Act
-    kept, removed = remove_duplicates(scored, pairwise)
+    kept, _removed = remove_duplicates(scored, pairwise)
 
     # Assert
     assert [item.track.song_id for item in kept] == ["A", "B"]
@@ -78,7 +78,7 @@ def test_uzklausos_atlikejo_daina_ismetama_visada(document_scored):
     assert document_scored[0].track.song_id == "K6"
 
     # Act
-    kept, removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)
+    kept, _removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)
 
     # Assert
     assert "K6" not in [item.track.song_id for item in kept]
@@ -87,7 +87,7 @@ def test_uzklausos_atlikejo_daina_ismetama_visada(document_scored):
 def test_atlikejo_limitas_palieka_auksciausia_bala(document_scored):
     # Arrange — K1 (0,908) ir K3 (0,883) abi yra Kepler Grove dainos
     # Act
-    kept, removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)
+    kept, _removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)
 
     # Assert
     kepler = [item.track.song_id for item in kept if item.track.artist == "Kepler Grove"]

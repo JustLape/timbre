@@ -17,14 +17,14 @@ GERAS_VEKTORIUS = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
 
 
 def make(**pakeitimai):
-    laukai = dict(
-        vector=GERAS_VEKTORIUS,
-        bpm=124.0,
-        key="8A",
-        key_confidence=0.81,
-        loudness_lufs=-8.2,
-        moods={"instrumentinė": 0.93},
-    )
+    laukai = {
+        "vector": GERAS_VEKTORIUS,
+        "bpm": 124.0,
+        "key": "8A",
+        "key_confidence": 0.81,
+        "loudness_lufs": -8.2,
+        "moods": {"instrumentinė": 0.93},
+    }
     laukai.update(pakeitimai)
     return Features(**laukai)
 
@@ -47,13 +47,13 @@ def test_per_trumpas_vektorius_kelia_value_error():
 def test_nan_vektoriuje_kelia_value_error():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
-        make(vector=(float("nan"),) + GERAS_VEKTORIUS[1:])
+        make(vector=(float("nan"), *GERAS_VEKTORIUS[1:]))
 
 
 def test_begalybe_vektoriuje_kelia_value_error():
     # Act & Assert
     with pytest.raises(ValueError, match="skaičius"):
-        make(vector=(float("inf"),) + GERAS_VEKTORIUS[1:])
+        make(vector=(float("inf"), *GERAS_VEKTORIUS[1:]))
 
 
 @pytest.mark.parametrize("bloga_reiksme", [-0.1, 1.5])
