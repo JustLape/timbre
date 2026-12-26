@@ -55,7 +55,7 @@ dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisy
 | pridedi garso modelį | `domain/constants.py`: eilutė lentelėje `VECTOR_LENGTHS`. Ribas 0,98 (dublis) ir 0,85 („labai panašus skambėjimas“) teks išmatuoti iš naujo | formulės, atrankos eilė |
 | pridedi filtrą | `domain/models.py:FilterSpec`, `adapters/in_memory.py`: funkcija ir įrašas `FILTERS`, `cli.py`: argumentas ir pavadinimas | balai, atranka, kalto filtro paieška |
 | katalogo formą | generatorius, `adapters/json_catalog.py`, [data/CONTEXT.md](data/CONTEXT.md) | `domain/`, `app/` |
-| saugyklą (JSON į duomenų bazę) | naujas failas aplanke `adapters/`, viena eilutė `cli.py` | `domain/`, `app/` |
+| saugyklą (JSON į duomenų bazę) | naujas failas aplanke `adapters/`, viena eilutė `cli.py`, viena – `tests/test_repository_contract.py` | `domain/`, `app/` |
 | naudotojo tekstą | `domain/messages.py` arba `cli.py` ir jį tikrinantis testas | skaičiai |
 
 Pagal ICM šis failas tik rodytų kelią, o čia yra ir turinio. Taip padaryta tyčia: kodo failų vos keliolika, tad vieno ekrano pakanka.
