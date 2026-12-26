@@ -1,7 +1,9 @@
 # Kaip veikia Timbre ir kodėl būtent taip
 
-Čia atsakoma į klausimą „kodėl?“. Kiekviena tema turi tą pačią formą: kas daroma, kodėl, pavyzdys su tikrais skaičiais, kodėl ne
-kitaip ir kur tai yra kode. Kelias `domain/scoring.py` reiškia `src/timbre/domain/scoring.py`.
+Čia atsakoma į klausimą „kodėl?“. Kiekviena tema eina ta pačia eile: kas daroma, kodėl, pavyzdys su tikrais skaičiais, kodėl ne
+kitaip, kur kode. Dalis, kurios nereikia, praleista. Kelias `domain/scoring.py` reiškia `src/timbre/domain/scoring.py`.
+
+Du žodžiai kartosis visur. **Užklausa** yra daina, pagal kurią ieškoma. **Kandidatas** yra daina, kuri dar gali patekti į atsakymą.
 
 | Skyrius | Į ką atsako |
 |---|---|
@@ -60,8 +62,7 @@ nesutaptų, ir testai tikrintų ne tą kodą, kuris veikia iš tikrųjų.
 
 ### Duomenys nekeičiami vietoje
 
-**Kas daroma.** Daina, filtrai ir rezultatas (`domain/models.py`) po sukūrimo nebesikeičia. Kiekvienas žingsnis grąžina naują
-reikšmę.
+**Kas daroma.** Sukurta daina, filtrai ar rezultatas (`domain/models.py`) nebekeičiami. Kiekvienas žingsnis grąžina naują reikšmę.
 
 **Kodėl.** Vienas žingsnis negali tyliai sugadinti to, ką naudoja kitas.
 
@@ -283,7 +284,7 @@ atmetė. Ji tik surikiuoja, o šios dainos liko už prašyto dešimtuko ribos.
 
 ### Filtrai taikomi ieškant, ne po paieškos
 
-**Kas daroma.** Pirma atmetamos netinkančios dainos, tada iš likusių paimama 200 panašiausių. Jos vadinamos **kandidatais**.
+**Kas daroma.** Pirma atmetamos netinkančios dainos, tada iš likusių paimama 200 panašiausių. Tik jos tampa kandidatais.
 
 **Kodėl ne kitaip.** Jei pirma paimtum 200 panašiausių ir tik tada filtruotum, siauras filtras paliktų vos kelias, nors kataloge
 tinkančių yra daugiau.
@@ -371,7 +372,7 @@ Išėjimo kodas 0 reiškia, kad pavyko, 1 – kad užklausos įvykdyti nepavyko,
 | `DAINA_NERASTA` | tokios dainos nėra arba ji ne tavo |
 | `NETINKAMAS_SVORIS` | svoris už ribų, ne skaičius arba nežinomas kriterijus |
 | `NULINIAI_SVORIAI` | visi svoriai lygūs nuliui |
-| `NETINKAMAS_FILTRAS` | prašoma nulis dainų, tempo „nuo“ didesnis už „iki“ |
+| `NETINKAMAS_FILTRAS` | prašoma nulio dainų, tempo „nuo“ didesnis už „iki“ |
 | `KATALOGO_KLAIDA` | nėra katalogo failo |
 
 `--artist-limit 0` irgi yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
@@ -442,8 +443,9 @@ Prie dainos įrašyta, kas sukūrė jos vektorių (`feature_set`). Kito modelio 
 
 ### Kaip sugalvoti vektoriai
 
-**Kas daroma.** Dainų požymiai sugalvoti, ne išmatuoti iš garso. Juos kuria `scripts/seed_catalog.py`. Atsitiktiniai skaičiai visada
-prasideda nuo tos pačios pradžios (`SEED`), todėl kiekvienas paleidimas sukuria tą patį failą.
+**Kas daroma.** Dainos ir jų skaičiai (tempas, tonacija, vektorius) sugalvoti, ne išmatuoti iš garso. Juos kuria
+`scripts/seed_catalog.py`. Atsitiktiniai skaičiai visada prasideda nuo tos pačios pradžios (`SEED`), todėl kiekvienas paleidimas sukuria
+tą patį failą.
 
 **Kaip gaunamas norimas panašumas.** Užklausa `t-0000` rodo tiksliai pirmos ašies kryptimi. Kitos dainos vektorius sudedamas iš dviejų
 dalių: tiek, kiek reikia panašumui, ta pačia kryptimi, o likusi dalis – statmena kryptimi.
