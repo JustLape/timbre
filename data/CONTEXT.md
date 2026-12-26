@@ -44,7 +44,7 @@ Vienas darbas: laikyti `catalog.json`, iš kurio programa ima visas dainas. Dain
 
 Dainai privalomi visi laukai, išskyrus `key`, `key_confidence` ir `moods`: jų gali nežinoti. Be privalomo lauko arba su
 [netinkamu skaičiumi](../docs/kaip-veikia.md#bloga-daina-praleidžiama-o-ne-sustabdo-programą) daina praleidžiama, ir programa parašo
-kodėl. Kitų laukų programa nepaiso, bet ir neištrina.
+kodėl. Vieno savininko `song_id` negali kartotis: antroji tokia daina praleidžiama. Kitų laukų programa nepaiso, bet ir neištrina.
 
 ## Inputs
 

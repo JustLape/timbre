@@ -59,6 +59,11 @@ class Track:
         if not self.tenant_id.strip():
             raise ValueError(messages.missing_field("tenant_id"))
 
+    @property
+    def identity(self) -> tuple[str, str]:
+        """The owner and the id. The id alone is not enough: two owners may use the same one."""
+        return self.tenant_id, self.song_id
+
 
 @dataclass(frozen=True)
 class FilterSpec:

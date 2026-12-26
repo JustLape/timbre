@@ -56,6 +56,8 @@ def not_json(error: ValueError) -> str:
 
 # --- Why a song cannot be used --------------------------------------------------------------------
 
+REPEATED_ID = "toks id šiame kataloge jau yra"
+
 
 def missing_field(name: str) -> str:
     return f"nėra lauko {name}"

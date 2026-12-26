@@ -137,6 +137,22 @@ def test_song_with_a_damaged_feature_is_skipped(tmp_path, change, reason):
     assert repo.get_track(SHARED_CATALOG, "s-2") is not None
 
 
+def test_second_song_with_the_same_owner_and_id_is_skipped(tmp_path):
+    # Arrange: one id names two songs of t-77. The song of t-88 is a different case.
+    first = {**make_entry("m-1", "t-77"), "title": "First"}
+    second = {**make_entry("m-1", "t-77"), "title": "Second"}
+    path = write_catalog(tmp_path, [first, second, make_entry("m-1", "t-88")])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    track = repo.get_track("t-77", "m-1")
+    assert track is not None and track.title == "First"
+    assert [song.reason for song in repo.skipped_for("t-77")] == ["toks id šiame kataloge jau yra"]
+    assert repo.skipped_for("t-88") == []
+
+
 def test_reason_does_not_repeat_a_long_value(tmp_path):
     # Arrange
     path = write_catalog(tmp_path, [make_entry("s-1", bpm="x" * 5000)])
@@ -266,9 +282,12 @@ def test_song_removed_by_another_program_does_not_come_back(tmp_path):
     assert ids_in(path) == ["s-1"]
 
 
-def test_same_id_of_another_tenant_stays_in_the_file(tmp_path):
-    # Arrange
-    path = write_catalog(tmp_path, [make_entry("m-1", "t-77"), make_entry("m-1", "t-88")])
+def test_all_entries_of_the_song_are_removed_and_none_of_another_tenant(tmp_path):
+    # Arrange: t-77 has the same id twice. If one entry stayed, the song would come back.
+    path = write_catalog(
+        tmp_path,
+        [make_entry("m-1", "t-77"), make_entry("m-1", "t-88"), make_entry("m-1", "t-77", bpm=90.0)],
+    )
 
     # Act
     JsonCatalogRepository(path).remove_track("t-77", "m-1")

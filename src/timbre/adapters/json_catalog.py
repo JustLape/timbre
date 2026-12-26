@@ -62,11 +62,14 @@ class JsonCatalogRepository:
         raw = self._read()
         self.feature_set: str = raw.get("feature_set", "synthetic-v1")
 
-        tracks: list[Track] = []
+        tracks: dict[tuple[str, str], Track] = {}
         skipped: list[SkippedSong] = []
         for entry in raw["tracks"]:
             try:
-                tracks.append(self._build_track(entry))
+                track = self._build_track(entry)
+                if track.identity in tracks:
+                    raise ValueError(messages.REPEATED_ID)
+                tracks[track.identity] = track
             except (ValueError, OverflowError) as error:
                 # One bad song must not take all the others down with it.
                 skipped.append(
@@ -78,7 +81,7 @@ class JsonCatalogRepository:
                 )
 
         self._skipped = skipped
-        self._catalog = InMemoryCatalog(tracks)
+        self._catalog = InMemoryCatalog(list(tracks.values()))
 
     def _build_track(self, entry: Any) -> Track:
         data = _field(entry, "features", dict)
@@ -131,7 +134,10 @@ class JsonCatalogRepository:
         return self._catalog.fetch_candidates(tenant_id, query, filters, pool_size)
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:
-        """Take the song out of the file and leave everything else in it as it was."""
+        """Take the song out of the file and leave everything else in it as it was.
+
+        All entries with this owner and id go. If a repeated one stayed, the song would come back.
+        """
         if not self._catalog.remove_track(tenant_id, song_id):
             return False
         # Read the file again: another program may have changed it since it was loaded.

@@ -66,10 +66,9 @@ class InMemoryCatalog:
         return [track for track in self._tracks if track.tenant_id == tenant_id]
 
     def get_track(self, tenant_id: str, song_id: str) -> Track | None:
-        for track in self._readable(tenant_id):
-            if track.song_id == song_id:
-                return track
-        return None
+        found = [track for track in self._readable(tenant_id) if track.song_id == song_id]
+        # False comes before True, so the tenant's own song wins over a shared one.
+        return min(found, key=lambda track: track.tenant_id == SHARED_CATALOG, default=None)
 
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
@@ -93,7 +92,7 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
-        visible = [track for track in self._searchable() if track.song_id != query.song_id]
+        visible = [track for track in self._searchable() if track.identity != query.identity]
 
         # Every filter is counted alone. If they were counted one after another, the last one would
         # always look like the strictest.

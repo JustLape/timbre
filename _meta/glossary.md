@@ -20,6 +20,7 @@
 | dalinis rezultatas | dainų rasta mažiau, negu prašyta | `is_partial` |
 | klientas, paskyra | kas naudojasi programa, pvz. `t-77` | `tenant_id` |
 | bendras katalogas | dainos, kurias mato visi, `bendras` | `SHARED_CATALOG` |
+| dainos tapatybė | kieno daina ir koks jos id. Vien id nepakanka: du savininkai gali turėti tokį patį | `Track.identity` |
 | saugykla | vieta, iš kurios programa ima dainas | `CatalogRepository` |
 | I, II, III etapas | tas pats, ką dėstytojas vadina I, II, III užduotimi | git žyma `etapas-2`, testų žyma `stage2` |
 

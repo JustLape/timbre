@@ -7,6 +7,7 @@ without any protection.
 
 import pytest
 
+from tests.conftest import build_track
 from timbre.adapters.in_memory import InMemoryCatalog
 from timbre.app.search_service import SearchService
 from timbre.domain.constants import SHARED_CATALOG
@@ -143,3 +144,29 @@ def test_own_song_is_removed_and_the_same_id_elsewhere_stays(catalog_with_two_ac
     # Assert
     assert catalog.get_track("t-77", "s-201") is None
     assert catalog.get_track("t-88", "s-201") is not None
+
+
+@pytest.mark.parametrize("own_first", [True, False])
+def test_own_song_wins_over_a_shared_one_with_the_same_id(own_first):
+    # Arrange: a tenant cannot know which ids the shared catalog uses
+    own = build_track("x", title="Own", tenant_id="t-77", axis=1)
+    shared = build_track("x", title="Shared", axis=2)
+    catalog = InMemoryCatalog([own, shared] if own_first else [shared, own])
+
+    # Act & Assert: the order in the file does not matter
+    assert catalog.get_track("t-77", "x") == own
+    assert catalog.get_track("t-88", "x") == shared
+    assert catalog.get_track(SHARED_CATALOG, "x") == shared
+
+
+def test_shared_song_with_the_id_of_the_query_can_be_a_result():
+    # Arrange: only the ids are the same, the songs are different
+    own = build_track("x", title="Own", artist="Mine", tenant_id="t-77", axis=1)
+    shared = build_track("x", title="Shared", artist="Other", cosine_to_query=0.8, axis=2)
+    service = SearchService(InMemoryCatalog([own, shared]))
+
+    # Act
+    result = service.search(tenant_id="t-77", song_id="x", filters=FilterSpec())
+
+    # Assert
+    assert [item.track for item in result.items] == [shared]

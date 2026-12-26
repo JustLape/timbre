@@ -338,6 +338,18 @@ dainų sąrašą. Atsakyme jos nemato net savininkas.
 
 **Kur kode.** `adapters/in_memory.py`, testai `tests/test_tenant_isolation.py`.
 
+### Dainą nusako ne vien id
+
+**Kas daroma.** Daina atpažįstama iš poros: kieno ji ir koks jos id. Jei įkėlei dainą su tokiu pačiu id, kokį turi bendro katalogo daina,
+`--song-id` ras tavąją, o bendroji galės būti atsakyme.
+
+**Kodėl.** Klientas nežino, kokie id kitur jau užimti. Lyginant vien id, būdavo imama ta daina, kuri faile įrašyta pirma, o kita dingdavo
+ir iš atsakymo.
+
+**Ribinis atvejis.** Jei tas pats savininkas turi dvi dainas vienodu id, antroji praleidžiama ir parašoma kodėl.
+
+**Kur kode.** `domain/models.py:Track`, savybė `identity`.
+
 ### Kliento pamiršti negalima
 
 **Kas daroma.** `tenant_id` yra privalomas kiekviename metode ir neturi numatytosios reikšmės.
@@ -428,8 +440,8 @@ atmintimi.
 
 **Kodėl.** Failą gali atsidaryti ir pamatyti savo akimis. Duomenų bazė numatyta III etapui ir atsiras kaip dar viena saugykla.
 
-**Kaip šalinama daina.** Failas perskaitomas iš naujo, nes jį galėjo pakeisti kita programa. Iš jo išimamas tik tas vienas įrašas. Visa
-kita lieka kaip buvę: ir laukai, kurių programa nepažįsta, ir kitų klientų dainos, kurių ji nesugebėjo perskaityti.
+**Kaip šalinama daina.** Failas perskaitomas iš naujo, nes jį galėjo pakeisti kita programa. Iš jo išimama tik ta daina. Visa kita
+lieka kaip buvę: ir laukai, kurių programa nepažįsta, ir kitų klientų dainos, kurių ji nesugebėjo perskaityti.
 
 **Kaip rašoma.** Pirma parašomas laikinas failas, tada jis vienu veiksmu pakeičia seną. Jei programa nutrūktų rašydama, senas failas
 liktų sveikas.
@@ -502,8 +514,9 @@ pasikeitė kode, rašoma tik čia.
 | Vardai kode angliški: `ErrorCode.TRACK_NOT_FOUND`, `SearchResult.is_partial` | kodą turi suprasti ir nemokantis lietuviškai | ekrane ir JSON matomos reikšmės tos pačios: `DAINA_NERASTA`, `dalinis_rezultatas` |
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
-| `--remove` iš failo išima tik vieną įrašą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
+| `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
+| Dainą nusako pora: savininkas ir id | kai paskyros ir bendro katalogo id sutapdavo, viena iš dviejų dainų dingdavo | du paskutiniai testai faile `tests/test_tenant_isolation.py` |
 | Daina su neįmanomu skaičiumi praleidžiama: tempas 0, nuotaika 7, nenormalizuotas vektorius | tokia daina gadindavo eilę, o tempas `NaN` ją iškeldavo į pirmą vietą | `tests/test_models.py` |
 | Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 

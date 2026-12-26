@@ -18,7 +18,10 @@ from ..domain.models import CandidatePool, FilterSpec, Track
 
 class CatalogRepository(Protocol):
     def get_track(self, tenant_id: str, song_id: str) -> Track | None:
-        """Return a readable song, or None."""
+        """Return a readable song, or None.
+
+        If a shared song and the tenant's own have the same id, return the own one.
+        """
 
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
