@@ -86,10 +86,10 @@ class FilterSpec:
 class CandidatePool:
     candidates: list[Track]
     # Songs that could be results if there were no filters. Nothing else can tell whether a filter
-    # removed anything, so there is no default value to hide behind.
+    # removed anything, so none of the counts has a default value to hide behind.
     visible_count: int
-    survivors_per_filter: dict[str, int] = field(default_factory=dict)
-    by_query_artist: int = 0  # songs that pass the filters but are by the query's artist
+    survivors_per_filter: dict[str, int]
+    by_query_artist: int  # songs that pass the filters but are by the query's artist
 
 
 @dataclass(frozen=True)
