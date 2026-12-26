@@ -427,8 +427,13 @@ atmintimi.
 
 **Kodėl.** Failą gali atsidaryti ir pamatyti savo akimis. Duomenų bazė numatyta III etapui ir atsiras kaip dar viena saugykla.
 
-**Kaip rašoma.** Prireikus pakeisti failą, pirma parašomas laikinas, tada jis vienu veiksmu pakeičia seną. Jei programa nutrūktų
-rašydama, senas failas liktų sveikas.
+**Kaip šalinama daina.** Failas perskaitomas iš naujo, nes jį galėjo pakeisti kita programa. Iš jo išimamas tik tas vienas įrašas. Visa
+kita lieka kaip buvę: ir laukai, kurių programa nepažįsta, ir kitų klientų dainos, kurių ji nesugebėjo perskaityti.
+
+**Kaip rašoma.** Pirma parašomas laikinas failas, tada jis vienu veiksmu pakeičia seną. Jei programa nutrūktų rašydama, senas failas
+liktų sveikas.
+
+**Kur kode.** `adapters/json_catalog.py:remove_track`, testai `tests/test_json_catalog.py`.
 
 ### Bloga daina praleidžiama, o ne sustabdo programą
 
@@ -482,6 +487,7 @@ pasikeitė kode, rašoma tik čia.
 | Vardai kode angliški: `ErrorCode.TRACK_NOT_FOUND`, `SearchResult.is_partial` | kodą turi suprasti ir nemokantis lietuviškai | ekrane ir JSON matomos reikšmės tos pačios: `DAINA_NERASTA`, `dalinis_rezultatas` |
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
+| `--remove` iš failo išima tik vieną įrašą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 
 ## 10. Pateiktų dokumentų patikslinimai
 

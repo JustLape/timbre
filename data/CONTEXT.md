@@ -40,7 +40,8 @@ Vienas darbas: laikyti `catalog.json`, iš kurio programa ima visas dainas. Dain
 }
 ```
 
-`feature_set` pasako, kas sukūrė vektorius. `key_confidence` – kiek tikra dėl tonacijos, nuo 0 iki 1.
+`feature_set` pasako, kas sukūrė vektorius. `key_confidence` – kiek tikra dėl tonacijos, nuo 0 iki 1. Kitų laukų programa nepaiso, bet
+ir neištrina.
 
 ## Inputs
 
@@ -56,7 +57,8 @@ Do NOT load: `catalog.json`. Jame 186 tūkst. eilučių, o formą rodo pavyzdys 
 3. Jei keiti lauko vardą, pakeisk jį ir `src/timbre/adapters/json_catalog.py`.
 4. Paleisk `python scripts/seed_catalog.py`. Tas pats skriptas visada sukuria tą patį failą.
 
-Failą keičia ir pati programa: `--remove` ištrina paskyros dainą. Grąžinti ją gali 4 žingsniu arba `git checkout data/catalog.json`.
+Failą keičia ir pati programa: `--remove` išima vieną paskyros dainą, kitų eilučių neliečia. Grąžinti ją gali 4 žingsniu arba
+`git checkout data/catalog.json`.
 
 ## Outputs
 

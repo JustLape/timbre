@@ -1,6 +1,7 @@
 """A catalog in a JSON file. This module only reads and writes the file.
 
-The file is read once. After that `InMemoryCatalog` answers all questions.
+The file is read once, and `InMemoryCatalog` answers all questions. It is read again only before a
+song is removed.
 """
 
 import json
@@ -25,11 +26,8 @@ class JsonCatalogRepository:
         if not self.path.is_file():
             raise FileNotFoundError(messages.catalog_not_found(self.path))
 
-        with self.path.open("r", encoding="utf-8") as handle:
-            raw = json.load(handle)
-
+        raw = self._read()
         self.feature_set: str = raw.get("feature_set", "synthetic-v1")
-        self.generated_with_seed = raw.get("generated_with_seed")
 
         tracks: list[Track] = []
         skipped: list[tuple[str, str]] = []
@@ -81,36 +79,35 @@ class JsonCatalogRepository:
         return self._catalog.fetch_candidates(tenant_id, query, filters, pool_size)
 
     def remove_track(self, tenant_id: str, song_id: str) -> bool:
-        """Remove the song and, if there was one, write the file again."""
-        removed = self._catalog.remove_track(tenant_id, song_id)
-        if removed:
-            self._save()
-        return removed
+        """Take the song out of the file and leave everything else in it as it was."""
+        if not self._catalog.remove_track(tenant_id, song_id):
+            return False
+        # Read the file again: another program may have changed it since it was loaded.
+        raw = self._read()
+        raw["tracks"] = [
+            entry
+            for entry in raw["tracks"]
+            if (entry.get("tenant_id"), entry.get("song_id")) != (tenant_id, song_id)
+        ]
+        self._write(raw)
+        return True
 
-    def _save(self) -> None:
-        """Write a temporary file, then swap it in: a crash cannot leave half a catalog."""
-        payload = {
-            "feature_set": self.feature_set,
-            "generated_with_seed": self.generated_with_seed,
-            "tracks": [
-                {
-                    "song_id": track.song_id,
-                    "tenant_id": track.tenant_id,
-                    "title": track.title,
-                    "artist": track.artist,
-                    "features": {
-                        "vector": list(track.features.vector),
-                        "bpm": track.features.bpm,
-                        "key": track.features.key,
-                        "key_confidence": track.features.key_confidence,
-                        "loudness_lufs": track.features.loudness_lufs,
-                        "moods": dict(track.features.moods),
-                    },
-                }
-                for track in self._catalog.all_tracks()
-            ],
-        }
+    def _read(self) -> dict[str, Any]:
+        with self.path.open("r", encoding="utf-8") as handle:
+            raw: dict[str, Any] = json.load(handle)
+        return raw
+
+    def _write(self, raw: dict[str, Any]) -> None:
+        """Write a temporary file, then swap it in: a crash cannot leave half a catalog.
+
+        The layout is the one `scripts/seed_catalog.py` uses. Otherwise every line of the file would
+        change.
+        """
         temporary = self.path.with_suffix(".json.tmp")
-        with temporary.open("w", encoding="utf-8") as handle:
-            json.dump(payload, handle, ensure_ascii=False, indent=2)
-        temporary.replace(self.path)
+        try:
+            with temporary.open("w", encoding="utf-8", newline="\n") as handle:
+                json.dump(raw, handle, ensure_ascii=False, indent=1)
+                handle.write("\n")
+            temporary.replace(self.path)
+        finally:
+            temporary.unlink(missing_ok=True)

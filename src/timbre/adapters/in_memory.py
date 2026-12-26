@@ -124,7 +124,3 @@ class InMemoryCatalog:
                 self._tracks.remove(track)
                 return True
         return False
-
-    def all_tracks(self) -> list[Track]:
-        """All songs of all tenants. Only for writing the catalog to a file."""
-        return list(self._tracks)
