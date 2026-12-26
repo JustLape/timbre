@@ -17,6 +17,7 @@ from .app.search_service import SearchService
 from .domain.constants import DEFAULT_ARTIST_LIMIT, DEFAULT_LIMIT, POOL_SIZE
 from .domain.errors import ErrorCode, TimbreError
 from .domain.models import FilterSpec, SearchResult, Track
+from .domain.scoring import DEFAULT_WEIGHTS
 
 # Names of the filters as the user sees them.
 FILTER_NAMES = {"bpm": "tempas", "instrumental": "instrumentinės"}
@@ -200,7 +201,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--json tinka tik paieškai, o --remove šalina dainą")
 
     try:
-        weights = None if args.weights is None else parse_weights(args.weights)
+        weights = DEFAULT_WEIGHTS if args.weights is None else parse_weights(args.weights)
         repo = JsonCatalogRepository(args.catalog)
         service = SearchService(repo)
 

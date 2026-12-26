@@ -12,8 +12,8 @@ Toliau trys lentelės: kuo eina daina, kur guli duomenys ir kas pajuda, kai ką 
 ## 1. Dainos kelias
 
 Programa prasideda `cli.py:main`. Ji perskaito argumentus ir atidaro **katalogą**, t. y. failą su visomis dainomis
-(`adapters/json_catalog.py`). Jei nurodei ne id, o pavadinimą, suranda dainos id. Toliau `app/search_service.py:search` iš eilės
-kviečia devynis žingsnius.
+(`adapters/json_catalog.py`). Jei nurodei ne id, o pavadinimą, suranda dainos id. Toliau `app/search_service.py` iš eilės kviečia
+devynis žingsnius: pirmus tris – `search`, likusius – `search_similar`. Antrą funkciją galima kviesti ir tiesiai, turint pačią dainą.
 
 | Nr. | Kas vyksta | Kur |
 |---|---|---|

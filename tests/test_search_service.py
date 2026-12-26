@@ -412,3 +412,37 @@ def test_songs_of_another_model_are_not_compared(second_model):
 
     # Assert
     assert [item.track.song_id for item in result.items] == ["same"]
+
+
+def test_query_does_not_have_to_be_in_the_catalog():
+    # Arrange: a song that was just uploaded and is not saved anywhere
+    uploaded = build_track("new", title="New", artist="Me", tenant_id="t-77")
+    service = make_service(
+        [build_track("s-1", title="Song", artist="One", cosine_to_query=0.8, axis=1)]
+    )
+
+    # Act
+    result = service.search_similar(tenant_id="t-77", query=uploaded, filters=FilterSpec())
+
+    # Assert
+    assert [item.track.song_id for item in result.items] == ["s-1"]
+
+
+@pytest.mark.parametrize(
+    ("wrong", "code"),
+    [
+        ({"weights": {"vector": 2.0}}, ErrorCode.INVALID_WEIGHT),
+        ({"limit": 0}, ErrorCode.INVALID_FILTER),
+    ],
+)
+def test_wrong_request_is_refused_before_any_song_is_looked_for(wrong, code):
+    # Arrange: the catalog is empty, so a search for the song would say "not found"
+    service = make_service([])
+    query = build_track("Q")
+
+    # Act & Assert
+    with pytest.raises(TimbreError) as by_id:
+        service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), **wrong)
+    with pytest.raises(TimbreError) as by_song:
+        service.search_similar(tenant_id="t-77", query=query, filters=FilterSpec(), **wrong)
+    assert by_id.value.code is by_song.value.code is code

@@ -48,7 +48,7 @@ class SearchService:
         tenant_id: str,
         song_id: str,
         filters: FilterSpec,
-        weights: Mapping[str, float] | None = None,
+        weights: Mapping[str, float] = DEFAULT_WEIGHTS,
         limit: int = DEFAULT_LIMIT,
         artist_limit: int = DEFAULT_ARTIST_LIMIT,
     ) -> SearchResult:
@@ -57,8 +57,6 @@ class SearchService:
         The request is checked first: if it is wrong, there is no point in reading the catalog.
         """
         # 1. Check the weights.
-        if weights is None:
-            weights = DEFAULT_WEIGHTS
         validate_weights(weights, DEFAULT_STRATEGIES)
 
         # 2. Check the filters and limits.
@@ -71,6 +69,32 @@ class SearchService:
                 ErrorCode.TRACK_NOT_FOUND,
                 messages.track_not_found(song_id, tenant_id),
             )
+
+        return self.search_similar(
+            tenant_id=tenant_id,
+            query=query,
+            filters=filters,
+            weights=weights,
+            limit=limit,
+            artist_limit=artist_limit,
+        )
+
+    def search_similar(
+        self,
+        *,
+        tenant_id: str,
+        query: Track,
+        filters: FilterSpec,
+        weights: Mapping[str, float] = DEFAULT_WEIGHTS,
+        limit: int = DEFAULT_LIMIT,
+        artist_limit: int = DEFAULT_ARTIST_LIMIT,
+    ) -> SearchResult:
+        """Find songs similar to the given one. It does not have to be in the catalog.
+
+        The request is checked here too, because this method can be called without `search`.
+        """
+        validate_weights(weights, DEFAULT_STRATEGIES)
+        self._validate_filters(filters, limit, artist_limit)
 
         # 4. Take the closest songs that pass the filters.
         pool = self._repo.fetch_candidates(tenant_id, query, filters, POOL_SIZE)
