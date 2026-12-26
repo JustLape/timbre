@@ -48,7 +48,7 @@ python _tools/check.py
 
 - III etapo kodo. Svetainė atsiras `src/timbre/web/`, serveris – `src/timbre/api/`, garso analizė – `src/timbre/audio/`, duomenų
   bazės saugykla – `src/timbre/adapters/`.
-- Kitų `CONTEXT.md`. Jį turi tik `data/`, nes tik ten duomenys gaminami ir keičiami. Kitų aplankų paskirtis parašyta lentelėje
-  viršuje ir jų `__init__.py` pradžioje.
+- `CONTEXT.md` kiekviename aplanke. Be šakninio, jį turi tik `data/`, nes tik ten duomenys gaminami ir keičiami. Kodo aplankų
+  paskirtis parašyta lentelėje viršuje ir jų `__init__.py` pradžioje.
 - Autoriaus užrašų. `reports/` ir `research_notes/` guli tik jo kompiuteryje. Jei juos matai, darbo būsena yra
   `reports/00-busena.md`.

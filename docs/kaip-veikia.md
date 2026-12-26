@@ -1,7 +1,9 @@
 # Kaip veikia Timbre ir kodėl būtent taip
 
-Kas ir kokia eile vyksta, rodo [CONTEXT.md](../CONTEXT.md). Čia atsakoma į klausimą „kodėl?“. Kiekviena tema eina ta pačia eile: kas daroma, kodėl, pavyzdys su tikrais skaičiais, kodėl ne
-kitaip, kur kode. Dalis, kurios nereikia, praleista. Kelias `domain/scoring.py` reiškia `src/timbre/domain/scoring.py`.
+Kas ir kokia eile vyksta, rodo [CONTEXT.md](../CONTEXT.md). Čia atsakoma į klausimą „kodėl?“.
+
+Kiekviena tema eina ta pačia eile: kas daroma, kodėl, pavyzdys su tikrais skaičiais, kodėl ne kitaip, kur kode. Dalis, kurios nereikia,
+praleista. Kelias `domain/scoring.py` reiškia `src/timbre/domain/scoring.py`.
 
 Du žodžiai kartosis visur. **Užklausa** yra daina, pagal kurią ieškoma. **Kandidatas** yra daina, kuri dar gali patekti į atsakymą.
 
