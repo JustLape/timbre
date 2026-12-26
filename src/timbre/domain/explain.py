@@ -13,19 +13,9 @@ Modulis grynas: tekstai grąžinami sąrašu, niekas nespausdinama.
 
 from collections.abc import Mapping
 
+from . import messages
 from .constants import INSTRUMENTAL_THRESHOLD, MIN_EXPLANATIONS, MOOD_INSTRUMENTAL
 from .models import Features, ScoredTrack, Track
-
-
-def _format_number(value: float) -> str:
-    """124.0 -> „124", 123.5 -> „123,5" (lietuviškas dešimtainis skirtukas)."""
-    if float(value).is_integer():
-        return str(int(value))
-    return f"{value:.1f}".replace(".", ",")
-
-
-def _format_score(value: float) -> str:
-    return f"{value:.2f}".replace(".", ",")
 
 
 def _is_tempo_doubled(query: Features, candidate: Features) -> bool:
@@ -64,30 +54,27 @@ def explain(
 
     tempo = scores.get("tempo", 0.0)
     if tempo >= 0.8:
-        first = _format_number(query_features.bpm)
-        second = _format_number(candidate_features.bpm)
-        if _is_tempo_doubled(query_features, candidate_features):
-            found.append((tempo, f"{first} ir {second} BPM - tas pats tempas dvigubai"))
-        else:
-            found.append((tempo, f"{first} ir {second} BPM"))
+        doubled = _is_tempo_doubled(query_features, candidate_features)
+        describe = messages.doubled_tempo if doubled else messages.close_tempo
+        found.append((tempo, describe(query_features.bpm, candidate_features.bpm)))
 
     mood = scores.get("mood", 0.0)
     if _both_instrumental(query_features, candidate_features):
-        found.append((mood, "abi instrumentinės"))
+        found.append((mood, messages.BOTH_INSTRUMENTAL))
     elif mood >= 0.9:
-        found.append((mood, "panaši nuotaika"))
+        found.append((mood, messages.SIMILAR_MOOD))
 
     key = scores.get("key", 0.0)
     if key >= 0.6:
-        found.append((key, "tonacijos dera"))
+        found.append((key, messages.KEYS_MATCH))
 
     loudness = scores.get("loudness", 0.0)
     if loudness >= 0.85:
-        found.append((loudness, "panašus garsumas"))
+        found.append((loudness, messages.SIMILAR_LOUDNESS))
 
     vector = scores.get("vector", 0.0)
     if vector >= 0.85:
-        found.append((vector, "labai panašus skambėjimas"))
+        found.append((vector, messages.SIMILAR_SOUND))
 
     found.sort(key=lambda pair: -pair[0])
     explanations = [text for _, text in found]
@@ -97,17 +84,6 @@ def explain(
             _fallbacks(scores, candidate.total_score, min_count - len(explanations))
         )
     return explanations
-
-
-# Kriterijų vardai paaiškinimams. Atskirti nuo vidinių raktų sąmoningai:
-# raktai yra duomenų struktūros dalis, o šie tekstai matomi naudotojui.
-_CRITERION_NAMES = {
-    "vector": "skambėjimo panašumas",
-    "tempo": "tempo sutapimas",
-    "key": "tonacijų dermė",
-    "loudness": "garsumo artumas",
-    "mood": "nuotaikos artumas",
-}
 
 
 def _fallbacks(
@@ -120,8 +96,7 @@ def _fallbacks(
     Frazių sugeneruojama tiek, kiek yra kriterijų, plius bendras balas, todėl
     garantija laikosi ir tada, kai `min_count` didesnis už 2.
     """
-    general = [f"bendras balas {_format_score(total_score)}"]
+    general = [messages.overall_score(total_score)]
     for name, score in sorted(scores.items(), key=lambda pair: -pair[1]):
-        label = _CRITERION_NAMES.get(name, name)
-        general.append(f"{label} {_format_score(score)}")
+        general.append(messages.criterion_score(name, score))
     return general[:needed]

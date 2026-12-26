@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from ..domain import messages
 from ..domain.models import CandidatePool, Features, FilterSpec, Track
 from .in_memory import InMemoryCatalog
 
@@ -29,10 +30,7 @@ class JsonCatalogRepository:
     def __init__(self, path: str | os.PathLike[str] | None = None) -> None:
         self.path = Path(path) if path is not None else DEFAULT_CATALOG_PATH
         if not self.path.is_file():
-            raise FileNotFoundError(
-                f"katalogo failas nerastas: {self.path}. "
-                f"Sugeneruokite jį komanda: python scripts/seed_catalog.py"
-            )
+            raise FileNotFoundError(messages.catalog_not_found(self.path))
 
         with self.path.open("r", encoding="utf-8") as handle:
             raw = json.load(handle)

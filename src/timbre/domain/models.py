@@ -10,6 +10,7 @@ pairwise raktai yra song_id eilutės, ne objektai.
 import math
 from dataclasses import dataclass, field
 
+from . import messages
 from .constants import VECTOR_DIM
 
 
@@ -31,12 +32,12 @@ class Features:
         to — vektorius su tuščiomis reikšmėmis paieškai grąžintų šiukšles.
         """
         if len(self.vector) != VECTOR_DIM:
-            raise ValueError(f"vektoriaus ilgis {len(self.vector)}, turi būti {VECTOR_DIM}")
+            raise ValueError(messages.wrong_vector_length(len(self.vector), VECTOR_DIM))
         for i, x in enumerate(self.vector):
             if not math.isfinite(x):
-                raise ValueError(f"vektoriaus reikšmė {i} nėra skaičius: {x!r}")
+                raise ValueError(messages.vector_value_not_a_number(i, x))
         if not 0.0 <= self.key_confidence <= 1.0:
-            raise ValueError(f"key_confidence {self.key_confidence} už intervalo [0; 1]")
+            raise ValueError(messages.key_confidence_out_of_range(self.key_confidence))
 
 
 @dataclass(frozen=True)

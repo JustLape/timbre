@@ -46,6 +46,7 @@ svarbu — paaiškinta `domain/selection.py` viršuje.
 
 from collections.abc import Mapping
 
+from ..domain import messages
 from ..domain.constants import (
     DEFAULT_ARTIST_LIMIT,
     DEFAULT_LIMIT,
@@ -114,7 +115,7 @@ class SearchService:
         if query is None:
             raise TimbreError(
                 ErrorCode.TRACK_NOT_FOUND,
-                f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra",
+                messages.track_not_found(song_id, tenant_id),
             )
 
         # 4. Kandidatai; filtrai pritaikomi paieškos metu.
@@ -168,7 +169,7 @@ class SearchService:
         if not self._repo.remove_track(tenant_id, song_id):
             raise TimbreError(
                 ErrorCode.TRACK_NOT_FOUND,
-                f"dainos {song_id!r} kliento {tenant_id!r} kataloge nėra",
+                messages.track_not_found(song_id, tenant_id),
             )
 
     def find_song(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
@@ -184,10 +185,9 @@ class SearchService:
         """
         found = self._repo.find_by_title_artist(tenant_id, title, artist)
         if not found:
-            song = f"{title!r}" if artist is None else f"{title!r} ({artist})"
             raise TimbreError(
                 ErrorCode.TRACK_NOT_FOUND,
-                f"dainos {song} kliento {tenant_id!r} kataloge nėra",
+                messages.title_not_found(title, artist, tenant_id),
             )
         return found
 
@@ -196,7 +196,7 @@ class SearchService:
         if limit <= 0:
             raise TimbreError(
                 ErrorCode.INVALID_FILTER,
-                f"rezultatų kiekis turi būti didesnis už nulį, gauta {limit}",
+                messages.limit_too_small(limit),
             )
         # Be šios patikros `--artist-limit 0` tyliai grąžintų tuščią sąrašą:
         # atlikėjo limitas išmestų visus kandidatus, ir naudotojas nesuprastų,
@@ -204,7 +204,7 @@ class SearchService:
         if artist_limit <= 0:
             raise TimbreError(
                 ErrorCode.INVALID_FILTER,
-                f"dainų iš to paties atlikėjo turi būti bent viena, gauta {artist_limit}",
+                messages.artist_limit_too_small(artist_limit),
             )
         if (
             filters.bpm_min is not None
@@ -213,7 +213,7 @@ class SearchService:
         ):
             raise TimbreError(
                 ErrorCode.INVALID_FILTER,
-                f"tempo intervalas tuščias: {filters.bpm_min} > {filters.bpm_max}",
+                messages.empty_tempo_range(filters.bpm_min, filters.bpm_max),
             )
 
     @staticmethod
@@ -227,8 +227,8 @@ class SearchService:
         for candidate in candidates:
             if candidate.features.feature_set != expected:
                 raise ValueError(
-                    f"feature_set nesutampa: užklausa {expected!r}, "
-                    f"kandidatas {candidate.song_id!r} {candidate.features.feature_set!r}"
+                    f"feature sets differ: the query has {expected!r}, "
+                    f"{candidate.song_id!r} has {candidate.features.feature_set!r}"
                 )
 
     @staticmethod

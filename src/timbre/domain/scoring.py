@@ -54,6 +54,7 @@ import math
 from collections.abc import Mapping, Sequence
 from typing import Protocol
 
+from . import messages
 from .constants import KEY_MAX_STEPS, LOUDNESS_SCALE, TEMPO_SIGMA
 from .errors import ErrorCode, TimbreError
 from .models import Features, ScoredTrack, Track
@@ -224,17 +225,17 @@ def validate_weights(
             known = ", ".join(sorted(strategies))
             raise TimbreError(
                 ErrorCode.INVALID_WEIGHT,
-                f"nežinomas kriterijus {name!r}; galimi: {known}",
+                messages.unknown_criterion(name, known),
             )
         if not 0.0 <= weight <= 1.0:
             raise TimbreError(
                 ErrorCode.INVALID_WEIGHT,
-                f"svoris {name!r} = {weight}, leistina tik [0; 1]",
+                messages.weight_out_of_range(name, weight),
             )
     if sum(weights.values()) == 0.0:
         raise TimbreError(
             ErrorCode.ZERO_WEIGHTS,
-            "svorių suma lygi nuliui, eilė būtų atsitiktinė",
+            messages.ZERO_WEIGHTS,
         )
 
 
