@@ -7,6 +7,7 @@ a missing value before a user does.
 # --- Errors ---------------------------------------------------------------------------------------
 
 ZERO_WEIGHTS = "svorių suma lygi nuliui, eilė būtų atsitiktinė"
+NO_TRACKS = "nėra dainų sąrašo „tracks“"
 
 
 def track_not_found(song_id: str, tenant_id: str) -> str:
@@ -45,7 +46,24 @@ def catalog_not_found(path: object) -> str:
     )
 
 
+def catalog_damaged(path: object, reason: str) -> str:
+    return f"katalogo failas {path} netinkamas: {reason}"
+
+
+def not_json(error: ValueError) -> str:
+    return f"tai ne UTF-8 koduotės JSON ({error})"
+
+
 # --- Why a song cannot be used --------------------------------------------------------------------
+
+
+def missing_field(name: str) -> str:
+    return f"nėra lauko {name}"
+
+
+def wrong_field(name: str, value: object) -> str:
+    """Only the start of the value: a whole vector would fill the screen."""
+    return f"netinkama lauko {name} reikšmė: {value!r:.40}"
 
 
 def wrong_vector_length(length: int, expected: int) -> str:

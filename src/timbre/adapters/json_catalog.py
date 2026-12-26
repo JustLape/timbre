@@ -5,12 +5,14 @@ song is removed.
 """
 
 import json
+import math
 import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from ..domain import messages
+from ..domain.errors import ErrorCode, TimbreError
 from ..domain.models import CandidatePool, Features, FilterSpec, Track
 from .in_memory import InMemoryCatalog, is_readable
 
@@ -28,29 +30,49 @@ class SkippedSong:
     reason: str
 
 
+def _field(data: Any, name: str, *kinds: type, default: Any = None) -> Any:
+    """Return a field of a song, or `default` if the file gives no value.
+
+    A value of another kind, or none at all without a default, is a `ValueError` with a reason.
+    """
+    value = data.get(name) if isinstance(data, dict) else None
+    if value is None:
+        value = default
+    if value is None:
+        raise ValueError(messages.missing_field(name))
+    if isinstance(value, bool) or not isinstance(value, kinds):
+        raise ValueError(messages.wrong_field(name, value))
+    return value
+
+
+def _text_or_none(data: Any, name: str) -> str | None:
+    """Return a text field of an entry that may be damaged. None if there is nothing usable."""
+    value = data.get(name) if isinstance(data, dict) else None
+    return value if isinstance(value, str) and value.strip() else None
+
+
 class JsonCatalogRepository:
     """A `CatalogRepository` over a file."""
 
     def __init__(self, path: str | os.PathLike[str] | None = None) -> None:
         self.path = Path(path) if path is not None else DEFAULT_CATALOG_PATH
         if not self.path.is_file():
-            raise FileNotFoundError(messages.catalog_not_found(self.path))
+            raise TimbreError(ErrorCode.CATALOG_ERROR, messages.catalog_not_found(self.path))
 
         raw = self._read()
         self.feature_set: str = raw.get("feature_set", "synthetic-v1")
 
         tracks: list[Track] = []
         skipped: list[SkippedSong] = []
-        for entry in raw.get("tracks", []):
+        for entry in raw["tracks"]:
             try:
                 tracks.append(self._build_track(entry))
-            except (ValueError, TypeError, KeyError) as error:
+            except (ValueError, OverflowError) as error:
                 # One bad song must not take all the others down with it.
-                owner = entry.get("tenant_id")
                 skipped.append(
                     SkippedSong(
-                        tenant_id=owner if isinstance(owner, str) else None,
-                        song_id=str(entry.get("song_id", "?")),
+                        tenant_id=_text_or_none(entry, "tenant_id"),
+                        song_id=_text_or_none(entry, "song_id") or "?",
                         reason=str(error),
                     )
                 )
@@ -58,22 +80,27 @@ class JsonCatalogRepository:
         self._skipped = skipped
         self._catalog = InMemoryCatalog(tracks)
 
-    def _build_track(self, entry: dict[str, Any]) -> Track:
-        features_raw = entry["features"]
+    def _build_track(self, entry: Any) -> Track:
+        data = _field(entry, "features", dict)
+        moods = _field(data, "moods", dict, default={})
         features = Features(
-            vector=tuple(float(x) for x in features_raw["vector"]),
-            bpm=float(features_raw["bpm"]),
-            key=str(features_raw.get("key", "")),
-            key_confidence=float(features_raw.get("key_confidence", 0.0)),
-            loudness_lufs=float(features_raw["loudness_lufs"]),
-            moods={str(k): float(v) for k, v in features_raw.get("moods", {}).items()},
+            # What is not a number becomes NaN. `Features` refuses it and says where it is.
+            vector=tuple(
+                float(value) if isinstance(value, int | float) else math.nan
+                for value in _field(data, "vector", list)
+            ),
+            bpm=float(_field(data, "bpm", int, float)),
+            key=_field(data, "key", str, default=""),
+            key_confidence=float(_field(data, "key_confidence", int, float, default=0.0)),
+            loudness_lufs=float(_field(data, "loudness_lufs", int, float)),
+            moods={name: float(_field(moods, name, int, float)) for name in moods},
             feature_set=self.feature_set,
         )
         return Track(
-            song_id=str(entry["song_id"]),
-            tenant_id=str(entry["tenant_id"]),
-            title=str(entry["title"]),
-            artist=str(entry["artist"]),
+            song_id=_field(entry, "song_id", str),
+            tenant_id=_field(entry, "tenant_id", str),
+            title=_field(entry, "title", str),
+            artist=_field(entry, "artist", str),
             features=features,
         )
 
@@ -112,15 +139,24 @@ class JsonCatalogRepository:
         raw["tracks"] = [
             entry
             for entry in raw["tracks"]
-            if (entry.get("tenant_id"), entry.get("song_id")) != (tenant_id, song_id)
+            if (_text_or_none(entry, "tenant_id"), _text_or_none(entry, "song_id"))
+            != (tenant_id, song_id)
         ]
         self._write(raw)
         return True
 
     def _read(self) -> dict[str, Any]:
-        with self.path.open("r", encoding="utf-8") as handle:
-            raw: dict[str, Any] = json.load(handle)
+        try:
+            # "utf-8-sig" also accepts the invisible mark that some Windows editors put first.
+            raw = json.loads(self.path.read_text(encoding="utf-8-sig"))
+        except ValueError as error:  # broken JSON or another encoding
+            raise self._damaged(messages.not_json(error)) from error
+        if not isinstance(raw, dict) or not isinstance(raw.get("tracks"), list):
+            raise self._damaged(messages.NO_TRACKS)
         return raw
+
+    def _damaged(self, reason: str) -> TimbreError:
+        return TimbreError(ErrorCode.CATALOG_ERROR, messages.catalog_damaged(self.path, reason))
 
     def _write(self, raw: dict[str, Any]) -> None:
         """Write a temporary file, then swap it in: a crash cannot leave half a catalog.

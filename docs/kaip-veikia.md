@@ -376,7 +376,7 @@ Išėjimo kodas 0 reiškia, kad pavyko, 1 – kad užklausos įvykdyti nepavyko,
 | `NETINKAMAS_SVORIS` | svoris už ribų, ne skaičius arba nežinomas kriterijus |
 | `NULINIAI_SVORIAI` | visi svoriai lygūs nuliui |
 | `NETINKAMAS_FILTRAS` | prašoma nulio dainų, tempo „nuo“ didesnis už „iki“ |
-| `KATALOGO_KLAIDA` | nėra katalogo failo |
+| `KATALOGO_KLAIDA` | nėra katalogo failo arba jis sugadintas |
 
 `--artist-limit 0` irgi yra klaida. Anksčiau ji tyliai grąžindavo tuščią sąrašą, ir naudotojas nesuprasdavo kodėl.
 
@@ -438,13 +438,16 @@ liktų sveikas.
 
 ### Bloga daina praleidžiama, o ne sustabdo programą
 
-**Kas daroma.** Kuriant dainą tikrinama, ar jos vektorius reikiamo ilgio, ar visi jo skaičiai tikri ir ar pasitikėjimas tarp 0 ir 1.
-Netinkama daina į paiešką nepatenka, o programa parašo jos id ir priežastį.
+**Kas daroma.** Skaitant dainą tikrinama, ar yra visi privalomi laukai, ar vektorius reikiamo ilgio, ar visi jo skaičiai tikri ir ar
+pasitikėjimas tarp 0 ir 1. Netinkama daina į paiešką nepatenka, o programa parašo jos id ir priežastį.
 
 **Kodėl.** Vektorius su tuščia reikšme sugadintų visą rikiavimą. Dėl vienos blogos dainos neturi dingti visos kitos.
 
 **Kas apie ją sužino.** Tik tas, kas ją matytų, jei ji būtų sveika: apie bendro katalogo dainą – visi, apie įkeltą – tik jos savininkas.
 Jei faile neparašyta, kieno daina, rodomas tik tokių dainų kiekis. Jų id galėtų išduoti svetimą dainą.
+
+**Kai netinka visas failas** (tai ne JSON, ne UTF-8 arba nėra dainų sąrašo `tracks`), praleisti nėra ko. Programa sustoja ir parašo
+`KATALOGO_KLAIDA`.
 
 **Kur kode.** `domain/models.py:Features`, `adapters/json_catalog.py:skipped_for`.
 
@@ -492,6 +495,7 @@ pasikeitė kode, rašoma tik čia.
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
 | Naudotojo tekstai perkelti į `domain/messages.py` | anksčiau buvo išmėtyti po penkis failus | tekstai liko tie patys |
 | `--remove` iš failo išima tik vieną įrašą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
+| Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Apie praleistą dainą pranešama su priežastimi ir tik tam, kas ją matytų | `t-77` matydavo ir `t-88` dainų id, o priežasties nematė niekas | `test_skipped_songs_are_listed_with_reasons` faile `tests/test_cli.py` |
 
 ## 10. Pateiktų dokumentų patikslinimai

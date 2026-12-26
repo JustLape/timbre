@@ -41,6 +41,13 @@ class Track:
     artist: str
     features: Features
 
+    def __post_init__(self) -> None:
+        """A song without an owner is refused: nobody would know who may see it."""
+        if not self.song_id.strip():
+            raise ValueError(messages.missing_field("song_id"))
+        if not self.tenant_id.strip():
+            raise ValueError(messages.missing_field("tenant_id"))
+
 
 @dataclass(frozen=True)
 class FilterSpec:

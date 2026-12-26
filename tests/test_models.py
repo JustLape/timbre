@@ -5,7 +5,7 @@ import math
 import pytest
 
 from timbre.domain.constants import VECTOR_DIM
-from timbre.domain.models import Features
+from timbre.domain.models import Features, Track
 
 VALID_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
 
@@ -85,3 +85,14 @@ def test_every_position_of_the_vector_is_checked():
     # Act & Assert
     with pytest.raises(ValueError, match="200"):
         make(vector=tuple(bad))
+
+
+@pytest.mark.parametrize("missing", ["song_id", "tenant_id"])
+@pytest.mark.parametrize("empty", ["", " "])
+def test_song_must_have_an_id_and_an_owner(missing, empty):
+    # Arrange
+    fields = {"song_id": "s-1", "tenant_id": "t-77", missing: empty}
+
+    # Act & Assert: without an owner nobody would know who may see the song
+    with pytest.raises(ValueError, match=missing):
+        Track(**fields, title="Title", artist="Artist", features=make())

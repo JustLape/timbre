@@ -86,3 +86,17 @@ def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
         "  s-2 – vektoriaus ilgis 1, turi būti 256",
         "Pastaba: praleista dainų, kurių savininkas nenurodytas: 1",
     ]
+
+
+def test_damaged_catalog_is_one_line_with_a_code(tmp_path, capsys):
+    # Arrange
+    path = tmp_path / "catalog.json"
+    path.write_text("{not json", encoding="utf-8")
+
+    # Act
+    exit_code = main(["--song-id", "s-1", "--tenant", "t-77", "--catalog", str(path)])
+
+    # Assert
+    assert exit_code == 1
+    (line,) = capsys.readouterr().err.splitlines()
+    assert line.startswith("[KATALOGO_KLAIDA] ")

@@ -50,6 +50,7 @@ def test_default_weight_is_the_one_in_the_document(criterion, approved):
         (ErrorCode.ZERO_WEIGHTS, "NULINIAI_SVORIAI"),
         (ErrorCode.INVALID_WEIGHT, "NETINKAMAS_SVORIS"),
         (ErrorCode.INVALID_FILTER, "NETINKAMAS_FILTRAS"),
+        (ErrorCode.CATALOG_ERROR, "KATALOGO_KLAIDA"),
     ],
 )
 def test_error_code_is_shown_under_its_lithuanian_name(code, text):

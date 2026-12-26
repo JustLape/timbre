@@ -222,7 +222,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"[{error.code.value}] {error.message}", file=sys.stderr)
         return 1
     except OSError as error:
-        print(f"[KATALOGO_KLAIDA] {error}", file=sys.stderr)
+        print(f"[{ErrorCode.CATALOG_ERROR.value}] {error}", file=sys.stderr)
         return 1
 
     print(format_json(result) if args.json else format_table(result))

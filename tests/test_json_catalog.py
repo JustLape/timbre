@@ -8,13 +8,144 @@ import pytest
 from tests.conftest import catalog_text, make_entry, write_catalog
 from timbre.adapters.json_catalog import JsonCatalogRepository
 from timbre.domain.constants import SHARED_CATALOG
+from timbre.domain.errors import ErrorCode, TimbreError
 
 
 def ids_in(path: Path) -> list[str]:
     return [entry["song_id"] for entry in json.loads(path.read_text(encoding="utf-8"))["tracks"]]
 
 
+# --- Reading the file -----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["", "{not json", "[1, 2]", '{"tracks": null}', '{"name": "some other file"}'],
+)
+def test_file_that_is_not_a_catalog_is_a_catalog_error(tmp_path, text):
+    # Arrange
+    path = tmp_path / "catalog.json"
+    path.write_text(text, encoding="utf-8")
+
+    # Act & Assert: the message says which file is wrong
+    with pytest.raises(TimbreError) as info:
+        JsonCatalogRepository(path)
+    assert info.value.code is ErrorCode.CATALOG_ERROR
+    assert str(path) in info.value.message
+
+
+def test_file_in_another_encoding_is_a_catalog_error(tmp_path):
+    # Arrange: cp1257 is the old encoding of Lithuanian Windows
+    path = tmp_path / "catalog.json"
+    path.write_text(catalog_text([{**make_entry("s-1"), "title": "Žiema"}]), encoding="cp1257")
+
+    # Act & Assert
+    with pytest.raises(TimbreError) as info:
+        JsonCatalogRepository(path)
+    assert info.value.code is ErrorCode.CATALOG_ERROR
+
+
+def test_missing_file_is_a_catalog_error(tmp_path):
+    # Act & Assert
+    with pytest.raises(TimbreError) as info:
+        JsonCatalogRepository(tmp_path / "missing.json")
+    assert info.value.code is ErrorCode.CATALOG_ERROR
+    assert "missing.json" in info.value.message
+
+
+def test_invisible_mark_at_the_start_of_the_file_does_not_matter(tmp_path):
+    # Arrange: some Windows editors put a mark (BOM) in front of the text
+    path = tmp_path / "catalog.json"
+    path.write_text(catalog_text([make_entry("s-1")]), encoding="utf-8-sig")
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    assert repo.get_track(SHARED_CATALOG, "s-1") is not None
+
+
+@pytest.mark.parametrize("empty", [{}, {"key": None, "key_confidence": None, "moods": None}])
+def test_key_and_moods_may_be_unknown(tmp_path, empty):
+    # Arrange
+    entry = make_entry("s-1")
+    for name in ("key", "key_confidence", "moods"):
+        del entry["features"][name]
+    entry["features"].update(empty)
+
+    # Act
+    track = JsonCatalogRepository(write_catalog(tmp_path, [entry])).get_track("t-77", "s-1")
+
+    # Assert
+    assert track is not None
+    assert (track.features.key, track.features.key_confidence) == ("", 0.0)
+    assert track.features.moods == {}
+
+
 # --- Songs that cannot be used --------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        ({"title": None}, "nėra lauko title"),
+        ({"artist": 5}, "netinkama lauko artist reikšmė: 5"),
+        ({"song_id": 5}, "netinkama lauko song_id reikšmė: 5"),
+        ({"features": None}, "nėra lauko features"),
+        ({"features": "x"}, "netinkama lauko features reikšmė: 'x'"),
+        ({"features": {}}, "nėra lauko vector"),
+    ],
+)
+def test_song_with_a_damaged_field_is_skipped(tmp_path, change, reason):
+    # Arrange
+    path = write_catalog(tmp_path, [{**make_entry("s-1"), **change}, make_entry("s-2")])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert: the other song is still there
+    assert [song.reason for song in repo.skipped_for(SHARED_CATALOG)] == [reason]
+    assert repo.get_track(SHARED_CATALOG, "s-1") is None
+    assert repo.get_track(SHARED_CATALOG, "s-2") is not None
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        ({"bpm": None}, "nėra lauko bpm"),
+        ({"bpm": "fast"}, "netinkama lauko bpm reikšmė: 'fast'"),
+        ({"bpm": True}, "netinkama lauko bpm reikšmė: True"),
+        ({"loudness_lufs": 10**400}, "int too large to convert to float"),
+        ({"key": 8}, "netinkama lauko key reikšmė: 8"),
+        ({"moods": [1]}, "netinkama lauko moods reikšmė: [1]"),
+        ({"moods": {"dark": "very"}}, "netinkama lauko dark reikšmė: 'very'"),
+        ({"vector": 5}, "netinkama lauko vector reikšmė: 5"),
+        ({"vector": [1.0] + [None] * 255}, "vektoriaus reikšmė 1 nėra skaičius: nan"),
+        ({"vector": [1.0] + ["0"] * 255}, "vektoriaus reikšmė 1 nėra skaičius: nan"),
+    ],
+)
+def test_song_with_a_damaged_feature_is_skipped(tmp_path, change, reason):
+    # Arrange
+    path = write_catalog(tmp_path, [make_entry("s-1", **change), make_entry("s-2")])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert: the other song is still there
+    assert [song.reason for song in repo.skipped_for(SHARED_CATALOG)] == [reason]
+    assert repo.get_track(SHARED_CATALOG, "s-1") is None
+    assert repo.get_track(SHARED_CATALOG, "s-2") is not None
+
+
+def test_reason_does_not_repeat_a_long_value(tmp_path):
+    # Arrange
+    path = write_catalog(tmp_path, [make_entry("s-1", bpm="x" * 5000)])
+
+    # Act
+    (song,) = JsonCatalogRepository(path).skipped_for(SHARED_CATALOG)
+
+    # Assert
+    assert len(song.reason) < 100
 
 
 def test_tenant_learns_only_about_shared_and_own_skipped_songs(tmp_path):
@@ -48,10 +179,10 @@ def test_skipped_song_has_a_reason(tmp_path):
     assert song.reason == "vektoriaus ilgis 3, turi būti 256"
 
 
-@pytest.mark.parametrize("owner", [None, 77, ["t-77"]])
-def test_skipped_song_without_an_owner_is_only_counted(tmp_path, owner):
+@pytest.mark.parametrize("owner", [None, 77, ["t-77"], "", " "])
+def test_song_without_an_owner_is_only_counted(tmp_path, owner):
     # Arrange: nobody knows whose song it is, so its id must not be shown to anyone
-    entry = {**make_entry("m-1", bpm=None), "tenant_id": owner}
+    entry = {**make_entry("m-1"), "tenant_id": owner}
     path = write_catalog(tmp_path, [entry, make_entry("s-1")])
 
     # Act
@@ -61,6 +192,19 @@ def test_skipped_song_without_an_owner_is_only_counted(tmp_path, owner):
     assert repo.skipped_without_owner == 1
     assert repo.skipped_for("t-77") == []
     assert repo.skipped_for(SHARED_CATALOG) == []
+    assert repo.get_track(str(owner), "m-1") is None
+
+
+def test_entry_that_is_not_a_song_is_only_counted(tmp_path):
+    # Arrange
+    path = write_catalog(tmp_path, ["x", None, 5, [], make_entry("s-1")])
+
+    # Act
+    repo = JsonCatalogRepository(path)
+
+    # Assert
+    assert repo.skipped_without_owner == 4
+    assert repo.get_track(SHARED_CATALOG, "s-1") is not None
 
 
 # --- Removing a song ------------------------------------------------------------------------------
@@ -81,16 +225,16 @@ def test_removing_a_song_changes_nothing_else_in_the_file(tmp_path):
     assert path.read_bytes() == catalog_text([before, after]).encode("utf-8")
 
 
-def test_removing_a_song_keeps_a_damaged_song_of_another_tenant(tmp_path):
-    # Arrange: the song of t-88 has no tempo, so it is not loaded
+def test_removing_a_song_keeps_everything_that_could_not_be_read(tmp_path):
+    # Arrange: the song of t-88 has no tempo, and "x" is not a song at all
     damaged = make_entry("m-2", "t-88", bpm=None)
-    path = write_catalog(tmp_path, [make_entry("m-1", "t-77"), damaged])
+    path = write_catalog(tmp_path, ["x", make_entry("m-1", "t-77"), damaged])
 
     # Act
     JsonCatalogRepository(path).remove_track("t-77", "m-1")
 
     # Assert
-    assert ids_in(path) == ["m-2"]
+    assert json.loads(path.read_text(encoding="utf-8"))["tracks"] == ["x", damaged]
 
 
 def test_removing_a_song_keeps_fields_the_program_does_not_know(tmp_path):
