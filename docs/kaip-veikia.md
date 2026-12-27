@@ -192,8 +192,9 @@ Balai jau suskaičiuoti ir dainos surikiuotos nuo geriausios. Paimti pirmų deš
 šia eile taikomos trys taisyklės: **dublikatai, atlikėjo limitas, įvairovė**.
 
 **Kodėl eilė svarbi.** Jei įvairovę rinktum pirma, ji rinktųsi dainas, kurias limitas vis tiek išmestų. Dublikatai prieš limitą eina
-todėl, kad taip patvirtinta I etapo dokumente. Retkarčiais dėl to prarandama daina: jei B daina yra A antros dainos kopija, pirma
-iškrinta B daina, nes ji kopija, o paskui ir A antra daina, nes ji viršija limitą.
+todėl, kad taip patvirtinta I etapo dokumente. Retkarčiais dėl to prarandama daina. Tarkim, „Mara Vale“ daina yra antros „Kepler
+Grove“ dainos kopija. Pirma iškrinta „Mara Vale“ daina, nes ji kopija, o paskui ir ta „Kepler Grove“ daina, nes iš kiekvieno
+atlikėjo lieka tik viena.
 
 ### Dublikatai
 
