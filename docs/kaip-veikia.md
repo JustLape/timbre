@@ -152,8 +152,10 @@ skirtumas 2, tempas duoda 0,895, o garsumas 0,717. Tempo formulė mažą skirtum
 ### Svorių taisyklės
 
 - **Svoris yra nuo 0 iki 1.** Kitoks duoda klaidą `NETINKAMAS_SVORIS`.
-- **Bent vienas svoris turi būti didesnis už 0.** Kitaip visų dainų balas būtų 0, o eilė atsitiktinė. Klaida `NULINIAI_SVORIAI` yra
-  geriau negu apsimestinis atsakymas.
+- **Bent vienas svoris turi būti didesnis už 0.** Kitaip nebūtų pagal ką rikiuoti, o balą tektų dalyti iš nulio. Programa parašo klaidą
+  `NULINIAI_SVORIAI`.
+- **Svoriai keičia balą, bet ne kandidatus.** 200 kandidatų visada atrenkama tik pagal skambesį. Todėl net su `--weights tempo=1` tokio
+  paties tempo daina į sąrašą nepateks, jei ji skamba visai kitaip ir tarp tų 200 jos nėra.
 - **Svoriai rašomi vardais:** `--weights vector=0.7,tempo=0.1`. Penki skaičiai iš eilės įkaltų, kad kriterijų visada bus lygiai penki.
 - **Nenurodytas kriterijus į balą neįeina**, bet jo balas vis tiek suskaičiuojamas, nes jo gali reikėti paaiškinimui.
 - **Svoriai tikrinami du kartus:** paieškos pradžioje, kad be reikalo nebūtų ieškoma, ir prieš pat dalybą, kad niekas negalėtų padalyti
@@ -189,7 +191,9 @@ nori tikros priežasties, pvz. „panašus ritmas“, pridėk ją `domain/explai
 Balai jau suskaičiuoti ir dainos surikiuotos nuo geriausios. Paimti pirmų dešimties negalima, nes dalis jų kartotųsi. Todėl visada
 šia eile taikomos trys taisyklės: **dublikatai, atlikėjo limitas, įvairovė**.
 
-**Kodėl eilė svarbi.** Jei įvairovę rinktum pirma, ji rinktųsi dainas, kurias limitas vis tiek išmestų.
+**Kodėl eilė svarbi.** Jei įvairovę rinktum pirma, ji rinktųsi dainas, kurias limitas vis tiek išmestų. Dublikatai prieš limitą eina
+todėl, kad taip patvirtinta I etapo dokumente. Retkarčiais dėl to prarandama daina: jei B daina yra A antros dainos kopija, pirma
+iškrinta B daina, nes ji kopija, o paskui ir A antra daina, nes ji viršija limitą.
 
 ### Dublikatai
 
@@ -256,6 +260,7 @@ labai daug, atsakymas liktų tuščias.
 
 - Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dublikatai lyginami pagal tą pačią taisyklę.
 - „feat“ vardo gale nėra svečias: „Little Feat“ lieka „Little Feat“.
+- Po skaičiaus „ft“ ir čia laikoma pėdomis, todėl „Maroon 5 ft. Mara“ nesutampa su „Maroon 5“. „Maroon 5 feat. Mara“ sutampa.
 - Jei atlikėjas nežinomas, limitas netaikomas: dvi tokios dainos gali būti skirtingų žmonių.
 
 **Kur kode.** `domain/selection.py:apply_artist_limit` ir `main_artist`, testai `tests/test_selection.py`.
@@ -307,7 +312,7 @@ didžiausią balą**, nes ją renkant dar nėra už ką bausti.
 ### Ką reiškia eilutė „Pašalinta“
 
 „Pašalinta: dublikatų 1, pagal atlikėjo limitą 83; neįtilpo į prašytą kiekį 107“. Į antrą skaičių įeina ir užklausos atlikėjo dainos.
-Trečias nereiškia, kad įvairovė ką nors atmetė: ji tik surikiuoja, o šios dainos liko už prašyto dešimtuko ribos.
+Trečias – dainos, kurioms prašytame sąraše neužteko vietos. Jokia taisyklė jų neatmetė: įvairovė tik nustatė, kurios eis pirmos.
 
 ## 4. Filtrai ir dalinis rezultatas
 
@@ -462,8 +467,8 @@ lietuvišką tekstą. Todėl `cli.py` prieš viską įjungia UTF-8.
 
 ## 7. Paaiškinimai
 
-**Kas daroma.** Kiekviena rasta daina turi bent du paaiškinimus. Jie rikiuojami nuo stipriausio: pirma pasakoma tai, kas labiausiai
-sutampa.
+**Kas daroma.** Kiekviena rasta daina turi bent du paaiškinimus. Pirma pasakoma tai, kas labiausiai sutampa. Svoriai čia nesvarbūs:
+paaiškinimas sako, kuo dainos panašios, o ne kas lėmė vietą sąraše.
 
 | Paaiškinimas | Kada rašomas |
 |---|---|
@@ -475,6 +480,8 @@ sutampa.
 | „panašus garsumas“ | garsumo balas bent 0,85 |
 | „labai panašus skambėjimas“ | vektoriaus balas bent 0,85 |
 | „bendras balas 0,54“, „garsumo artumas 0,78“ | kai kitų paaiškinimų nesusirenka du |
+
+**Iš kur ribos.** Jos parinktos ranka, kaip ir svoriai: nuo tokio balo panašumą jau verta paminėti.
 
 **Kodėl bent du.** Tai pažadėta I etapo dokumente. Pažadas galioja net tada, kai dainos beveik nepanašios: tada pridedamos bendros
 frazės su balais.
