@@ -27,15 +27,16 @@ Du žodžiai kartosis visur. **Užklausa** yra daina, pagal kurią ieškoma. **K
 **Kas daroma.** Aplankas `domain/` tik skaičiuoja. Jis neatidaro failų, neina į internetą, nespausdina, nežiūri į laikrodį ir
 nenaudoja atsitiktinių skaičių. Dainas gauna per argumentus, o atsakymą grąžina.
 
-**Kodėl.** Testui užtenka sugalvoti kelis skaičius ranka. Nereikia nei garso failų, nei duomenų bazės, nei interneto, todėl visi
-testai trunka apie sekundę ir nelūžta dėl to, kas vyksta ne pačioje programoje.
+**Kodėl.** Testui užtenka sugalvoti kelis skaičius ranka. Nereikia nei garso failų, nei duomenų bazės, nei interneto, todėl testai
+trumpi ir nelūžta dėl to, kas vyksta ne pačioje programoje.
 
 **Pavyzdys.** Tempo formulei patikrinti užtenka dviejų dainų, kurių tempas 124 ir 62. Balas turi būti 1,0.
 
-**Kaip įsitikinti.** Ši komanda ieško failų ir argumentų skaitymo žodžių. Ji neturi nieko rasti:
+**Kaip įsitikinti.** Šis testas perskaito kodą ir krenta, jei `domain/` naudoja ką nors, kas pasiekia failus, tinklą, laikrodį ar
+atsitiktinius skaičius, arba jei kuris nors aplankas naudoja tai, ko žinoti neturi:
 
 ```bash
-grep -rn -e sqlite3 -e argparse -e json -e open src/timbre/domain/
+python -m pytest tests/test_architecture.py
 ```
 
 ### Paieška nežino, iš kur dainos
