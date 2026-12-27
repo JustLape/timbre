@@ -334,7 +334,12 @@ tinkančių yra daugiau.
 | instrumentinės | `--instrumental-only` | tik instrumentinės dainos |
 | tonacija | `--key 8A` | tik lygiai tokios tonacijos dainos |
 
-Tonacijos filtras griežtas: 9A ir 8B su 8A dera, bet nepraeina. Derančias dainas aukščiau iškelia tonacijos balas, tam filtro nereikia.
+**Filtras sako, ko nori, o balas – kas panašu.** Todėl filtrai griežti, ir daina, kurią balas laiko panašia, gali jų nepraeiti:
+
+- „Slow Tide“ tempas 62 BPM. Kai užklausos tempas 124, jos tempo balas yra 1,0, nes greitis skiriasi lygiai du kartus. Bet filtras
+  118–130 ją atmeta: I etapo scenarijus žada, kad tada visų rastų dainų tempas bus 118–130.
+- 9A ir 8B su 8A dera, bet `--key 8A` jų nepraleidžia. Derančias dainas aukščiau iškelia tonacijos balas, tam filtro nereikia.
+
 Neatpažinta tonacija, pvz. `--key H`, yra klaida.
 
 **Kur kode.** `adapters/in_memory.py`, sąrašas `FILTERS`. Naujas filtras yra viena funkcija ir vienas įrašas jame, dar laukas `FilterSpec`
