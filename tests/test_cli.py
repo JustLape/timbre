@@ -401,9 +401,13 @@ def test_empty_result_is_said_in_words():
     ]
 
 
-def test_example_from_the_readme_works_with_the_real_catalog(capsys):
+def test_real_catalog_gives_the_scores_of_the_document(capsys):
+    # Arrange: the weights are written here, so a sixth criterion will not change these scores
+    weights = "vector=0.7,tempo=0.1,key=0.05,loudness=0.05,mood=0.1"
+    query = ["--song-id", "t-0000", "--tenant", "bendras", "--weights", weights]
+
     # Act
-    exit_code = main(["--song-id", "t-0000", "--tenant", "bendras", "--limit", "2", "--json"])
+    exit_code = main([*query, "--limit", "2", "--json"])
 
     # Assert
     songs = json.loads(capsys.readouterr().out)["rezultatai"]
