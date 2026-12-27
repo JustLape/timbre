@@ -446,7 +446,8 @@ def test_catalog_that_mixes_models_is_an_error(second_model):
             return CandidatePool([build_track("s-1", features=other_model)], 1, {}, 0)
 
     # Act & Assert: better no answer than one that means nothing
-    with pytest.raises(ValueError, match=r"'synthetic-v1', 's-1' has 'other-v1'$"):
+    message = "feature sets differ: the query has 'synthetic-v1', 's-1' has 'other-v1'"
+    with pytest.raises(ValueError, match=f"^{message}$"):
         SearchService(WrongCatalog([])).search_similar(
             tenant_id="t-77", query=build_track("Q"), filters=FilterSpec()
         )
