@@ -59,6 +59,7 @@ Vienas faktas turi vienus namus, kitur dedama nuoroda.
 | ką reiškia žodis ir koks jo vardas kode | [glossary.md](glossary.md) |
 | kaip paleisti ir ką parodyti | [README.md](../README.md) |
 | kas yra kataloge ir kaip jį keisti | [data/CONTEXT.md](../data/CONTEXT.md) |
+| kas daroma III etape ir kiek jau padaryta | [docs/3-etapo-planas.md](../docs/3-etapo-planas.md) |
 
 Failų `.env`, `CLAUDE.local.md` ir aplankų `reports/`, `research_notes/` git nemato: ten raktai ir autoriaus užrašai. Jų turinio į
 viešus failus nekelk.

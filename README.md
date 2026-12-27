@@ -162,7 +162,7 @@ Jei senoje Windows konsolėje lietuviškos raidės susijaukia, prieš tai paleis
 |---|---|---|
 | I. Projektavimo dokumentas | [docs/1-etapas-projektavimo-dokumentas.md](docs/1-etapas-projektavimo-dokumentas.md) | pateikta, patvirtinta |
 | II. Veikiantis prototipas | [docs/2-uzduotis-prototipas.md](docs/2-uzduotis-prototipas.md) | pateikta |
-| III. Galutinis sprendimas ir architektūros dokumentas | – | rengiama |
+| III. Galutinis sprendimas ir architektūros dokumentas | [planas](docs/3-etapo-planas.md) | rengiama |
 
 ## AI panaudojimas
 
