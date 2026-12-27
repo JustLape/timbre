@@ -1,7 +1,8 @@
 # III etapo planas: svetainė kelioms organizacijoms
 
 Dabar Timbre yra komandinės eilutės programa. Po III etapo ta pati paieška veiks svetainėje: žmogus prisijungia, ieško ir mato tik savo
-organizacijos ir bendras dainas. Pati paieška (`src/timbre/domain/` ir `src/timbre/app/`) lieka tokia, kokia yra.
+organizacijos ir bendras dainas. **Organizacija** – tai dabartinis klientas (`tenant_id`), tik prie jos jungiasi keli žmonės. Paieškos
+taisyklės lieka tos pačios: keičiasi tai, iš kur ateina dainos ir kur rodomas atsakymas.
 
 **Kaip naudotis.** Daryk pirmą žingsnį, kurio būsena nėra „baigta“. Vienas žingsnis – viena sesija. Skaityk šią dalį,
 [„Galioja visiems žingsniams“](#galioja-visiems-žingsniams) ir savo žingsnį. Kitų žingsnių skaityti nereikia.
@@ -30,7 +31,7 @@ organizacijos ir bendras dainas. Pati paieška (`src/timbre/domain/` ir `src/tim
 
 | Sprendimas | Kodėl |
 |---|---|
-| `domain/` nekeičiamas, nebent pridedama taisyklė ar kriterijus. Duomenų bazė yra trečia saugykla šalia atminties ir failo | paieška [nežino, iš kur dainos](kaip-veikia.md#paieška-nežino-iš-kur-dainos), tad keisti nėra ko. Pasitikrinti: `git diff pries-3-etapa -- src/timbre/domain` |
+| `domain/` nekeičiamas, nebent pridedama taisyklė ar kriterijus. Duomenų bazė yra trečia saugykla šalia atminties ir failo | paieška [nežino, iš kur dainos](kaip-veikia.md#paieška-nežino-iš-kur-dainos), tad keisti nėra ko. Pasitikrinti: `git diff pries-3-etapa -- src/timbre/domain` (žyma – kodas prieš III etapą) |
 | Serveris tarp užklausų nieko neatsimena. Kas prisijungęs, kaskart pažiūri duomenų bazėje | užklausą gali aptarnauti bet kuri serverio kopija, o jį perkrovus nereikia jungtis iš naujo |
 | Organizacija nustatoma iš prisijungimo, niekada iš to, ką atsiuntė naršyklė | kitaip svetimas dainas pamatytum pakeitęs vieną žodį adrese |
 | Naujos bibliotekos – atskirose `pyproject.toml` grupėse: `api` ir `audio`. Komandinė eilutė ir paprastas `python -m pytest` veikia be jų ir be duomenų bazės | II etapo programa turi pasileisti taip pat paprastai kaip dabar |
@@ -104,7 +105,7 @@ Do NOT load: `data/catalog.json` (186 tūkst. eilučių, formą rodo [data/CONTE
 - `test_same_answers.py` → `tests/`, su žyma `postgres`
 - `3-architektura.md` → `docs/`
 - papildyti: `src/timbre/cli.py`, `src/timbre/adapters/json_catalog.py`, `tests/test_repository_contract.py`, `pyproject.toml`,
-  `_tools/check.py`, `_meta/conventions.md`
+  `_tools/check.py`, `_meta/conventions.md`, `README.md`, `AGENTS.md`
 
 ### Check
 
@@ -127,7 +128,7 @@ atsakymai iš 100, vadinamas **p(95)**. Šis žingsnis parodo, ar tai įmanoma, 
 - Working (this run): `src/timbre/app/search_service.py` – lėčiausia vieta yra `_compute_pairwise`
 - Reference (every run): `_meta/conventions.md`
 
-Do NOT load: `src/timbre/domain/`. Formulės šiame žingsnyje nekeičiamos.
+Do NOT load: `src/timbre/domain/`, išskyrus `constants.py`. Formulės šiame žingsnyje nekeičiamos.
 
 ### Process
 
@@ -203,7 +204,7 @@ Do NOT load: `src/timbre/domain/`. Prisijungimas paieškos neliečia.
    | įkelti ir šalinti organizacijos dainas | 403 | taip |
 
 8. Svetimos dainos id atsako 404, taip pat kaip neegzistuojantis. 403 išduotų, kad tokia daina yra.
-9. Sukurk pavyzdines paskyras: `t-77` ir `t-88`, kiekvienoje po administratorių ir narį. Slaptažodžiai – iš `.env`.
+9. Sukurk keturias pavyzdines paskyras: organizacijose `t-77` ir `t-88` po administratorių ir narį. Slaptažodžiai – iš `.env`.
 
 ### Outputs
 
@@ -227,10 +228,10 @@ Kol kas trumpai: ką tiksliai daryti, paaiškės iš pirmų trijų.
 
 ### 4 žingsnis. Organizacijos nustatymai
 
-**Inputs:** 3 žingsnio paskyros. **Process:** administratorius nustato, kiek dainų gali būti iš vieno atlikėjo ir kokie numatytieji
-svoriai, o serveris juos paduoda `SearchService`. **Outputs:** nustatymų lentelė ir puslapis. **Check:** testas – pakeitus A nustatymą, A
-sąrašas kitoks, B toks pat. **Už:** `SearchService` šiuos skaičius jau priima. **Prieš:** blogi svoriai duos blogą sąrašą, todėl reikia
-mygtuko „grąžinti numatytuosius“.
+**Inputs:** 3 žingsnio paskyros ir autoriaus atsakymas į [klausimą pabaigoje](#ką-turi-nuspręsti-autorius). **Process:** administratorius
+nustato, kiek dainų gali būti iš vieno atlikėjo ir kokie numatytieji svoriai, o serveris juos paduoda `SearchService`. **Outputs:**
+nustatymų lentelė ir puslapis. **Check:** testas – pakeitus A nustatymą, A sąrašas kitoks, B toks pat. **Už:** `SearchService` šiuos
+skaičius jau priima. **Prieš:** blogi svoriai duos blogą sąrašą, todėl reikia mygtuko „grąžinti numatytuosius“.
 
 ### 5 žingsnis. Spartos įrodymas
 
@@ -263,15 +264,15 @@ su trimis paprastesniais būdais: atsitiktiniu sąrašu, vien tempu ir tonacija,
 (`larger_clap_music`, `music_audioset_epoch_15_esc_90.14` ar `discogs-effnet`) ir patikrina svorius. Tylą, triukšmą ir trumpą ištrauką
 atmesti; jei nieko panašaus nėra, taip ir pasakyti. **Outputs:** `docs/3-bandymai/kokybe.md`; modelis nurodomas viena reikšme. **Check:**
 viena komanda pakartoja visas lenteles. **Už:** parodo, kada atsakymu galima tikėti. **Prieš:** gali tekti keisti patvirtintus skaičius.
-Pirmame bandyme su tikru garsu vien skambesio vektorius rado 59 % tinkamų dainų, o su dabartiniais svoriais – 54 %. Ribos 0,98 (kopija) ir
-0,85 („labai panašus skambėjimas“) priklauso nuo modelio.
+Pirmame bandyme su tikru garsu vien skambesio vektorius rado 59 % tinkamų dainų, o su dabartiniais svoriais – 54 %. Ribos 0,98
+(dublikatas) ir 0,85 („labai panašus skambėjimas“) priklauso nuo modelio.
 
 ### 9 žingsnis. Naujas kriterijus
 
 **Inputs:** `src/timbre/domain/scoring.py` ir laukas `extra`. **Process:** pridėti ritmo kriterijų atskirame commit'e. **Outputs:** viena
-klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; kitame commit'e – iš naujo suskaičiuoti pavyzdžių balai `README.md` ir
-`docs/kaip-veikia.md`. **Check:** kode `git diff` rodo tik pridėtas eilutes, seni testai praeina nepaliesti. **Už:** įrodo antrą pažadėtą
-atributą. **Prieš:** ritmą reikia išmatuoti iš garso, todėl tik po 7 žingsnio.
+klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; kitame commit'e – iš naujo suskaičiuoti dokumentų pavyzdžiai (kur jie, rašo
+[CONTEXT.md](../CONTEXT.md), 3 lentelė, eilutė „svorius“). **Check:** kode `git diff` rodo tik pridėtas eilutes, seni testai praeina
+nepaliesti. **Už:** įrodo antrą pažadėtą atributą. **Prieš:** ritmą reikia išmatuoti iš garso, todėl tik po 7 žingsnio.
 
 ### 10 žingsnis. Švarus paleidimas
 

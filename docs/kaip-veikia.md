@@ -50,7 +50,7 @@ dalykus: rasti dainą pagal id, rasti pagal pavadinimą, duoti kandidatus ir pa�
 **Pavyzdys.** Testuose rašoma `SearchService(InMemoryCatalog(tracks))`, o `cli.py` – `SearchService(JsonCatalogRepository())`.
 
 **Kodėl ne kitaip.** Jei paieška failą atidarytų pati, kiekvienam testui reikėtų failo. Pereinant prie duomenų bazės reikėtų keisti
-paiešką. Dabar pakaks naujo failo aplanke `adapters/` ir vienos eilutės `cli.py`.
+paiešką. Dabar pakaks naujo failo aplanke `adapters/` ir pakeisti, kurią saugyklą sukuria `cli.py:main`.
 
 **Smulkmena.** Sąsaja aprašyta kaip `typing.Protocol`. Tai reiškia, kad saugyklai nereikia nieko paveldėti: pakanka turėti tuos
 pačius metodus.
@@ -110,7 +110,7 @@ kryptimi: 1 – ta pati kryptis, 0 – visai kita.
 - Kosinusas gali būti ir neigiamas, o dėl apvalinimo – 1,0000000000000002. Balas tada yra 0 arba 1, nes visi balai turi likti tarp 0
   ir 1.
 - Vektorius iš vienų nulių krypties neturi, todėl jo kosinusas yra 0. Tai sąžiningiau negu klaida dėl dalybos iš nulio.
-- Dubliams ir įvairovei imamas tas pats kosinusas, bet neapribotas: ten jis nėra balas.
+- Dublikatams ir įvairovei imamas tas pats kosinusas, bet neapribotas: ten jis nėra balas.
 
 **Kur kode.** `domain/scoring.py:cosine` ir `VectorCriterion`.
 
@@ -179,20 +179,21 @@ Jei kriterijui reikia skaičiaus, kurio daina iki šiol neturėjo (pvz., kiek to
 `"extra": {"rhythm": 0.8}`. Programa jį perskaito nežinodama, ką jis reiškia, o kriterijus pasiima pagal vardą. Ką daryti, kai dainoje
 tokio skaičiaus nėra, sprendžia pats kriterijus.
 
-Paaiškinimuose kriterijus rodomas savo vardu. Jei nori lietuviško, įrašyk jį į `domain/messages.py`.
+Savo priežasties stulpelyje „Kodėl“ naujas kriterijus neturi. Jis ten pasirodo tik tada, kai kitų priežasčių trūksta: „rhythm 0,93“. Jei
+nori tikros priežasties, pvz. „panašus ritmas“, pridėk ją `domain/explain.py` ir `domain/messages.py`.
 
 **Kur kode.** `domain/scoring.py`, lentelė `DEFAULT_CRITERIA`. Iš jos gaunami `DEFAULT_STRATEGIES` ir `DEFAULT_WEIGHTS`.
 
 ## 3. Atranka
 
 Balai jau suskaičiuoti ir dainos surikiuotos nuo geriausios. Paimti pirmų dešimties negalima, nes dalis jų kartotųsi. Todėl visada
-šia eile taikomos trys taisyklės: **dubliai, atlikėjo limitas, įvairovė**.
+šia eile taikomos trys taisyklės: **dublikatai, atlikėjo limitas, įvairovė**.
 
 **Kodėl eilė svarbi.** Jei įvairovę rinktum pirma, ji rinktųsi dainas, kurias limitas vis tiek išmestų.
 
-### Dubliai
+### Dublikatai
 
-**Kas daroma.** Iš dviejų vienodų dainų lieka ta, kurios balas didesnis. Dubliu laikoma daina, jei tinka bent vienas požymis:
+**Kas daroma.** Iš dviejų vienodų dainų lieka ta, kurios balas didesnis. Dublikatu laikoma daina, jei tinka bent vienas požymis:
 
 - sutampa ir **sutvarkytas pavadinimas**, ir atlikėjas;
 - dainų vektorių kosinusas didesnis už 0,98, t. y. tai tas pats įrašas kitu vardu. Taip kandidatai lyginami ir su pačia užklausa, kad ji
@@ -217,7 +218,7 @@ atsakyme.
 
 **Ribiniai atvejai.**
 
-- Svečias nukerpamas visas, ne tik žodis „feat“. Kitaip liktų „nightfield mara vale“, ir dublis būtų nepastebėtas.
+- Svečias nukerpamas visas, ne tik žodis „feat“. Kitaip liktų „nightfield mara vale“, ir dublikatas būtų nepastebėtas.
 - „ft“ ne visada reiškia svečią. Po skaičiaus tai pėdos („6 ft Under“), o pradžioje – vardo dalis („Ft. Worth Blues“), todėl ten
   nekerpama. Dėl to lieka nenukirptas ir „Summer 91 ft. Noizu“.
 - Skliaustai išmetami visi, tad „Suite (Part 1)“ ir „Suite (Part 2)“ laikomi ta pačia daina. Taip reikalauja I etapo taisyklė.
@@ -225,7 +226,7 @@ atsakyme.
 - „Live“, „Remix“ ir „!!!“ po tvarkymo lieka tušti. Tuščias pavadinimas arba nežinomas atlikėjas nelaikomas sutapimu, nes apie tokias
   dainas nieko nežinome.
 - „Ž“ kompiuteryje gali būti vienas ženklas arba „Z“ ir atskiras paukščiukas. Prieš lyginant abu variantai suvienodinami.
-- Riba griežta: lygiai 0,98 dar nėra dublis. Dokumento pavyzdyje dviejų dainų kosinusas yra 0,95, ir abi turi likti.
+- Riba griežta: lygiai 0,98 dar nėra dublikatas. Dokumento pavyzdyje dviejų dainų kosinusas yra 0,95, ir abi turi likti.
 - Versijų žodžių sąrašas toks, koks patvirtintame dokumente. Jei į jį įrašytum vien „edit“, sugadintum tikrus pavadinimus, pvz.
   „The Edit“.
 
@@ -246,14 +247,14 @@ labai daug, atsakymas liktų tuščias.
 |---|---|---|---|
 | 0,945 | Inner Field | A-1021 | nepatenka: tai užklausos atlikėjas |
 | 0,908 | Nightfield | Kepler Grove | **lieka** |
-| 0,900 | Nightfield (Remix) | Kepler Grove | nepatenka: „Nightfield“ dublis |
+| 0,900 | Nightfield (Remix) | Kepler Grove | nepatenka: „Nightfield“ dublikatas |
 | 0,883 | Drift Layer | Kepler Grove | nepatenka: šis atlikėjas jau yra |
 | 0,877 | Slow Tide | Mara Vale | **lieka** |
 | 0,720 | Copper Dust | Juno Reef | nepatenka: per daug panaši į „Nightfield“, ją aplenkia įvairesnės |
 
 **Ribiniai atvejai.**
 
-- Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dubliai lyginami pagal tą pačią taisyklę.
+- Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dublikatai lyginami pagal tą pačią taisyklę.
 - „feat“ vardo gale nėra svečias: „Little Feat“ lieka „Little Feat“.
 - Jei atlikėjas nežinomas, limitas netaikomas: dvi tokios dainos gali būti skirtingų žmonių.
 
@@ -294,7 +295,7 @@ didžiausią balą**, nes ją renkant dar nėra už ką bausti.
 
 ### Kodėl dainų tarpusavio panašumai ateina iš išorės
 
-**Kas daroma.** Dubliams ir įvairovei reikia žinoti, kiek kandidatai panašūs vienas į kitą. Šiuos skaičius suskaičiuoja
+**Kas daroma.** Dublikatams ir įvairovei reikia žinoti, kiek kandidatai panašūs vienas į kitą. Šiuos skaičius suskaičiuoja
 `app/search_service.py` ir paduoda `domain/selection.py` kaip argumentą `pairwise`.
 
 **Kodėl.** Yra dvi priežastys.
@@ -346,7 +347,7 @@ vietoje, ir du laukai negali prieštarauti vienas kitam.
 
 **Kaip randamas kaltas filtras.**
 
-1. Jei užpildytos visos 200 kandidatų vietų, dainų užteko, ir filtras nekaltas: sąrašą sutrumpino dubliai, atlikėjo limitas arba pati
+1. Jei užpildytos visos 200 kandidatų vietų, dainų užteko, ir filtras nekaltas: sąrašą sutrumpino dublikatai, atlikėjo limitas arba pati
    200 riba.
 2. Kitaip kiekvienam filtrui atskirai suskaičiuojama, kiek dainų jį praeitų, jei kitų filtrų nebūtų. Skaičiuojant pakopomis kaltas
    visada atrodytų paskutinis.
@@ -365,8 +366,8 @@ pačias dainas, skaičiai sutapdavo, ir programa rašydavo „filtrai nieko neat
 
 ### Trys klausimai, trys atsakymai
 
-**Klientas** yra paskyra, pavyzdžiui, `t-77`. **Bendras katalogas** (`bendras`) priklauso visiems. Matomumas yra ne vienas klausimas, o
-trys:
+**Klientas** yra tas, kas įkelia savo dainas ir ieško, pavyzdžiui, `t-77`. **Bendras katalogas** (`bendras`) priklauso visiems. Matomumas
+yra ne vienas klausimas, o trys:
 
 | Klausimas | Atsakymas | Kode |
 |---|---|---|
@@ -543,10 +544,10 @@ tą patį failą.
 dalių: tiek, kiek reikia panašumui, ta pačia kryptimi, o likusi dalis – statmena kryptimi.
 
 **Kodėl kiekvienai dainai sava statmena kryptis.** Pirmas variantas visoms davė tą pačią. Tada dainos tapo beveik vienodos (kosinusas
-apie 0,99), dublių taisyklė išmetė visas, ir paieška grąžino tuščią sąrašą.
+apie 0,99), dublikatų taisyklė išmetė visas, ir paieška grąžino tuščią sąrašą.
 
 **Kodėl dvi vektorių funkcijos.** Šešioms dokumento dainoms duodama po atskirą ašį, kad jų skaičiai būtų tikslūs. Kitoms ašių neužtektų:
-jų yra tik 255, o dainų šimtai. Joms parenkama atsitiktinė kryptis. Dvi tokios kryptys beveik visada statmenos, tad dublių iš jų
+jų yra tik 255, o dainų šimtai. Joms parenkama atsitiktinė kryptis. Dvi tokios kryptys beveik visada statmenos, tad dublikatų iš jų
 neatsiranda.
 
 ### Kodėl „Copper Dust“ nepatenka į dešimtuką
@@ -559,8 +560,8 @@ aplenkia ([pavyzdys aukščiau](#įvairovė)). Mažame kataloge tokių dainų ne
 
 ### Kodėl pavadinimai nesikartoja
 
-Generatorius sudeda pavadinimą iš dviejų žodžių ir tikrina, ar tokio dar nebuvo. Kitaip dalis dainų atsitiktinai sutaptų, o dublių
-taisyklė jas išmestų. Vienintelis tyčia sukurtas dublis yra „Nightfield (Remix)“.
+Generatorius sudeda pavadinimą iš dviejų žodžių ir tikrina, ar tokio dar nebuvo. Kitaip dalis dainų atsitiktinai sutaptų, o dublikatų
+taisyklė jas išmestų. Vienintelis tyčia sukurtas dublikatas yra „Nightfield (Remix)“.
 
 ## 9. Nukrypimai po II etapo
 
@@ -571,7 +572,7 @@ pasikeitė kode, rašoma tik čia.
 
 | Kas pasikeitė | Kodėl | Kaip įsitikinti |
 |---|---|---|
-| Dublis – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
+| Dublikatas – tai tas pats pavadinimas **ir** atlikėjas. I etapo 5 taisyklė mini tik pavadinimą | „Home“ ištrindavo kito atlikėjo „Home“, o „Live Forever“ – „Forever“ | `test_same_title_by_another_artist_is_not_a_duplicate` faile `tests/test_selection.py` |
 | Atlikėjas su svečiu yra tas pats atlikėjas, o „6 ft Under“ nebenukerpama | limitas praleisdavo „Adele“ ir „Adele feat. Mara“ kaip du atlikėjus | `tests/test_selection.py` |
 | Pati užklausa kitu vardu nebegrįžta | kandidatai buvo lyginami tik tarpusavyje | `test_copy_of_the_query_under_another_name_is_a_duplicate` faile `tests/test_search_service.py` |
 | Užklausos atlikėjo dainos nebeužima kandidatų vietų | jos vis tiek išmetamos vėliau, o kitų atlikėjų dainoms vietos neužtekdavo | „pagal atlikėjo limitą 83“ vietoj 82; `test_songs_by_the_query_artist_do_not_take_the_places_of_others` faile `tests/test_search_service.py` |
@@ -596,7 +597,7 @@ pasikeitė kode, rašoma tik čia.
 | `--remove` iš failo išima tik nurodytą dainą | visas failas buvo rašomas iš atminties, todėl dingdavo viskas, ko programa neperskaitė: kito kliento sugadinta daina, nepažįstami laukai | pašalinus dainą `git diff --stat data/catalog.json` rodo tik jos eilutes; `tests/test_json_catalog.py` |
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Daina su neįmanomu skaičiumi praleidžiama: tempas 0, nuotaika 7, nenormalizuotas vektorius | tokia daina gadindavo eilę, o tempas `NaN` ją iškeldavo į pirmą vietą | `tests/test_models.py` |
-| Dainą nusako pora: savininkas ir id | kai paskyros ir bendro katalogo id sutapdavo, viena iš dviejų dainų dingdavo | `test_own_song_hides_a_shared_one_with_the_same_id` faile `tests/test_repository_contract.py` |
+| Dainą nusako pora: savininkas ir id | kai kliento ir bendros dainos id sutapdavo, viena iš jų dingdavo | `test_own_song_hides_a_shared_one_with_the_same_id` faile `tests/test_repository_contract.py` |
 | Vektoriaus ilgis priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_length_depends_on_the_model` faile `tests/test_models.py` |
 | Daina gali turėti papildomų skaičių `extra`, jų vardų programa netikrina | naujam kriterijui reikėjo keisti septynis failus, nors žadėta viena klasė ir vienas įrašas | `test_new_criterion_needs_no_change_to_the_rest_of_the_program` faile `tests/test_scoring.py` |
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
@@ -643,7 +644,7 @@ atkuriamas tiksliai, nes panašumai paduodami kaip duomenys.
 irgi artėja prie nulio. Tai atima iki 0,05 bendro balo, o „Nightfield“ ir „Slow Tide“ skiria tik 0,031. Formulė palikta tokia, kokia
 patvirtinta.
 
-**Paskyrų dainų id nesutampa** (docs/2, 6 skyrius sako, kad paskyros turi tuos pačius `song_id`). Taip yra tik testų duomenyse, ir ten to
+**Klientų dainų id nesutampa** (docs/2, 6 skyrius sako, kad paskyros turi tuos pačius `song_id`). Taip yra tik testų duomenyse, ir ten to
 reikia, kad testas ką nors įrodytų. Kataloge `t-77` dainos prasideda nuo `t-2000`, `t-88` – nuo `t-3000`.
 
 **Tikros dainos nebus imamos iš AcousticBrainz** (docs/2, 11 skyrius). Kūrėjai projektą

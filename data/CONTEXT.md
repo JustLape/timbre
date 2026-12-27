@@ -7,11 +7,11 @@ Vienas darbas: laikyti `catalog.json`, iš kurio programa ima visas dainas. Dain
 | Kieno dainos | Kiek | Id | Kam jos |
 |---|---|---|---|
 | `bendras` | 607 | `t-0000`–`t-0606` | tik iš čia ateina atsakymai, todėl jis didžiausias |
-| `t-77` | 52 | `t-2000`–`t-2051` | paskyros įkeltos dainos: pagal jas galima tik ieškoti |
-| `t-88` | 20 | `t-3000`–`t-3019` | kitos paskyros dainos, atskyrimui parodyti |
+| `t-77` | 52 | `t-2000`–`t-2051` | kliento įkeltos dainos: pagal jas ieškoma, bet atsakyme jų nebūna |
+| `t-88` | 20 | `t-3000`–`t-3019` | kito kliento dainos, atskyrimui parodyti |
 
 - `t-0000` yra užklausa iš I etapo dokumento, `t-0001`–`t-0006` – šeši jo kandidatai su tiksliais dokumento skaičiais. Tarp jų
-  „Nightfield (Remix)“, vienintelis tyčia sukurtas dublis.
+  „Nightfield (Remix)“, vienintelis tyčia sukurtas dublikatas.
 - Kiekvienas sugalvotas atlikėjas turi vieną instrumentinę 118–130 BPM dainą. Todėl pagrindinė demonstracija randa dešimt skirtingų
   atlikėjų.
 
@@ -63,7 +63,7 @@ Do NOT load: `catalog.json`. Jame 186 tūkst. eilučių, o formą rodo pavyzdys 
 3. Jei keiti lauko vardą, pakeisk jį ir `src/timbre/adapters/json_catalog.py`.
 4. Paleisk `python scripts/seed_catalog.py`. Tas pats skriptas visada sukuria tą patį failą.
 
-Failą keičia ir pati programa: `--remove` išima vieną paskyros dainą, kitų eilučių neliečia. Grąžinti ją gali 4 žingsniu arba
+Failą keičia ir pati programa: `--remove` išima vieną kliento dainą, kitų eilučių neliečia. Grąžinti ją gali 4 žingsniu arba
 `git checkout data/catalog.json`.
 
 ## Outputs
@@ -72,4 +72,5 @@ Failą keičia ir pati programa: `--remove` išima vieną paskyros dainą, kitų
 
 ## Check
 
-Paleisk `python -m timbre --song-id t-0000 --tenant bendras`. Pirma turi būti „Nightfield“, balas 0.908, antra „Slow Tide“, 0.877.
+Paleisk `python -m timbre --song-id t-0000 --tenant bendras`. Pirmos trys dainos ir jų balai turi sutapti su pavyzdžiu
+[README](../README.md) pradžioje.

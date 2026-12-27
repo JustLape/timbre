@@ -2,8 +2,8 @@
 
 Kursinis darbas. Programų sistemų projektavimas, Vilnius Tech, 2026 m. rudens semestras.
 
-Timbre pagal vieną dainą suranda panašiai **skambančias**: lygina pačios dainos garsą, o ne žanrą ar klausymo statistiką. Rezultatus
-galima susiaurinti pagal tempą, tonaciją ir instrumentalumą, o prie kiekvienos dainos parašyta, kodėl ji pateko į sąrašą.
+Timbre pagal vieną dainą suranda panašiai **skambančias**: lygina garsą aprašančius skaičius, o ne žanrą ar klausymo statistiką.
+Rezultatus galima susiaurinti pagal tempą, tonaciją ir instrumentalumą, o prie kiekvienos dainos parašyta, kodėl ji pateko į sąrašą.
 
 ```
 > python -m timbre --song-id t-0000 --tenant bendras
@@ -65,8 +65,8 @@ source .venv/bin/activate
 python -m timbre --song-id t-0000 --tenant bendras
 ```
 
-`--song-id` yra daina, pagal kurią ieškoma, `--tenant` – kieno vardu: `bendras` be paskyros, `t-77` ir `t-88` yra paskyros. Visus
-argumentus parodo `python -m timbre --help`.
+`--song-id` yra daina, pagal kurią ieškoma, `--tenant` – kieno vardu: `t-77` ir `t-88` yra klientai, o `bendras` – lankytojas, neįkėlęs
+savo dainų. Visus argumentus parodo `python -m timbre --help`.
 
 ## Testai
 
@@ -84,7 +84,7 @@ Testams nereikia nei interneto, nei duomenų bazės. Jie trunka apie 10 sekundž
 
 ## Pavyzdiniai duomenys
 
-`data/catalog.json` jau yra repozitorijoje: 679 dainos, iš jų 607 bendros ir 72 įkeltos dviejų paskyrų. Kas jame yra, kokia failo forma
+`data/catalog.json` jau yra repozitorijoje: 679 dainos, iš jų 607 bendros ir 72 įkeltos dviejų klientų. Kas jame yra, kokia failo forma
 ir kaip jį sukurti iš naujo, parašyta [data/CONTEXT.md](data/CONTEXT.md).
 
 ## Demonstravimo žingsniai
@@ -102,7 +102,7 @@ ir kaip jį sukurti iš naujo, parašyta [data/CONTEXT.md](data/CONTEXT.md).
    python -m timbre --title "Pateikta daina" --artist "A-1021" --tenant bendras
    ```
 
-3. **Kiti svoriai – kita eilė.** Čia svarbiausias tempas, todėl pirma tampa „Slow Tide“.
+3. **Kiti svoriai – kita eilė.** Čia svarbiausias tempas, todėl pirma tampa „Slow Tide“. Nepaminėtas kriterijus į balą neįeina.
 
    ```bash
    python -m timbre --song-id t-0000 --tenant bendras --weights vector=0.1,tempo=0.8,key=0.1
@@ -125,7 +125,7 @@ ir kaip jį sukurti iš naujo, parašyta [data/CONTEXT.md](data/CONTEXT.md).
    python -m timbre --song-id t-0000 --tenant bendras --bpm-min 121 --bpm-max 121.5 --instrumental-only
    ```
 
-6. **Paskyrų atskyrimas.** Dainą `t-3000` įkėlė paskyra `t-88`, todėl tik ji ir gali pagal šią dainą ieškoti. Paskyrai `t-77` programa
+6. **Klientų atskyrimas.** Dainą `t-3000` įkėlė klientas `t-88`, todėl tik jis ir gali pagal šią dainą ieškoti. Klientui `t-77` programa
    abu kartus atsako, kad tokios dainos nėra: ir ieškant, ir bandant ją pašalinti.
 
    ```bash
@@ -142,7 +142,7 @@ ir kaip jį sukurti iš naujo, parašyta [data/CONTEXT.md](data/CONTEXT.md).
    python -m timbre --song-id t-3001 --tenant t-88 --remove
    ```
 
-8. **Įkelta daina niekada nebūna atsakyme,** net savo paskyrai: visi rezultatai yra iš bendro katalogo.
+8. **Įkelta daina niekada nebūna atsakyme,** net ją įkėlusiam klientui: visi rezultatai yra iš bendro katalogo.
 
    ```bash
    python -m timbre --song-id t-2000 --tenant t-77 --limit 5

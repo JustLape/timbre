@@ -16,7 +16,7 @@ Pirmiausia perskaityk [CONTEXT.md](CONTEXT.md). Ten viename ekrane telpa visa si
 | `src/timbre/cli.py` | komandinė eilutė: perskaito argumentus, parodo atsakymą |
 | `data/` | dainų katalogas ir [jo taisyklės](data/CONTEXT.md) |
 | `scripts/` | katalogo generatorius |
-| `tests/` | testai: `test_scoring.py` tikrina `scoring.py` ir taip toliau |
+| `tests/` | testai: `test_scoring.py` tikrina `scoring.py` ir taip toliau, o likę – [po vieną pažadą](_meta/conventions.md#testai) |
 | `docs/` | du dėstytojui pateikti dokumentai, [atsakymai į „kodėl?“](docs/kaip-veikia.md) ir [III etapo planas](docs/3-etapo-planas.md) |
 | `_meta/` | [taisyklės](_meta/conventions.md) ir [žodynėlis](_meta/glossary.md) |
 | `_tools/` | patikros |
@@ -31,10 +31,11 @@ Pirmiausia perskaityk [CONTEXT.md](CONTEXT.md). Ten viename ekrane telpa visa si
 | atsakyti į „kodėl taip?“ | [docs/kaip-veikia.md](docs/kaip-veikia.md) |
 | suprasti žodį arba rasti jo vardą kode | [_meta/glossary.md](_meta/glossary.md) |
 | pakeisti balą arba pridėti kriterijų | `src/timbre/domain/scoring.py` |
-| pakeisti, kurios dainos atmetamos | `src/timbre/domain/selection.py` |
+| pakeisti, kas yra dublikatas, kiek dainų lieka iš vieno atlikėjo ir kiek jos skiriasi | `src/timbre/domain/selection.py` |
+| pridėti arba pakeisti filtrą | `src/timbre/adapters/in_memory.py`, lentelė `FILTERS` |
 | pakeisti tekstą, kurį mato naudotojas | `src/timbre/domain/messages.py`, komandų tekstai – `src/timbre/cli.py` |
 | pakeisti dainas arba jų formą | [data/CONTEXT.md](data/CONTEXT.md) |
-| daryti kitą III etapo žingsnį | [docs/3-etapo-planas.md](docs/3-etapo-planas.md): pirmas, kurio būsena nėra „baigta“ |
+| daryti kitą III etapo žingsnį | [docs/3-etapo-planas.md](docs/3-etapo-planas.md) |
 
 ## Prieš keisdamas ir prieš commit'ą
 

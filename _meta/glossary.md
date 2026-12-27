@@ -15,16 +15,16 @@
 | tonacija | garsų šeima, iš kurios sudaryta daina. Rašoma DJ būdu (Camelot), pvz. 8A | `key` |
 | garsumas | matuojamas vienetais LUFS | `loudness_lufs` |
 | nuotaika | skaičiai nuo 0 iki 1, pvz. kiek daina instrumentinė ar tamsi | `moods` |
-| dublis | ta pati daina kitu vardu arba kita jos versija | `remove_duplicates` |
+| dublikatas | ta pati daina kitu vardu arba kita jos versija | `remove_duplicates` |
 | atlikėjo limitas | kiek vieno atlikėjo dainų gali likti | `apply_artist_limit`, `artist_limit` |
 | įvairovė | taisyklė, kad dainos nebūtų panašios viena į kitą. Kitur vadinama MMR | `select_diverse` |
 | dalinis rezultatas | dainų rasta mažiau, negu prašyta | `is_partial` |
-| klientas, paskyra | kas naudojasi programa, pvz. `t-77` | `tenant_id` |
+| klientas | kas įkelia savo dainas ir ieško, pvz. `t-77`. `docs/2` jį vadina paskyra, o III etape tai bus organizacija, kurioje dirba keli žmonės | `tenant_id` |
 | bendras katalogas | dainos, kurias mato visi, `bendras` | `SHARED_CATALOG` |
 | dainos tapatybė | kieno daina ir koks jos id. Vien id nepakanka: du savininkai gali turėti tokį patį | `Track.identity` |
 | katalogas | visos dainos ir jų skaičiai | `data/catalog.json` |
 | saugykla | kodas, iš kurio paieška gauna katalogo dainas: iš atminties, iš failo, III etape – iš duomenų bazės | `CatalogRepository` |
-| I, II, III etapas | tas pats, ką dėstytojas vadina I, II, III užduotimi | git žyma `etapas-2`, testų žyma `stage2` |
+| I, II, III etapas | tas pats, ką dėstytojas vadina I, II, III užduotimi | git žymos `etapas-2` (pateikta versija) ir `pries-3-etapa` (kodas prieš III etapą), testų žyma `stage2` |
 
 ## Seni vardai
 
