@@ -89,7 +89,7 @@ def test_every_score_is_from_0_to_1(first, second, weights):
 
 
 @given(catalogs, st.integers(1, 6), st.integers(1, 3))
-def test_results_are_different_songs_by_different_artists(tracks, limit, artist_limit):
+def test_results_keep_every_rule_of_selection(tracks, limit, artist_limit):
     # Act
     result = search(tracks, limit=limit, artist_limit=artist_limit)
     found = [item.track for item in result.items]
@@ -138,7 +138,7 @@ def test_results_pass_every_filter(tracks, bpm_min, bpm_max, instrumental_only, 
 
 @given(catalogs, st.integers(1, 6))
 def test_every_song_is_a_result_or_is_counted_as_removed(tracks, limit):
-    # Act
+    # Act: no filters, and fewer songs than places for candidates
     result = search(tracks, limit=limit)
 
     # Assert

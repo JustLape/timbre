@@ -120,19 +120,20 @@ def test_diversity_gives_the_order_k1_k5_k4(document_scored, document_pairwise):
 
 
 def test_diversity_looks_at_the_closest_of_the_chosen_songs(scored_factory):
-    # Arrange: C is almost like A and not like B, D is a little like both
+    # Arrange: C is almost like A and not like B, D is a little like both. By the average or the sum
+    # of the two similarities C would come first.
     scored = [
         scored_factory("A", 0.90),
         scored_factory("B", 0.89),
         scored_factory("C", 0.80),
-        scored_factory("D", 0.78),
+        scored_factory("D", 0.65),
     ]
     pairwise = {("A", "C"): 0.9, ("B", "C"): 0.0, ("A", "D"): 0.3, ("B", "D"): 0.3}
 
     # Act
     selected = select_diverse(scored, pairwise, limit=4)
 
-    # Assert: C gets 0.7 * 0.80 - 0.3 * 0.9 = 0.29, D gets 0.7 * 0.78 - 0.3 * 0.3 = 0.456
+    # Assert: C gets 0.7 * 0.80 - 0.3 * 0.9 = 0.29, D gets 0.7 * 0.65 - 0.3 * 0.3 = 0.365
     assert [item.track.song_id for item in selected] == ["A", "B", "D", "C"]
 
 
@@ -193,6 +194,21 @@ def test_empty_normalized_titles_are_not_duplicates(scored_factory):
 
     # Assert
     assert [item.track.song_id for item in kept] == ["A", "B", "C"]
+    assert removed == 0
+
+
+def test_empty_titles_by_one_artist_are_not_duplicates_either(scored_factory):
+    # Arrange: both titles become "", so nobody knows whether they are one song
+    scored = [
+        scored_factory("A", 0.90, title="Live", artist="One"),
+        scored_factory("B", 0.88, title="(Live)", artist="One"),
+    ]
+
+    # Act
+    kept, removed = remove_duplicates(scored, {})
+
+    # Assert
+    assert [item.track.song_id for item in kept] == ["A", "B"]
     assert removed == 0
 
 

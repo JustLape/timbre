@@ -169,7 +169,7 @@ def test_vector_of_an_unknown_model_is_rejected(second_model):
         make(feature_set="no-such-model")
 
 
-def test_nothing_changes_after_it_is_created():
+def test_no_field_can_be_replaced():
     # Arrange: every kind of data that modules pass to each other
     kinds = [kind for kind in vars(models).values() if is_dataclass(kind)]
 

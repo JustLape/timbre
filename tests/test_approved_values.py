@@ -94,13 +94,13 @@ def test_arguments_from_the_handed_in_readme_are_accepted():
     everything = (
         "--title Nightfield --artist Kepler --tenant t-77 --limit 5 --artist-limit 2 "
         "--bpm-min 118 --bpm-max 130 --instrumental-only --weights vector=1 "
-        "--catalog file.json --json --remove"
+        "--catalog file.json --json"
     )
 
     # Act
     by_title = build_parser().parse_args(everything.split())
-    by_id = build_parser().parse_args(["--song-id", "t-0000", "--tenant", "bendras"])
+    by_id = build_parser().parse_args(["--song-id", "t-2000", "--tenant", "t-77", "--remove"])
 
     # Assert
     assert (by_title.title, by_title.artist_limit, by_title.bpm_max) == ("Nightfield", 2, 130.0)
-    assert (by_id.song_id, by_id.tenant) == ("t-0000", "bendras")
+    assert (by_id.song_id, by_id.tenant, by_id.remove) == ("t-2000", "t-77", True)

@@ -208,6 +208,7 @@ def test_scores_fill_the_gap_when_there_are_too_few_reasons():
     scores = {"tempo": 0.1, "loudness": 0.9, "energy": 0.456}
 
     # Act & Assert: the total comes first, then the criteria from the closest one
+    assert reasons({"tempo": 0.1}, min_count=2) == ["bendras balas 0,50", "tempo sutapimas 0,10"]
     assert reasons(scores, min_count=1) == ["panašus garsumas"]
     assert reasons(scores, min_count=2) == ["panašus garsumas", "bendras balas 0,50"]
     assert reasons(scores, min_count=5) == [

@@ -299,13 +299,14 @@ def test_copies_are_found_wherever_they_stand_among_the_candidates(first, second
     assert f"s-{second}" not in [item.track.song_id for item in result.items]
 
 
-def test_song_by_the_query_artist_does_not_push_out_a_namesake():
-    # Arrange: two songs called "Home". The closer one is by the query's artist and leaves later.
+def test_song_by_the_query_artist_does_not_push_out_a_copy_of_itself():
+    # Arrange: two recordings that sound the same, their cosine is 0.9815. The closer one is by the
+    # query's artist. If it left after the duplicates, it would take the other one with it.
     service = make_service(
         [
             build_track("Q", title="Query", artist="Me"),
-            build_track("mine", title="Home", artist="Me", cosine_to_query=0.9, axis=1),
-            build_track("other", title="Home", artist="Else", cosine_to_query=0.8, axis=2),
+            build_track("mine", title="Mine", artist="Me", cosine_to_query=0.9, axis=1),
+            build_track("other", title="Other", artist="Else", cosine_to_query=0.8, axis=1),
         ]
     )
 
@@ -445,7 +446,7 @@ def test_catalog_that_mixes_models_is_an_error(second_model):
             return CandidatePool([build_track("s-1", features=other_model)], 1, {}, 0)
 
     # Act & Assert: better no answer than one that means nothing
-    with pytest.raises(ValueError, match=r"^feature sets differ: .*'synthetic-v1', 's-1' has 'oth"):
+    with pytest.raises(ValueError, match=r"'synthetic-v1', 's-1' has 'other-v1'$"):
         SearchService(WrongCatalog([])).search_similar(
             tenant_id="t-77", query=build_track("Q"), filters=FilterSpec()
         )
