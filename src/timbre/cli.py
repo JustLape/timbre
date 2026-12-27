@@ -1,7 +1,10 @@
 """The command line: reads arguments and prints results. Nothing is calculated here.
 
-This is the only module that knows which catalog is used. To use a database, change the line in
-`main` that creates the repository.
+The texts are Lithuanian, because users read them. Those of the other modules are in
+`domain/messages.py`.
+
+This is the only module that knows which repository is used: `main` creates it. `_print_skipped` is
+needed only for the JSON file, because only a file can contain damaged songs.
 
 Exit codes: 0 success, 1 wrong request or catalog, 2 wrong arguments.
 """
@@ -136,7 +139,7 @@ def format_table(result: SearchResult) -> str:
                 f"\nRezultatų mažiau nei prašyta, bet ne dėl filtrų: lyginama iki {POOL_SIZE} "
                 "panašiausių dainų, o dublikatai ir to paties atlikėjo dainos atmetamos"
             )
-    # Diversity only sorts, it removes nothing. Its number is the songs beyond the requested limit.
+    # No rule rejected the songs of the last number: they are beyond the requested limit.
     lines.append(
         f"\nPašalinta: dublikatų {result.removal_counts.get('duplicates', 0)}, "
         f"pagal atlikėjo limitą {result.removal_counts.get('artist_limit', 0)}; "
@@ -175,7 +178,7 @@ def format_json(result: SearchResult) -> str:
 
 
 def _print_skipped(repo: JsonCatalogRepository, tenant_id: str) -> None:
-    """Songs that cannot be found are better noticed now than searched for later."""
+    """Name the songs that could not be used, before somebody looks for them in vain."""
     songs = repo.skipped_for(tenant_id)
     if songs:
         print(f"Pastaba: praleista dainų, kurių duomenys netinkami: {len(songs)}", file=sys.stderr)
@@ -200,7 +203,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     _use_utf8_output()
     parser = build_parser()
     args = parser.parse_args(argv)
-    # An argument that would do nothing is refused, so that nobody thinks it worked.
+    # Without these checks the argument would be ignored, and the user would think it worked.
     if args.artist is not None and args.title is None:
         parser.error("--artist tinka tik kartu su --title")
     if args.remove and args.json:

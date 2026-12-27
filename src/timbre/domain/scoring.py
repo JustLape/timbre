@@ -18,7 +18,7 @@ from .models import Features, ScoredTrack, Track
 
 
 class CriterionStrategy(Protocol):
-    """One way to compare two songs: 0 is completely different, 1 is the same."""
+    """One way to compare two songs. The score is from 0 to 1, a higher one means closer."""
 
     name: str
 
@@ -43,7 +43,10 @@ def cosine(a: tuple[float, ...], b: tuple[float, ...]) -> float:
 
 
 def parse_camelot(key: str) -> tuple[int, str] | None:
-    """Split "8A" into (8, "A"). Anything that is not a Camelot key gives None."""
+    """Split "8A" into (8, "A"). Anything that is not a Camelot key gives None.
+
+    The number is a place on a wheel of 12, A is minor and B is major. Neighbors go well together.
+    """
     text = key.strip().upper()
     if len(text) < 2:
         return None
@@ -59,7 +62,7 @@ def parse_camelot(key: str) -> tuple[int, str] | None:
 def camelot_steps(a: str, b: str) -> int:
     """Count the steps between two keys on the Camelot wheel: 8A to 9A is 1, 8A to 3B is 6.
 
-    An unknown key is KEY_MAX_STEPS away from every other, so it never counts as similar.
+    An unknown key counts as KEY_MAX_STEPS away from every other, and that gives a score of 0.
     """
     parsed_a = parse_camelot(a)
     parsed_b = parse_camelot(b)
@@ -137,7 +140,8 @@ class MoodCriterion:
         return 1.0 - total / len(shared)
 
 
-# Every criterion and its default weight. A new criterion needs its class and one line here.
+# Every criterion and its default weight. A new criterion needs its class and one line here. The
+# weights are approved in the stage I document, only the author may change them.
 DEFAULT_CRITERIA: tuple[tuple[CriterionStrategy, float], ...] = (
     (VectorCriterion(), 0.70),
     (TempoCriterion(), 0.10),
@@ -155,8 +159,8 @@ def validate_weights(
 ) -> None:
     """Raise `TimbreError` if a name is unknown, a weight is not from 0 to 1, or all are 0.
 
-    With only zeros every song would score 0 and the order would be random. A criterion without a
-    weight is allowed: it is left out of the total.
+    With only zeros there is nothing to sort by, and the total would be divided by zero. A criterion
+    without a weight is allowed: it is left out of the total.
     """
     for name, weight in weights.items():
         if name not in strategies:

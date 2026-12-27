@@ -1,4 +1,8 @@
-"""Which numbers a song may have."""
+"""Which numbers a song may have.
+
+The expected words are Lithuanian, because users read these messages. In `domain/messages.py` every
+message has an English name.
+"""
 
 import math
 from dataclasses import is_dataclass
@@ -113,7 +117,7 @@ def test_impossible_number_is_rejected(change, message):
 
 @pytest.mark.parametrize("first", [0.0, 0.99, 1.01, 3.0])
 def test_vector_of_another_length_is_rejected(first):
-    # Arrange: scores compare only the direction, so all vectors must have length 1
+    # Arrange: a model gives vectors of length 1, so another length means that the data is damaged
     vector = (first, *VALID_VECTOR[1:])
 
     # Act & Assert

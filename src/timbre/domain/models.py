@@ -1,4 +1,4 @@
-"""The data that modules pass to each other. Nothing here changes after it is created."""
+"""The data that modules pass to each other. A field cannot be replaced after it is created."""
 
 import math
 from dataclasses import dataclass, field
@@ -11,15 +11,15 @@ from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_SIZES
 class Features:
     """What a song sounds like, in numbers.
 
-    Bad numbers raise `ValueError`, not `TimbreError`: the data is wrong, not the user. One empty
-    value in a vector would ruin the order of all results, so such a song must not get in.
+    Bad numbers raise `ValueError`, not `TimbreError`: the data is wrong, not the user. A single NaN
+    ("not a number") would ruin the order of all results, so such a song must not get in.
     """
 
     vector: tuple[float, ...]  # the sum of the squares is 1
     bpm: float
-    key: str  # Camelot, for example "8A"; "" if unknown
+    key: str  # Camelot, for example "8A"; anything else means an unknown key
     key_confidence: float  # from 0 to 1
-    loudness_lufs: float
+    loudness_lufs: float  # -6 is louder than -12
     moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
     feature_set: str = "synthetic-v1"  # the model that made the vector, one of VECTOR_SIZES
     # Any other measurements, by name. A new criterion can use one without a new field here.
@@ -85,10 +85,10 @@ class FilterSpec:
 @dataclass(frozen=True)
 class CandidatePool:
     candidates: list[Track]
-    # Songs that could be results if there were no filters. Nothing else can tell whether a filter
-    # removed anything, so none of the counts has a default value to hide behind.
+    # Songs that could be results if there were no filters. Only this number tells whether a filter
+    # removed anything, so a catalog has to give it.
     visible_count: int
-    survivors_per_filter: dict[str, int]
+    survivors_per_filter: dict[str, int]  # songs that pass this filter when it is the only one
     by_query_artist: int  # songs that pass the filters but are by the query's artist
 
 

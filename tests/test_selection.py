@@ -97,7 +97,7 @@ def test_songs_by_the_query_artist_are_always_removed(document_scored):
 
 @pytest.mark.stage2
 def test_artist_limit_keeps_the_best_song(document_scored):
-    # Arrange: K1 (0.908) and K3 (0.883) are both by Kepler Grove
+    # Arrange: K1 (0.908), K2 (0.900) and K3 (0.883) are by Kepler Grove
 
     # Act
     kept, _removed = apply_artist_limit(document_scored, "A-1021", per_artist=1)

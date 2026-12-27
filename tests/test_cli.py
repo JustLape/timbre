@@ -414,6 +414,7 @@ def test_real_catalog_gives_the_scores_of_the_document(capsys):
     # Assert
     songs = json.loads(capsys.readouterr().out)["rezultatai"]
     assert exit_code == 0
+    # In the document "Copper Dust" is second, because there "Slow Tide" is more like "Nightfield".
     assert [(song["daina"], song["balas"]) for song in songs] == [
         ("Nightfield", 0.908),
         ("Slow Tide", 0.877),

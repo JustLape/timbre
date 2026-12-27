@@ -26,12 +26,17 @@ class CatalogRepository(Protocol):
     def find_by_title_artist(
         self, tenant_id: str, title: str, artist: str | None = None
     ) -> list[Track]:
-        """Return all readable songs with this title. There may be several: the caller chooses."""
+        """Return all readable songs with this title, sorted by id. The caller chooses.
+
+        Letter case and extra spaces do not matter, neither in the title nor in the artist.
+        """
 
     def fetch_candidates(
         self, tenant_id: str, query: Track, filters: FilterSpec, pool_size: int
     ) -> CandidatePool:
         """Return up to `pool_size` searchable songs that are closest to the query's vector.
+
+        They go from the closest one, and the id decides between equal ones.
 
         These are left out first, so that they do not take places: the query itself, songs of
         another model, songs that do not pass the filters and songs by the query's artist.

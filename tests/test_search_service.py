@@ -410,7 +410,7 @@ def test_filter_is_not_blamed_for_songs_that_could_not_be_results():
 @pytest.mark.parametrize("side", ["bpm_min", "bpm_max"])
 @pytest.mark.parametrize("limit", [math.nan, math.inf, -math.inf])
 def test_tempo_limit_that_is_not_a_number_is_an_invalid_filter(side, limit):
-    # Arrange: nothing is smaller or larger than NaN, so such a filter would let every song through
+    # Arrange: nothing is smaller or larger than NaN, so no song would pass such a filter
     service = make_service([build_track("Q", title="Query", artist="Me")])
 
     # Act & Assert

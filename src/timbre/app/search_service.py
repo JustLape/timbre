@@ -55,7 +55,7 @@ class SearchService:
     ) -> SearchResult:
         """Find songs similar to one song of the catalog.
 
-        The request is checked first: if it is wrong, there is no point in reading the catalog.
+        The request is checked first: if it is wrong, there is no point in searching.
         """
         # 1. Check the weights.
         validate_weights(weights, DEFAULT_STRATEGIES)
@@ -97,7 +97,8 @@ class SearchService:
         validate_weights(weights, DEFAULT_STRATEGIES)
         self._validate_filters(filters, limit, artist_limit)
 
-        # 4. Take the closest songs that pass the filters.
+        # 4. From the songs that pass the filters, take the ones that sound closest. The weights do
+        # not matter yet.
         pool = self._repo.fetch_candidates(tenant_id, query, filters, POOL_SIZE)
         self._check_feature_sets(query, pool.candidates)
 
@@ -134,6 +135,7 @@ class SearchService:
             most_restricting_filter=self._most_restricting_filter(pool) if is_partial else None,
             removal_counts={
                 "duplicates": removed_duplicates,
+                # Songs by the query's artist were left out already in step 4.
                 "artist_limit": removed_artist + pool.by_query_artist,
                 "diversity": len(after_artist) - len(selected),
             },

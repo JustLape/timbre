@@ -16,7 +16,7 @@ def score(query, candidate):
 
 @pytest.mark.stage2
 def test_unrelated_songs_still_get_two_explanations():
-    # Arrange: nothing is similar, neither sound, tempo, key nor mood
+    # Arrange: sound, tempo, key and mood are not similar, only the loudness is
     query = build_track("Q", artist="A")
     candidate = build_track(
         "C",

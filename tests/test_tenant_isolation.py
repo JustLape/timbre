@@ -1,8 +1,8 @@
 """A tenant can neither read nor change the songs of another tenant.
 
 There is a test for each of the three questions: what a tenant can search by, get as a result and
-remove. Both tenants have songs with the same ids. If the ids differed, the tests would pass even
-without any protection.
+remove. Both tenants have songs with the same ids, so a test notices code that looks only at the id.
+The song s-999 belongs only to t-88, so a test notices when t-77 gets it.
 """
 
 import pytest

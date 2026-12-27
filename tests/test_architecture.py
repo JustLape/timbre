@@ -60,7 +60,8 @@ def test_domain_only_calculates(folder, path):
     # Act
     _, libraries = imports_of(path)
 
-    # Assert: comments count too, so that a simple text search can check the same
+    # Assert: the words must not be even in comments. Then anyone can check this rule by searching
+    # the folder for them, without running Python.
     assert libraries <= DOMAIN_MAY_USE
     text = path.read_text(encoding="utf-8")
     forbidden = ("sqlite3", "argparse", "json", "open", "print(")

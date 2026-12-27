@@ -1,7 +1,8 @@
 """Choose the final list from scored songs that are sorted from the best.
 
-Three rules, always in this order: duplicates, artist limit, diversity. If diversity went first, it
-would spend its places on songs that the artist limit removes.
+Three rules, always in this order: duplicates, artist limit, diversity. The order is approved in the
+stage I document. If diversity went first, it would spend its places on songs that the artist limit
+removes.
 
 The rules need to know how similar the candidates are to each other. These numbers are given as
 `pairwise`; they are not calculated here.
@@ -19,8 +20,8 @@ from .constants import (
 )
 from .models import ScoredTrack
 
-# Exactly the list in the stage I document. A word like "edit" would damage real titles, for example
-# "The Edit".
+# Exactly the list in the stage I document. It must not grow: every word also damages some real
+# title, as "live" does "Live Forever". So duplicates must have the same artist too.
 _VERSION_MARKERS = ("radio edit", "remastered", "remaster", "remix", "live")
 
 _BRACKETS = re.compile(r"[\(\[][^\)\]]*[\)\]]")
@@ -44,7 +45,10 @@ def fold(text: str) -> str:
 
 
 def main_artist(artist: str) -> str:
-    """Leave out the guests: "Adele feat. Mara" and "Adele" are the same artist."""
+    """Leave out the guests: "Adele feat. Mara" and "Adele" are the same artist.
+
+    After a number "ft" means feet here too, so "Maroon 5 ft. Mara" stays another artist.
+    """
     return _GUEST.sub("", fold(artist)).strip()
 
 
@@ -55,7 +59,10 @@ def same_artist(first: str, second: str) -> bool:
 
 
 def pairwise_key(a: str, b: str) -> tuple[str, str]:
-    """Put two ids in a fixed order, so that (A, B) and (B, A) are the same pair."""
+    """Put two ids in a fixed order, so that (A, B) and (B, A) are the same pair.
+
+    The ids are enough while all candidates have one owner, the shared catalog.
+    """
     return (a, b) if a <= b else (b, a)
 
 
@@ -64,6 +71,9 @@ def normalize_title(title: str) -> str:
 
     The guest is cut together with the name. Otherwise "Nightfield feat. Mara Vale" would become
     "nightfield mara vale" and would not match "Nightfield".
+
+    Brackets are cut with everything in them, as the document says. So "Suite (Part 1)" and "Suite
+    (Part 2)" become one title.
     """
     text = _BRACKETS.sub(" ", fold(title))
     text = _GUEST.sub(" ", text)
@@ -77,10 +87,12 @@ def remove_duplicates(
     scored: Sequence[ScoredTrack],
     pairwise: Mapping[tuple[str, str], float],
 ) -> tuple[list[ScoredTrack], int]:
-    """Keep the best of the songs that are the same, and count the removed ones.
+    """Remove the copies of the query. Of songs that are the same, keep only the best one.
 
     Two songs are the same if both the title and the artist match, or if their cosine is above
-    DUPLICATE_COSINE. A pair that is not in `pairwise` is not a duplicate.
+    DUPLICATE_COSINE. If a pair is not in `pairwise`, only the title and the artist decide.
+
+    Returns the songs that stay and the number of removed ones.
     """
     kept: list[ScoredTrack] = []
     kept_works: set[tuple[str, str]] = set()
@@ -163,7 +175,10 @@ def _adjusted_score(
     selected: Sequence[ScoredTrack],
     pairwise: Mapping[tuple[str, str], float],
 ) -> float:
-    """Lower the score by the similarity to the closest of the chosen songs."""
+    """The score after a penalty for being similar to the closest of the chosen songs.
+
+    The similarity is a cosine. If it is negative, the penalty turns into a small bonus.
+    """
     similarities = [
         pairwise[key]
         for already in selected

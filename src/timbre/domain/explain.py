@@ -1,4 +1,6 @@
-"""Why a song is in the results, in words. The strongest reason comes first.
+"""Why a song is in the results, in words. What the two songs share most comes first.
+
+The weights do not matter here: a reason says what is alike, not what decided the order.
 
 Every result has at least MIN_EXPLANATIONS reasons. If too few of its features are close, general
 reasons with scores fill the gap.
@@ -33,7 +35,10 @@ def explain(
     candidate: ScoredTrack,
     min_count: int = MIN_EXPLANATIONS,
 ) -> list[str]:
-    """Return the reasons for one result: one for every criterion that is close enough."""
+    """Return the reasons for one result: one for every criterion that is close enough.
+
+    How close is enough was decided by hand. "Both instrumental" needs no score: both songs are.
+    """
     query_features = query.features
     candidate_features = candidate.track.features
     scores = candidate.criterion_scores

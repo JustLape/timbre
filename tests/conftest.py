@@ -38,7 +38,9 @@ DOCUMENT_ROWS = (
     ("K6", "Inner Field", "A-1021", 0.94, 124.0, "8A", 0.80, -8.0, 0.92, 0.72),
 )
 
-# How similar the candidates are to each other, as given in the document.
+# How similar the candidates are to each other, as given in the document. No vectors can give 0.55:
+# K1 and K5 are both too close to the query for that. So a test gives these numbers to a rule
+# directly, and a full search over the same songs has another order.
 DOCUMENT_PAIRWISE = {
     ("K1", "K2"): 0.99,
     ("K1", "K4"): 0.95,
@@ -88,7 +90,11 @@ def build_track(
     features: Features | None = None,
     **feature_kwargs: object,
 ) -> Track:
-    """A song in the shared catalog, so that it can be a result. An upload needs a `tenant_id`."""
+    """A song in the shared catalog. An upload needs a `tenant_id`.
+
+    A result needs a `cosine_to_query`: without it the song has the vector of the query and is
+    removed as its copy.
+    """
     return Track(
         song_id=song_id,
         tenant_id=tenant_id,

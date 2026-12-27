@@ -114,6 +114,7 @@ class InMemoryCatalog:
         filters: FilterSpec,
         pool_size: int,
     ) -> CandidatePool:
+        """The answer is the same for every tenant, because only shared songs can be results."""
         visible: list[Track] = []
         by_query_artist = 0
         for track in self._searchable():
