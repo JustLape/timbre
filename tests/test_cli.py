@@ -66,6 +66,7 @@ def test_empty_list_of_weights_is_an_invalid_weight():
     [
         ("vector", "netinkamas svorio įrašas 'vector'; formatas: vardas=skaičius"),
         ("vector=0.7,tempo=many", "svoris 'tempo' nėra skaičius: 'many'"),
+        ("vector=0.7=0.1", "svoris 'vector' nėra skaičius: '0.7=0.1'"),
         ("vector=0.7,vector=0.1", "svoris 'vector' nurodytas du kartus"),
         (",,", "svorių sąrašas tuščias"),
     ],
@@ -159,7 +160,7 @@ def test_skipped_songs_are_listed_with_reasons(tmp_path, capsys):
 
 
 @pytest.mark.parametrize(
-    ("skipped", "lines", "last_line"), [(10, 11, "  s-09 – "), (12, 12, "  … ir dar 2")]
+    ("skipped", "lines", "last_line"), [(10, 11, "  s-09"), (12, 12, "  … ir dar 2")]
 )
 def test_long_list_of_skipped_songs_is_cut(tmp_path, capsys, skipped, lines, last_line):
     # Arrange: for example, the whole file was made by a model that the program does not know
@@ -173,7 +174,7 @@ def test_long_list_of_skipped_songs_is_cut(tmp_path, capsys, skipped, lines, las
     printed = capsys.readouterr().err.splitlines()
     assert printed[0].endswith(f": {skipped}")
     assert len(printed) == lines
-    assert printed[-1].startswith(last_line)
+    assert printed[-1].split(" – ")[0] == last_line  # a reason follows the id of a song
 
 
 def test_filters_reach_the_search(tmp_path, capsys):
