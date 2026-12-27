@@ -42,7 +42,7 @@ taisyklės lieka tos pačios: keičiasi tai, iš kur ateina dainos ir kur rodoma
 
 - testai, kuriuos turi praeiti kiekviena dainų saugykla: `tests/test_repository_contract.py`;
 - paieška pagal dainą, kurios kataloge nėra: `app/search_service.py:search_similar`;
-- garso modelių lentelė: `domain/constants.py:VECTOR_LENGTHS`;
+- garso modelių lentelė: `domain/constants.py:VECTOR_SIZES`;
 - vieta naujiems dainos skaičiams: laukas `extra`, `domain/models.py:Features`.
 
 **Ko nekuriame:** mokėjimų, registracijos, kvotų, API raktų, debesies, atskiros eilės tarnybos (užteks lentelės duomenų bazėje), naktinio
@@ -133,7 +133,7 @@ Do NOT load: `src/timbre/domain/`, išskyrus `constants.py`. Formulės šiame ž
 ### Process
 
 1. Parašyk skriptą, kuris įrašo 100 000 sugalvotų dainų tiesiai į duomenų bazę. Vektoriuose turi būti 512 skaičių, ne 256: tiek duoda abu
-   CLAP variantai, iš kurių rinksimės 8 žingsnyje. Modeliui `synthetic-512` užtenka vienos eilutės lentelėje `VECTOR_LENGTHS`.
+   CLAP variantai, iš kurių rinksimės 8 žingsnyje. Modeliui `synthetic-512` užtenka vienos eilutės lentelėje `VECTOR_SIZES`.
 2. Parašyk apkrovos bandymą įrankiui `k6` ir įdėk jį į `compose.yaml`: 20 žmonių, 30 % užklausų su siauru filtru, kurį atitinka 1–5 % dainų.
    Du variantai: be pauzių (toks pažadėtas) ir su 1 s pauze (toks panašesnis į žmogų).
 3. Atskirai išmatuok tris dalis: paiešką bazėje (pažadėta iki 50 ms), kandidatų porų palyginimą ir visa kita.

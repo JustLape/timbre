@@ -70,7 +70,7 @@ def test_error(text, expected):
             messages.unknown_feature_set("v9", "synthetic-v1"),
             "nežinomas feature_set 'v9'; galimi: synthetic-v1",
         ),
-        (messages.wrong_vector_length(3, 256), "vektoriaus ilgis 3, turi būti 256"),
+        (messages.wrong_vector_size(3, 256), "vektoriaus ilgis 3, turi būti 256"),
         (
             messages.vector_value_not_a_number(200, float("inf")),
             "vektoriaus reikšmė 200 nėra skaičius: inf",

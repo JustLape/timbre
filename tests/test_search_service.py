@@ -109,7 +109,7 @@ def test_first_result_has_the_best_score(filter_catalog_tracks):
     result = service.search(tenant_id="t-77", song_id="Q", filters=FilterSpec(), limit=10)
 
     # Assert
-    scores = [item.final_score for item in result.items]
+    scores = [item.total_score for item in result.items]
     assert scores[0] == max(scores)
 
 

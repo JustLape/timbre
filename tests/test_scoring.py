@@ -35,13 +35,13 @@ DOCUMENT_WEIGHTS = {
     "mood": 0.10,
 }
 
-# The query points along the first axis. Another song gets the cosine it needs on that axis and the
-# rest of its length on the second one.
-QUERY_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
-
 
 def unit_vector_with_cosine(target: float) -> tuple[float, ...]:
-    """Return a vector of length 1 whose cosine with QUERY_VECTOR is `target`."""
+    """Return a vector of length 1 whose cosine with the query is `target`.
+
+    The query points along the first axis: (1, 0, 0, ...). The rest of the length goes to the
+    second one.
+    """
     values = [0.0] * VECTOR_DIM
     values[0] = target
     values[1] = math.sqrt(1.0 - target * target)

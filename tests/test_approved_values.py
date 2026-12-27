@@ -64,7 +64,7 @@ def test_json_output_has_the_form_of_the_document():
     # Arrange
     item = ResultItem(
         track=build_track("t-0001", title="Nightfield", artist="Kepler Grove", bpm=126.0),
-        final_score=0.90812,
+        total_score=0.90812,
         criterion_scores={},
         explanations=["124 ir 126 BPM", "abi instrumentinės"],
     )

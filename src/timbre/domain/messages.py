@@ -84,8 +84,8 @@ def unknown_feature_set(name: str, known: str) -> str:
     return f"nežinomas feature_set {name!r}; galimi: {known}"
 
 
-def wrong_vector_length(length: int, expected: int) -> str:
-    return f"vektoriaus ilgis {length}, turi būti {expected}"
+def wrong_vector_size(size: int, expected: int) -> str:
+    return f"vektoriaus ilgis {size}, turi būti {expected}"
 
 
 def vector_value_not_a_number(position: int, value: float) -> str:

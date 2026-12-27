@@ -16,12 +16,12 @@ from timbre.domain.errors import ErrorCode, TimbreError
 
 
 @pytest.mark.stage2
-def test_song_is_found_by_title_and_artist(catalog_with_two_accounts):
+def test_song_is_found_by_title_and_artist(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
-    found = service.find_song(
+    found = service.find_songs(
         tenant_id=SHARED_CATALOG,
         title="Shared song 0",
         artist="Shared artist 0",
@@ -32,37 +32,37 @@ def test_song_is_found_by_title_and_artist(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_letter_case_and_outer_spaces_do_not_matter(catalog_with_two_accounts):
+def test_letter_case_and_outer_spaces_do_not_matter(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
-    found = service.find_song(tenant_id=SHARED_CATALOG, title="  SHARED SONG 0  ")
+    found = service.find_songs(tenant_id=SHARED_CATALOG, title="  SHARED SONG 0  ")
 
     # Assert
     assert [track.song_id for track in found] == ["s-900"]
 
 
 @pytest.mark.stage2
-def test_artist_is_optional(catalog_with_two_accounts):
+def test_artist_is_optional(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
-    found = service.find_song(tenant_id=SHARED_CATALOG, title="Shared song 1")
+    found = service.find_songs(tenant_id=SHARED_CATALOG, title="Shared song 1")
 
     # Assert
     assert [track.song_id for track in found] == ["s-901"]
 
 
 @pytest.mark.stage2
-def test_wrong_artist_finds_nothing(catalog_with_two_accounts):
+def test_wrong_artist_finds_nothing(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act & Assert: the title is right, the artist is not
     with pytest.raises(TimbreError) as info:
-        service.find_song(
+        service.find_songs(
             tenant_id=SHARED_CATALOG,
             title="Shared song 0",
             artist="Someone Else",
@@ -71,13 +71,13 @@ def test_wrong_artist_finds_nothing(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_unknown_title_is_not_found(catalog_with_two_accounts):
+def test_unknown_title_is_not_found(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act & Assert
     with pytest.raises(TimbreError) as info:
-        service.find_song(tenant_id=SHARED_CATALOG, title="No Such Song")
+        service.find_songs(tenant_id=SHARED_CATALOG, title="No Such Song")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
@@ -91,7 +91,7 @@ def test_all_songs_with_the_same_title_are_returned():
     service = SearchService(InMemoryCatalog(tracks))
 
     # Act
-    found = service.find_song(
+    found = service.find_songs(
         tenant_id=SHARED_CATALOG, title="Billie Jean", artist="Michael Jackson"
     )
 
@@ -100,23 +100,23 @@ def test_all_songs_with_the_same_title_are_returned():
 
 
 @pytest.mark.stage2
-def test_song_of_another_tenant_is_not_found_by_title(catalog_with_two_accounts):
+def test_song_of_another_tenant_is_not_found_by_title(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act & Assert: t-77 knows the title and still finds nothing
     with pytest.raises(TimbreError) as info:
-        service.find_song(tenant_id="t-77", title="Only t-88 has this")
+        service.find_songs(tenant_id="t-77", title="Only t-88 has this")
     assert info.value.code is ErrorCode.TRACK_NOT_FOUND
 
 
 @pytest.mark.stage2
-def test_own_upload_is_found_by_title(catalog_with_two_accounts):
+def test_own_upload_is_found_by_title(catalog_with_two_tenants):
     # Arrange: without this test, the one above would also pass if nothing were ever found
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
-    found = service.find_song(tenant_id="t-88", title="Only t-88 has this")
+    found = service.find_songs(tenant_id="t-88", title="Only t-88 has this")
 
     # Assert
     assert [track.song_id for track in found] == ["s-999"]
@@ -128,7 +128,7 @@ def test_song_is_found_in_either_unicode_form():
     service = SearchService(InMemoryCatalog([build_track("s-1", title=two, artist=two)]))
 
     # Act
-    found = service.find_song(tenant_id=SHARED_CATALOG, title=one, artist=one)
+    found = service.find_songs(tenant_id=SHARED_CATALOG, title=one, artist=one)
 
     # Assert
     assert [track.song_id for track in found] == ["s-1"]

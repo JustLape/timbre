@@ -453,7 +453,7 @@ su `--artist`. Jei pavadinimas tinka kelioms dainoms, programa jas išvardija ir
 MusicBrainz duomenų bazėje atitinka 152 įrašus, ir tikrasis yra tik penktas. Paėmus pirmą būtų ieškoma panašių į kitą kūrinį, o
 naudotojas to nesužinotų.
 
-**Kur kode.** `app/search_service.py:find_song`, pasirinkimą rodo `cli.py`.
+**Kur kode.** `app/search_service.py:find_songs`, pasirinkimą rodo `cli.py`.
 
 ### Lietuviškos raidės Windows konsolėje
 
@@ -529,10 +529,10 @@ atskiros dainos. Ieškoma tik tarp to paties modelio dainų.
 **Kodėl.** Kito modelio skaičiai reiškia ką kita, tad jų kosinusas nieko nesakytų. Ir jų kiekis kitoks: vieno modelio vektoriuje gali
 būti 512 skaičių, kito – 1280.
 
-**Dabar** modelis vienas, `synthetic-v1`: jo vektoriai sugalvoti. Naujam modeliui reikia vienos eilutės lentelėje `VECTOR_LENGTHS`.
+**Dabar** modelis vienas, `synthetic-v1`: jo vektoriai sugalvoti. Naujam modeliui reikia vienos eilutės lentelėje `VECTOR_SIZES`.
 Nežinomo modelio daina praleidžiama ir parašoma kodėl.
 
-**Kur kode.** `domain/constants.py`, lentelė `VECTOR_LENGTHS`; ieškant dainas atskiria `adapters/in_memory.py:fetch_candidates`.
+**Kur kode.** `domain/constants.py`, lentelė `VECTOR_SIZES`; ieškant dainas atskiria `adapters/in_memory.py:fetch_candidates`.
 
 ### Kaip sugalvoti vektoriai
 
@@ -598,7 +598,7 @@ pasikeitė kode, rašoma tik čia.
 | Sugadintas katalogas duoda aiškią klaidą, o sugadinta daina praleidžiama | naudotojas matydavo ilgą Python klaidą, o tuščias pavadinimas tapdavo daina „None“ | `tests/test_json_catalog.py` |
 | Daina su neįmanomu skaičiumi praleidžiama: tempas 0, nuotaika 7, nenormalizuotas vektorius | tokia daina gadindavo eilę, o tempas `NaN` ją iškeldavo į pirmą vietą | `tests/test_models.py` |
 | Dainą nusako pora: savininkas ir id | kai kliento ir bendros dainos id sutapdavo, viena iš jų dingdavo | `test_own_song_hides_a_shared_one_with_the_same_id` faile `tests/test_repository_contract.py` |
-| Vektoriaus ilgis priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_length_depends_on_the_model` faile `tests/test_models.py` |
+| Kiek skaičių turi vektorius, priklauso nuo modelio, o modelį gali nurodyti kiekviena daina | visiems buvo privalomi 256 skaičiai, tad tikro modelio vektoriai nebūtų įsikėlę | `test_vector_size_depends_on_the_model` faile `tests/test_models.py` |
 | Daina gali turėti papildomų skaičių `extra`, jų vardų programa netikrina | naujam kriterijui reikėjo keisti septynis failus, nors žadėta viena klasė ir vienas įrašas | `test_new_criterion_needs_no_change_to_the_rest_of_the_program` faile `tests/test_scoring.py` |
 | Nuotaikų raktai kataloge angliški: `instrumental`, `dark` | tai vardai, ne tekstas naudotojui | balai nepasikeitė, šešis dokumento balus tikrina tas pats testas |
 

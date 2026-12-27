@@ -14,7 +14,7 @@ from timbre.domain.constants import (
     MOOD_INSTRUMENTAL,
     SHARED_CATALOG,
     VECTOR_DIM,
-    VECTOR_LENGTHS,
+    VECTOR_SIZES,
 )
 from timbre.domain.models import Features, ScoredTrack, Track
 from timbre.domain.scoring import DEFAULT_STRATEGIES, score_all
@@ -27,9 +27,6 @@ DOCUMENT_WEIGHTS = {
     "loudness": 0.05,
     "mood": 0.10,
 }
-
-# The query points along the first axis.
-QUERY_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
 
 # Id, title, artist, cosine to the query, bpm, key, key confidence, loudness, instrumental, dark.
 DOCUMENT_ROWS = (
@@ -50,10 +47,10 @@ DOCUMENT_PAIRWISE = {
 
 
 def unit_vector_with_cosine(target: float, axis: int = 1) -> tuple[float, ...]:
-    """Return a vector of length 1 whose cosine with QUERY_VECTOR is `target`.
+    """Return a vector of length 1 whose cosine with the query is `target`.
 
-    The rest of its length goes to `axis`. Give every song its own axis: songs on the same one are
-    almost equal and would be removed as duplicates.
+    The query points along the first axis: (1, 0, 0, ...). The rest of the length goes to `axis`.
+    Give every song its own one: two songs on the same axis can be close enough for duplicates.
     """
     values = [0.0] * VECTOR_DIM
     values[0] = target
@@ -227,7 +224,7 @@ def filter_catalog_tracks() -> list[Track]:
 
 
 @pytest.fixture
-def catalog_with_two_accounts() -> list[Track]:
+def catalog_with_two_tenants() -> list[Track]:
     """A shared catalog and the uploads of two tenants.
 
     bendras  s-900 to s-903
@@ -303,5 +300,5 @@ def scored_factory():
 @pytest.fixture
 def second_model(monkeypatch) -> str:
     """Another model, known only during the test. Its vectors have 3 numbers."""
-    monkeypatch.setitem(VECTOR_LENGTHS, "other-v1", 3)
+    monkeypatch.setitem(VECTOR_SIZES, "other-v1", 3)
     return "other-v1"

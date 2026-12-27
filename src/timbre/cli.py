@@ -119,7 +119,7 @@ def format_table(result: SearchResult) -> str:
         lines.append(
             f"{position:>2}. {item.track.title[:24]:24s} "
             f"{item.track.artist[:18]:18s} "
-            f"{item.final_score:6.3f} "
+            f"{item.total_score:6.3f} "
             f"{features.bpm:6.1f} "
             f"{(features.key or '-'):>5s}  "
             f"{'; '.join(item.explanations)}"
@@ -160,7 +160,7 @@ def format_json(result: SearchResult) -> str:
             {
                 "daina": item.track.title,
                 "atlikėjas": item.track.artist,
-                "balas": round(item.final_score, 3),
+                "balas": round(item.total_score, 3),
                 "tempas": item.track.features.bpm,
                 "tonacija": item.track.features.key,
                 "kodėl": item.explanations,
@@ -216,7 +216,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         # Turn a title into an id first, so that the rest works with ids only.
         song_id = args.song_id
         if song_id is None:
-            found = service.find_song(tenant_id=args.tenant, title=args.title, artist=args.artist)
+            found = service.find_songs(tenant_id=args.tenant, title=args.title, artist=args.artist)
             if len(found) > 1:
                 raise TimbreError(ErrorCode.SEVERAL_TRACKS, _songs_to_choose(args.title, found))
             song_id = found[0].song_id

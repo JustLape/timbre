@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, field
 
 from . import messages
-from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_LENGTHS
+from .constants import MAX_BPM, UNIT_LENGTH_TOLERANCE, VECTOR_SIZES
 
 
 @dataclass(frozen=True)
@@ -21,17 +21,17 @@ class Features:
     key_confidence: float  # from 0 to 1
     loudness_lufs: float
     moods: dict[str, float]  # {"instrumental": 0.93, "dark": 0.71}
-    feature_set: str = "synthetic-v1"  # the model that made the vector, one of VECTOR_LENGTHS
+    feature_set: str = "synthetic-v1"  # the model that made the vector, one of VECTOR_SIZES
     # Any other measurements, by name. A new criterion can use one without a new field here.
     extra: dict[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        if self.feature_set not in VECTOR_LENGTHS:
-            known = ", ".join(sorted(VECTOR_LENGTHS))
+        if self.feature_set not in VECTOR_SIZES:
+            known = ", ".join(sorted(VECTOR_SIZES))
             raise ValueError(messages.unknown_feature_set(self.feature_set, known))
-        expected = VECTOR_LENGTHS[self.feature_set]
+        expected = VECTOR_SIZES[self.feature_set]
         if len(self.vector) != expected:
-            raise ValueError(messages.wrong_vector_length(len(self.vector), expected))
+            raise ValueError(messages.wrong_vector_size(len(self.vector), expected))
         for i, x in enumerate(self.vector):
             if not math.isfinite(x):
                 raise ValueError(messages.vector_value_not_a_number(i, x))
@@ -56,7 +56,7 @@ class Features:
 @dataclass(frozen=True)
 class Track:
     song_id: str
-    tenant_id: str  # the account that uploaded the song, or SHARED_CATALOG
+    tenant_id: str  # the tenant that uploaded the song, or SHARED_CATALOG
     title: str
     artist: str
     features: Features
@@ -102,7 +102,7 @@ class ScoredTrack:
 @dataclass(frozen=True)
 class ResultItem:
     track: Track
-    final_score: float
+    total_score: float
     criterion_scores: dict[str, float]
     explanations: list[str]
 

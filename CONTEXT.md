@@ -53,7 +53,7 @@ dainą, atsakyme būna tik bendros, o pašalinti gali tik savo. Visas tris taisy
 | kandidatų kiekį (200) | kandidatai, todėl ir sąrašas | kiekvienos dainos balas |
 | pridedi kriterijų | `domain/scoring.py`: klasė ir viena eilutė lentelėje `DEFAULT_CRITERIA`; balai ir sąrašas, kaip keičiant svorius | kiti kriterijai, bendro balo formulė, atranka, `cli.py`, seni testai. Stulpelyje „Kodėl“ savo priežasties jis neturės, kol jos neįrašysi `domain/explain.py` |
 | pridedi dainos skaičių, kurio reikia naujam kriterijui | katalogo laukas `extra` ir jį pildantis generatorius | visa programa: ji perduoda jį nežinodama, ką jis reiškia |
-| pridedi garso modelį | `domain/constants.py`: eilutė lentelėje `VECTOR_LENGTHS`. Ribas 0,98 (dublikatas) ir 0,85 („labai panašus skambėjimas“) teks išmatuoti iš naujo | formulės, atrankos eilė, seni testai |
+| pridedi garso modelį | `domain/constants.py`: eilutė lentelėje `VECTOR_SIZES`. Ribas 0,98 (dublikatas) ir 0,85 („labai panašus skambėjimas“) teks išmatuoti iš naujo | formulės, atrankos eilė, seni testai |
 | pridedi filtrą | `domain/models.py:FilterSpec`, `adapters/in_memory.py`: funkcija ir įrašas `FILTERS`, `cli.py`: argumentas ir pavadinimas | balai, atranka, kalto filtro paieška |
 | katalogo formą | generatorius, `adapters/json_catalog.py`, [data/CONTEXT.md](data/CONTEXT.md) | `domain/`, `app/` |
 | saugyklą (JSON į duomenų bazę) | naujas failas aplanke `adapters/`, vieta, kur saugykla sukuriama (dabar `cli.py:main`), viena eilutė `tests/test_repository_contract.py` | `domain/`, `app/` |

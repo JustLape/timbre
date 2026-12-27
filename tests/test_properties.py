@@ -113,7 +113,7 @@ def test_results_keep_every_rule_of_selection(tracks, limit, artist_limit):
     assert all(count <= artist_limit for count in per_artist.values())
 
     # Assert: the best song is first, and every song has reasons
-    assert all(item.final_score <= result.items[0].final_score for item in result.items)
+    assert all(item.total_score <= result.items[0].total_score for item in result.items)
     assert all(len(item.explanations) >= 2 for item in result.items)
 
 

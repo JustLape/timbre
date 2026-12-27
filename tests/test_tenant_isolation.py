@@ -16,9 +16,9 @@ from timbre.domain.models import FilterSpec
 
 
 @pytest.mark.stage2
-def test_search_never_returns_songs_of_another_tenant(catalog_with_two_accounts):
+def test_search_never_returns_songs_of_another_tenant(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
     result = service.search(tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10)
@@ -30,9 +30,9 @@ def test_search_never_returns_songs_of_another_tenant(catalog_with_two_accounts)
 
 
 @pytest.mark.stage2
-def test_own_uploads_are_never_results(catalog_with_two_accounts):
+def test_own_uploads_are_never_results(catalog_with_two_tenants):
     # Arrange: t-77 has uploads that are close to the query
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
     result = service.search(tenant_id="t-77", song_id="s-100", filters=FilterSpec(), limit=10)
@@ -42,9 +42,9 @@ def test_own_uploads_are_never_results(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_shared_song_is_visible_to_everyone(catalog_with_two_accounts):
+def test_shared_song_is_visible_to_everyone(catalog_with_two_tenants):
     # Arrange
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
 
     # Act & Assert
     assert catalog.get_track("t-77", "s-900") is not None
@@ -53,9 +53,9 @@ def test_shared_song_is_visible_to_everyone(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_visitor_searches_only_the_shared_catalog(catalog_with_two_accounts):
+def test_visitor_searches_only_the_shared_catalog(catalog_with_two_tenants):
     # Arrange: a visitor uses the id of the shared catalog
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act
     result = service.search(
@@ -68,9 +68,9 @@ def test_visitor_searches_only_the_shared_catalog(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_song_of_another_tenant_is_not_found_by_id(catalog_with_two_accounts):
+def test_song_of_another_tenant_is_not_found_by_id(catalog_with_two_tenants):
     # Arrange: s-999 exists, but only for t-88
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
     assert catalog.get_track("t-88", "s-999") is not None
     service = SearchService(catalog)
 
@@ -81,9 +81,9 @@ def test_song_of_another_tenant_is_not_found_by_id(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_tenant_id_is_required(catalog_with_two_accounts):
+def test_tenant_id_is_required(catalog_with_two_tenants):
     # Arrange
-    service = SearchService(InMemoryCatalog(catalog_with_two_accounts))
+    service = SearchService(InMemoryCatalog(catalog_with_two_tenants))
 
     # Act & Assert
     with pytest.raises(TypeError):
@@ -91,9 +91,9 @@ def test_tenant_id_is_required(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_song_of_another_tenant_cannot_be_removed(catalog_with_two_accounts):
+def test_song_of_another_tenant_cannot_be_removed(catalog_with_two_tenants):
     # Arrange: s-999 belongs to t-88
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
     service = SearchService(catalog)
 
     # Act & Assert
@@ -106,9 +106,9 @@ def test_song_of_another_tenant_cannot_be_removed(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_shared_song_cannot_be_removed(catalog_with_two_accounts):
+def test_shared_song_cannot_be_removed(catalog_with_two_tenants):
     # Arrange: everyone sees s-900, but no tenant owns it
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
     service = SearchService(catalog)
 
     # Act & Assert
@@ -136,9 +136,9 @@ def test_refusal_to_remove_tells_a_shared_song_from_one_that_does_not_exist():
 
 
 @pytest.mark.stage2
-def test_visitor_cannot_remove_a_shared_song(catalog_with_two_accounts):
+def test_visitor_cannot_remove_a_shared_song(catalog_with_two_tenants):
     # Arrange: using the id of the shared catalog does not make a visitor its owner
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
     service = SearchService(catalog)
 
     # Act & Assert
@@ -149,10 +149,10 @@ def test_visitor_cannot_remove_a_shared_song(catalog_with_two_accounts):
 
 
 @pytest.mark.stage2
-def test_own_song_is_removed_and_the_same_id_elsewhere_stays(catalog_with_two_accounts):
+def test_own_song_is_removed_and_the_same_id_elsewhere_stays(catalog_with_two_tenants):
     # Arrange: both tenants have s-201. Without this test, the ones above would also pass if
     # `remove` did nothing at all.
-    catalog = InMemoryCatalog(catalog_with_two_accounts)
+    catalog = InMemoryCatalog(catalog_with_two_tenants)
     service = SearchService(catalog)
 
     # Act

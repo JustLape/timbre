@@ -6,7 +6,7 @@ from dataclasses import is_dataclass
 import pytest
 
 from timbre.domain import models
-from timbre.domain.constants import VECTOR_DIM, VECTOR_LENGTHS
+from timbre.domain.constants import VECTOR_DIM, VECTOR_SIZES
 from timbre.domain.models import Features, Track
 
 VALID_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
@@ -72,7 +72,7 @@ def test_key_confidence_of_0_and_1_is_accepted():
 
 
 @pytest.mark.stage2
-def test_vector_length_is_checked_before_its_values():
+def test_vector_size_is_checked_before_its_values():
     # Act & Assert: the vector is too short and has a NaN, the message is about the length
     with pytest.raises(ValueError, match="ilgis"):
         make(vector=(float("nan"), 1.0))
@@ -148,7 +148,7 @@ def test_song_must_have_an_id_and_an_owner(missing, empty):
         Track(**fields, title="Title", artist="Artist", features=make())
 
 
-def test_vector_length_depends_on_the_model(second_model):
+def test_vector_size_depends_on_the_model(second_model):
     # Arrange
     three_numbers = (1.0, 0.0, 0.0)
 
@@ -162,7 +162,7 @@ def test_vector_length_depends_on_the_model(second_model):
 
 def test_vector_of_an_unknown_model_is_rejected(second_model):
     # Arrange: at least two models are known
-    known = ", ".join(sorted(VECTOR_LENGTHS))
+    known = ", ".join(sorted(VECTOR_SIZES))
 
     # Act & Assert
     with pytest.raises(ValueError, match=f"'no-such-model'; galimi: {known}$"):

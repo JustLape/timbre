@@ -119,7 +119,7 @@ class SearchService:
         items = [
             ResultItem(
                 track=item.track,
-                final_score=item.total_score,
+                total_score=item.total_score,
                 criterion_scores=item.criterion_scores,
                 explanations=explain(query, item),
             )
@@ -152,7 +152,7 @@ class SearchService:
             else messages.track_not_found(song_id, tenant_id),
         )
 
-    def find_song(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
+    def find_songs(self, *, tenant_id: str, title: str, artist: str | None = None) -> list[Track]:
         """Find a song by its title, for someone who does not know its id.
 
         All matches are returned and the user chooses. If the first one were taken, the search could
