@@ -259,7 +259,8 @@ labai daug, atsakymas liktų tuščias.
 
 **Ribiniai atvejai.**
 
-- Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dublikatai lyginami pagal tą pačią taisyklę.
+- Tas pats atlikėjas yra ir „Kepler Grove“, ir „kepler grove“, ir „Kepler Grove feat. Mara Vale“. Dublikatai lyginami pagal tą pačią
+  taisyklę.
 - „feat“ vardo gale nėra svečias: „Little Feat“ lieka „Little Feat“.
 - Po skaičiaus „ft“ ir čia laikoma pėdomis, todėl „Maroon 5 ft. Mara“ nesutampa su „Maroon 5“. „Maroon 5 feat. Mara“ sutampa.
 - Jei atlikėjas nežinomas, limitas netaikomas: dvi tokios dainos gali būti skirtingų žmonių.
@@ -290,6 +291,8 @@ Todėl trečia yra „Dusty Ember“, nors jos balas mažesnis. Taip matyti, kad
 
 - Pirmai dainai atskiros taisyklės nereikia: kol nieko neatrinkta, atimti nėra ko.
 - Jei apie dviejų dainų panašumą nieko nežinoma, už jį nebaudžiama.
+- Panašumas gali būti ir neigiamas, kai dainos skamba priešingai. Tada bauda virsta mažu priedu: −0,28 prideda 0,084. Taip išeina iš
+  I etapo formulės, todėl ji palikta.
 - Jei dvi vertės lygios, pirma eina ta, kurios id mažesnis. Todėl ta pati paieška visada duoda tą patį sąrašą.
 
 **Kur kode.** `domain/selection.py:select_diverse`.
