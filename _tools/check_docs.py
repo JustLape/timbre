@@ -7,6 +7,7 @@
 - code, written as `domain/scoring.py` or `domain/scoring.py:cosine`;
 - headings, linked as [text](file.md#heading).
 
+A plan may name code that is not written yet, if one of its steps lists the file under `Outputs`.
 The two documents handed in to the teacher are skipped: they describe the code of their time.
 """
 
@@ -23,6 +24,7 @@ HANDED_IN = {"1-etapas-projektavimo-dokumentas.md", "2-uzduotis-prototipas.md"}
 CODE_NAME = re.compile(r"`([\w/]+\.py)(?::(\w+))?`")
 HEADING_LINK = re.compile(r"\]\((?!http)([^)#\s]*)#([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6} +(.+?) *$", re.MULTILINE)
+OUTPUTS = re.compile(r"^#+ Outputs$(.*?)^#", re.MULTILINE | re.DOTALL)
 FENCED_BLOCK = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 
 
@@ -65,12 +67,16 @@ def anchors(markdown: str) -> set[str]:
 
 def problems(document: Path, code: dict[str, str]) -> list[str]:
     text = document.read_text("utf-8")
+    planned = {
+        Path(file).name for step in OUTPUTS.findall(text) for file, _ in CODE_NAME.findall(step)
+    }
     found = []
     for path, name in CODE_NAME.findall(text):
         # `domain/scoring.py` is enough for src/timbre/domain/scoring.py.
         sources = [source for file, source in code.items() if file.endswith("/" + path)]
         if not sources:
-            found.append(f"no file {path}")
+            if Path(path).name not in planned:
+                found.append(f"no file {path}")
         elif name and not any(defines(source, name) for source in sources):
             found.append(f"no {name} in {path}")
     for file, anchor in HEADING_LINK.findall(text):
