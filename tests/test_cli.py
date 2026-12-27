@@ -283,13 +283,14 @@ def test_json_names_the_filter_only_when_songs_are_missing(blamed, name):
 def three_songs(tmp_path) -> list[str]:
     """Arguments that choose a small catalog: a query of t-77 and two shared songs.
 
-    "Alike" sounds like the query, "Quick" only has the same tempo.
+    "Alike" sounds like the query, "Quick" does not, but its tempo is closer by one. So "Quick" wins
+    only when nothing but the tempo counts, whatever the default weights are.
     """
     far, near = unit_vector_with_cosine(0.1, axis=1), unit_vector_with_cosine(0.9, axis=2)
     entries = [
         {**make_entry("q", "t-77", vector=list(unit_vector_with_cosine(1.0))), "title": "Mine"},
         {**make_entry("s-1", vector=list(far)), "title": "Quick"},
-        {**make_entry("s-2", vector=list(near), bpm=150.0), "title": "Alike"},
+        {**make_entry("s-2", vector=list(near), bpm=125.0), "title": "Alike"},
     ]
     return ["--tenant", "t-77", "--catalog", str(write_catalog(tmp_path, entries))]
 

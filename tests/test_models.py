@@ -6,7 +6,7 @@ from dataclasses import is_dataclass
 import pytest
 
 from timbre.domain import models
-from timbre.domain.constants import VECTOR_DIM
+from timbre.domain.constants import VECTOR_DIM, VECTOR_LENGTHS
 from timbre.domain.models import Features, Track
 
 VALID_VECTOR = tuple([1.0] + [0.0] * (VECTOR_DIM - 1))
@@ -161,8 +161,11 @@ def test_vector_length_depends_on_the_model(second_model):
 
 
 def test_vector_of_an_unknown_model_is_rejected(second_model):
-    # Act & Assert: the message names the models that are known
-    with pytest.raises(ValueError, match=f"'no-such-model'; galimi: {second_model}, synthetic-v1$"):
+    # Arrange: at least two models are known
+    known = ", ".join(sorted(VECTOR_LENGTHS))
+
+    # Act & Assert
+    with pytest.raises(ValueError, match=f"'no-such-model'; galimi: {known}$"):
         make(feature_set="no-such-model")
 
 
