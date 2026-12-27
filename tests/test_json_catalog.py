@@ -190,6 +190,7 @@ def test_song_with_a_damaged_field_is_skipped(tmp_path, change, reason):
         ({"vector": 5}, "netinkama lauko vector reikšmė: 5"),
         ({"vector": [1.0] + [None] * 255}, "vektoriaus reikšmė 1 nėra skaičius: nan"),
         ({"vector": [1.0] + ["0"] * 255}, "vektoriaus reikšmė 1 nėra skaičius: nan"),
+        ({"vector": [True] + [0.0] * 255}, "vektoriaus reikšmė 0 nėra skaičius: nan"),
     ],
 )
 def test_song_with_a_damaged_feature_is_skipped(tmp_path, change, reason):

@@ -92,9 +92,10 @@ class JsonCatalogRepository:
     def _build_track(self, entry: Any) -> Track:
         data = _field(entry, "features", dict)
         features = Features(
-            # What is not a number becomes NaN. `Features` refuses it and says where it is.
+            # What is not a number becomes NaN. `Features` refuses it and says where it is. For
+            # `isinstance`, true and false would be numbers too.
             vector=tuple(
-                float(value) if isinstance(value, int | float) else math.nan
+                float(value) if type(value) in (int, float) else math.nan
                 for value in _field(data, "vector", list)
             ),
             bpm=float(_field(data, "bpm", int, float)),
